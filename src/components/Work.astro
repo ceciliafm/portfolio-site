@@ -1,0 +1,64 @@
+---
+import { work } from '../content/copy';
+---
+<section class="section" id="work" aria-labelledby="work-h">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{work.eyebrow}</p>
+      <h2 id="work-h" class="h2">{work.heading}</h2>
+      <p class="lede">{work.sub}</p>
+    </header>
+    <ul class="list">
+      {work.items.map((w, i) => (
+        <li class="card lift reveal" style={`--delay:${i * 60}ms`}>
+          <article>
+            <p class="meta"><span>{w.category}</span><span aria-hidden="true">·</span><span>{w.years}</span></p>
+            <h3>{w.title}</h3>
+            <p class="body">{w.body}</p>
+            <ul class="pill-list" aria-label="Tags">
+              {w.tags.map((t) => <li class="pill">{t}</li>)}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .list { display: grid; gap: 16px; }
+  @media (min-width: 760px) { .list { gap: 20px; } }
+  article {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 960px) {
+    article {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-areas:
+        'meta body'
+        'title body'
+        'tags body';
+      grid-template-rows: auto auto 1fr;
+      column-gap: 56px;
+    }
+    .meta { grid-area: meta; }
+    h3 { grid-area: title; }
+    .body { grid-area: body; }
+    .pill-list { grid-area: tags; align-self: end; }
+  }
+  .meta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .meta span:first-child { color: var(--accent); }
+  h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .body { color: var(--text-muted); max-width: var(--measure); }
+</style>

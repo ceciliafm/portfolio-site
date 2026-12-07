@@ -1,0 +1,81 @@
+# Cecilia Moores — portfolio v1
+
+A one-page static site built with [Astro](https://astro.build). No CMS, no framework JavaScript: one small vanilla script handles motion and the theme toggle. Deploys to Vercel as a static site.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # production build into dist/
+npm run preview  # serve the production build
+```
+
+Node 22.23 or newer is required (Astro 7).
+
+## Edit the copy
+
+All words on the page live in **one file: `src/content/copy.ts`**.
+
+- Change the text between the quotes and save. The dev server updates instantly.
+- Keep the quote style: text in `'single quotes'` must escape apostrophes as `\'`, or switch that line to `"double quotes"`.
+- Lists (tags, cards, stat tiles, testimonials, career rows) are arrays. Add or remove an item by copying or deleting a `{ ... },` block.
+- If a piece of copy is missing, write `[TODO]` in it so it is easy to find; see `TODO.md` for the current list.
+- After changing the hero name, hero line or tags, run `npm run og` to regenerate the social preview image (`public/og.png`) and favicons.
+
+The two claim overrides from 7 Dec are marked `OVERRIDE` in the file: the Tide retainer stat reads **+92%**, and the Frontline Growth tile reads **9 brands**.
+
+## Turn optional sections on or off
+
+Open **`src/site.config.ts`** and flip the flags:
+
+```ts
+sections: {
+  workedAcross: true,    // A. "Worked across" strip under the hero
+  myPath: true,          // B. Career table, after Testimonials
+  whatImBuilding: false, // C. Guardia, before Contact
+},
+showOohStat: false,      // extra tile: "250+ OOH artworks for Tide UK (2022–2025)"
+```
+
+Each section is its own component, so switching one off removes it cleanly and leaves the rest of the page unchanged. With `showOohStat: true`, the seventh tile spans the full width of the stats grid so the grid stays even.
+
+## Accent colour: two options
+
+The design follows the Parallel reference (editorial, near-monochrome, one accent) on a white background. The single accent is used sparingly: eyebrow dots, the full stop after the name and "Let's talk", card numbers, case-study categories, the quote rule, and focus rings. Set it in `src/site.config.ts` with `accent: 'cobalt'` or `accent: 'magenta'`, then run `npm run og`.
+
+| Option | Light theme | Dark theme | Contrast on white | Why |
+|---|---|---|---|---|
+| **Cobalt** (default) | `#2B50F6` | `#7B8CFF` | 5.9 : 1 | Confident and trustworthy, reads well next to fintech clients, and stays calm beside the black type. |
+| **Magenta** | `#C2187E` | `#FF6FBF` | 5.6 : 1 | Warmer and more distinctive, closer in energy to Parallel's orange, and signals creative direction. |
+
+Both pass WCAG AA for text on white and on the dark background.
+
+## Design system in brief
+
+- **Type:** Geist (display, weight 500, tight tracking) for headings and Inter for body text, both self-hosted (SIL Open Font License, latin subset, about 77 KB in total). Parallel's own face, Rules, is not freely licensed. Body is 17px on mobile and 18px from 900px up, with a reading measure of about 68 characters.
+- **Layout:** white background, near-black text, grey hairlines, 1200px content width, generous section spacing.
+- **Surfaces:** 20px card radius, pill buttons and tags. Tempered glass (backdrop blur and saturate, translucent border, soft shadow) is used only on the sticky nav, the stat tiles and the testimonial cards, over a calm, faintly tinted wash. Browsers without `backdrop-filter`, and users who ask for reduced transparency, get a solid surface.
+- **Motion:** sections fade and slide up 14px over 400ms as they enter the viewport, stat numbers count up once, cards lift slightly on hover, anchor links scroll smoothly, and the theme toggle uses the View Transitions API where supported. `prefers-reduced-motion` switches all of it off.
+- **Dark mode:** follows the system setting; the moon/sun button in the nav overrides it and remembers the choice.
+
+## Analytics (Plausible)
+
+The site loads no analytics until you set `plausibleDomain` in `src/site.config.ts` (for example `'cecilia-moores.xyz'`). Plausible sets no cookies, so no cookie banner is needed.
+
+## SEO
+
+Title and description come from `seo` in `copy.ts`. The build also produces canonical and Open Graph/Twitter tags, `og.png` (1200×630), JSON-LD for a Person, `robots.txt` and `sitemap-index.xml`. The production URL is set once in `src/site.config.ts` (`url`).
+
+## Project layout
+
+```
+src/content/copy.ts      all copy
+src/site.config.ts       section flags, accent, analytics, site URL
+src/components/          one file per section
+src/styles/global.css    design tokens, glass, motion
+src/scripts/motion.ts    reveal, count-up, theme toggle
+scripts/make-og.mjs      regenerates og.png and favicons
+```
+
+See `DEPLOY.md` for Vercel and the domain, and `TODO.md` for open items.

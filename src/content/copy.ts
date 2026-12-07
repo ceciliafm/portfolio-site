@@ -1,0 +1,166 @@
+/**
+ * ALL SITE COPY LIVES HERE.
+ *
+ * Source: final-copy.md (Notion export, approved 7 Dec 2026), used verbatim.
+ * Two claim overrides from Cecilia are applied and marked OVERRIDE below.
+ * Edit the text between the quotes and redeploy; nothing else needs to change.
+ * Any value containing [TODO] is shown on the page as a visible placeholder.
+ */
+
+export const seo = {
+  title: 'Cecilia Moores | Brand, Product Marketing & Go-to-Market',
+  description:
+    'Brand and product marketer for fast-scaling companies. Positioning, go-to-market, market entry, integrated campaigns and creative direction, held to what the numbers say. Fintech, AI, B2B, SaaS, DTC. English, Spanish, French.',
+};
+
+export const contactLinks = {
+  email: 'cm.ceciliamoores@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/ceciliamoores',
+  linkedinLabel: 'linkedin.com/in/ceciliamoores',
+};
+
+export const hero = {
+  name: 'Cecilia Moores',
+  line: 'I lead brand, product marketing and go-to-market for fast-scaling companies, from positioning to live campaigns in new markets.',
+  button: "Let's talk",
+  tags: ['Product Marketing', 'Brand', 'Creative Direction', 'GTM'],
+};
+
+/** OPTIONAL A — toggle in src/site.config.ts (sections.workedAcross) */
+export const workedAcross = {
+  label: 'Worked across:',
+  items: ['Fintech', 'AI', 'DTC', 'Health & wellness', 'B2B services'],
+  languages: 'In English, Spanish and French.',
+};
+
+export const about = {
+  eyebrow: 'About Me',
+  heading: "Hi, I'm Cecilia",
+  sub: 'Brand and product marketer. I set the strategy, lead the creative, and hold the work to what the numbers say.',
+  cards: [
+    {
+      title: 'Positioning & Product Marketing',
+      body: "I work out what a product does for its customer and say it simply. Value propositions, messaging and launch narratives, including the creative for a scaling fintech's repositioning from business account to all-in-one finance platform.",
+    },
+    {
+      title: 'Go-to-Market & Market Entry',
+      body: 'I led the creative and agency delivery for two European market launches for a UK fintech, from brief to live campaign. Each market got its own creative, language and channel adaptation; the playbook was adapted, not copied.',
+    },
+    {
+      title: 'Integrated Campaigns & Creative Direction',
+      body: 'Brand campaigns and product launches across TV, OOH, radio, digital and social, under regulated sign-off. I brief, direct and review the creative until it is right, and I run the delivery behind it.',
+    },
+    {
+      title: 'Data, Testing & AI',
+      body: 'I taught myself SQL to build a company\'s first analytics function, and I build creative testing systems so campaign decisions rest on evidence. I use AI to remove manual work, and I am building a platform that makes brand guidelines usable by AI tools.',
+    },
+  ],
+  quote:
+    'Brand, growth and the business rarely want the same thing at the same time. That tension is where I work.',
+};
+
+export const work = {
+  eyebrow: 'Selected Work',
+  heading: "What I'm Proud of",
+  sub: 'Company names are left out; details on request.',
+  items: [
+    {
+      title: 'Two market launches for a UK fintech',
+      category: 'Go-to-market',
+      years: '2024–2025',
+      tags: ['Market entry', 'Localisation'],
+      body: "Led the creative and agency delivery for the client's launches in Germany and then France. Germany: a 22-version brand and performance ad set, a local photoshoot and a landing page. France, end to end: brand film, French voice-over and adapted performance video, on a creative framework built to be reused without a production rebuild.",
+    },
+    {
+      title: 'Brand and product campaigns for a scaling fintech',
+      category: 'Integrated campaigns',
+      years: '2022–2025',
+      tags: ['Creative direction', 'Regulated marketing'],
+      body: "Embedded brand and creative partner for three and a half years. Three annual brand campaigns and launch creative for seven products across TV, OOH, radio, DV360, CTV and social: 186 projects, 37 to 55 a year. Owned Clearcast and Peach sign-off, and pushed three interest-rate changes through every live asset within the week. For context, over the same period the client's own published figures show its UK customer base roughly doubled and its share of UK small businesses went from 7% to 14%.",
+    },
+    {
+      title: 'A first data function, built from zero',
+      category: 'Data & growth',
+      years: '2020–2023',
+      tags: ['SQL', 'Pricing', 'Lifecycle'],
+      body: 'Taught myself SQL and built the first analytics function for a 150-person photo post-production company and its AI editing product. The data found products taking up to 3× their quoted time, which drove a pricing review; 30% of clients arriving at onboarding without files, which produced a files-first rule; and 80% of revenue sitting in one spend tier, which shaped three re-engagement campaigns. Built the AI product\'s KPI dashboard across 31 countries.',
+    },
+  ],
+};
+
+/** Stat tiles. "More proof" has no heading in the copy, so the section is labelled for screen readers only. */
+export const stats = {
+  srHeading: 'More proof',
+  items: [
+    { value: '5 → 10+', label: 'concurrent projects, no added headcount' },
+    // OVERRIDE (Cecilia, 7 Dec): Tide retainer growth is "+92%". final-copy.md says "+90%".
+    { value: '+92%', label: 'client account growth, from one market to three' },
+    // OVERRIDE (Cecilia, 7 Dec): always 9 brands at Frontline Growth, never 8.
+    { value: '9 brands', label: "creative QA on a performance agency's roster" },
+    { value: '10 → 4 days', label: 'video production time, with output per batch doubled' },
+    { value: '2 months', label: "to deliver a fintech's first acquisition brand playbook" },
+    { value: '€185K', label: 'pipeline opened in a new European market' },
+  ],
+  /** Shown only when showOohStat is true in src/site.config.ts. Wording approved by Cecilia. */
+  optional: { value: '250+', label: 'OOH artworks for Tide UK (2022–2025)' },
+};
+
+export const testimonials = {
+  eyebrow: 'Testimonials',
+  heading: 'People Say',
+  items: [
+    {
+      quote:
+        "Cecilia is the best brand manager I've worked with. She protects and builds brands with a sharp eye for detail, while never losing sight of the big picture. She helped elevate our creative capabilities, bridging performance marketing execution with the imperative of client brand building.",
+      name: 'Samuel Doualle',
+      role: 'Founder, FG',
+    },
+    {
+      quote:
+        "She had the rare ability to bridge the gap between creative and ops. She kept the team aligned, motivated, and consistently delivering high-quality work. She could spot what wasn't working before most people had even noticed there was a problem, and she'd already have a solution.",
+      name: 'Juan Camilo Vergara',
+      role: 'Head of Video, Sidekick Studios',
+    },
+    {
+      quote:
+        "She's meticulous in reviews, catches brand inconsistencies before anything goes live, and keeps approvals moving even under tight deadlines. The impact was real: smoother sign-off, fewer late-stage fixes, and more confidence in what we shipped.",
+      name: 'Phil Delaney',
+      role: 'OOH, Tide',
+    },
+    {
+      quote:
+        'She quickly understood briefs and turned them into strong, effective campaign assets. Reliable, responsive, and consistently delivered campaigns on time.',
+      name: 'Eileen Considine',
+      role: 'Performance Marketing, Tide',
+    },
+  ],
+};
+
+/** OPTIONAL B — toggle in src/site.config.ts (sections.myPath) */
+export const myPath = {
+  heading: 'My path',
+  sub: 'Agency-side, in-house-embedded and fractional, across brand, product marketing, growth and data.',
+  rows: [
+    { title: 'Brand Manager (Fractional)', company: 'Performance marketing agency', dates: '2025 → Now' },
+    { title: 'Brand Operations (Contract)', company: 'B2B fintech, Africa', dates: '2026 → Now' },
+    { title: 'Head of Operations & Integrated Marketing', company: 'Creative agency, embedded with a UK fintech', dates: '2022 → 2025' },
+    { title: 'Data & Growth Analyst', company: 'Photo post-production & AI editing', dates: '2020 → 2023' },
+    { title: 'Business Development & GTM, Europe', company: 'Photo post-production & AI editing', dates: '2019 → 2020' },
+  ],
+  button: 'View full career',
+  buttonUrl: 'https://www.linkedin.com/in/ceciliamoores',
+};
+
+/** OPTIONAL C — toggle in src/site.config.ts (sections.whatImBuilding) */
+export const building = {
+  heading: "What I'm building",
+  sub: "The future of brand isn't a PDF. It's shared context for people and AI.",
+  item: 'Guardia turns a company\'s existing brand guidelines into files AI tools can use and a short brief for designers.',
+  linkLabel: 'guardiahq.com',
+  linkUrl: 'https://www.guardiahq.com',
+};
+
+export const contact = {
+  heading: "Let's talk",
+  line: 'Open to in-house marketing roles and select fractional engagements. Based in Lisbon, working with teams across Europe and the Americas. US contracts via US LLC.',
+};

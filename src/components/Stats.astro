@@ -1,0 +1,50 @@
+---
+import { stats } from '../content/copy';
+import { site } from '../site.config';
+const items = site.showOohStat ? [...stats.items, stats.optional] : stats.items;
+---
+<section class="section calm-wash" id="proof" aria-labelledby="proof-h">
+  <div class="container">
+    <h2 id="proof-h" class="visually-hidden">{stats.srHeading}</h2>
+    <ul class="grid">
+      {items.map((s, i) => (
+        <li class={`tile glass reveal${i === 6 ? ' wide' : ''}`} style={`--delay:${(i % 3) * 60}ms`}>
+          <p class="value">
+            <span class="visually-hidden">{s.value}</span>
+            <span aria-hidden="true" data-count={s.value}>{s.value}</span>
+          </p>
+          <p class="label">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+  .wide { grid-column: 1 / -1; }
+  .tile {
+    border-radius: var(--radius-card);
+    padding: clamp(24px, 3vw, 32px);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    min-height: 168px;
+  }
+  .value {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .label { color: var(--text-muted); font-size: 1rem; line-height: 1.45; max-width: 30ch; }
+</style>

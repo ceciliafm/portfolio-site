@@ -1,0 +1,33 @@
+---
+import { contact, contactLinks } from '../content/copy';
+---
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <div class="container">
+    <div class="panel reveal">
+      <h2 id="contact-h" class="big">{contact.heading}<span class="accent-dot" aria-hidden="true">.</span></h2>
+      <p class="lede">{contact.line}</p>
+      <ul class="links">
+        <li>
+          <a class="btn" href={`mailto:${contactLinks.email}`}><span class="dot" aria-hidden="true"></span>{contactLinks.email}</a>
+        </li>
+        <li>
+          <a class="btn btn-ghost" href={contactLinks.linkedinUrl} rel="noopener" target="_blank">
+            {contactLinks.linkedinLabel}<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .big {
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+  .accent-dot { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .links .btn { overflow-wrap: anywhere; }
+</style>

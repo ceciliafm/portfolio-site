@@ -1,0 +1,22 @@
+---
+import { hero } from '../content/copy';
+const year = new Date().getFullYear();
+---
+<footer class="container"><div class="foot">
+  <p>© {year} {hero.name}</p>
+  <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+</div></footer>
+
+<style>
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 32px 40px;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  a { text-decoration: none; }
+  a:hover { color: var(--text); }
+</style>

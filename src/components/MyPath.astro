@@ -1,0 +1,53 @@
+---
+import { myPath } from '../content/copy';
+---
+<section class="section" id="path" aria-labelledby="path-h">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 id="path-h" class="h2">{myPath.heading}</h2>
+      <p class="lede">{myPath.sub}</p>
+    </header>
+    <table class="reveal">
+      <caption class="visually-hidden">{myPath.heading}</caption>
+      <thead class="visually-hidden">
+        <tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Dates</th></tr>
+      </thead>
+      <tbody>
+        {myPath.rows.map((r) => (
+          <tr>
+            <th scope="row">{r.title}</th>
+            <td class="co">{r.company}</td>
+            <td class="dates">{r.dates}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="more reveal">
+      <a class="btn btn-ghost" href={myPath.buttonUrl} rel="noopener" target="_blank">
+        {myPath.button}<span aria-hidden="true">→</span><span class="visually-hidden"> on LinkedIn (opens in a new tab)</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  tr { border-top: 1px solid var(--hairline); }
+  tbody tr:last-child { border-bottom: 1px solid var(--hairline); }
+  th, td { text-align: left; padding: 20px 0; vertical-align: baseline; }
+  th { font-family: var(--font-display); font-weight: 500; font-size: 1.1875rem; letter-spacing: -0.015em; }
+  .co { color: var(--text-muted); }
+  .dates { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+  @media (max-width: 759px) {
+    tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 0; }
+    th, td { padding: 0; }
+    th { grid-column: 1; }
+    .dates { grid-column: 2; grid-row: 1; }
+    .co { grid-column: 1 / -1; font-size: 0.9375rem; }
+  }
+  @media (min-width: 760px) {
+    th { width: 44%; padding-right: 24px; }
+    .co { padding-right: 24px; }
+  }
+  .more { margin-top: 32px; }
+</style>

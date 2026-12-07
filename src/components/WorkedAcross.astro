@@ -1,0 +1,31 @@
+---
+import { workedAcross } from '../content/copy';
+---
+<section class="strip container" aria-label="Sectors and languages">
+  <div class="inner reveal">
+    <p class="label">{workedAcross.label}</p>
+    <ul class="pill-list">
+      {workedAcross.items.map((i) => <li class="pill">{i}</li>)}
+    </ul>
+    <p class="langs">{workedAcross.languages}</p>
+  </div>
+</section>
+
+<style>
+  .strip {
+    padding-bottom: clamp(48px, 7vw, 80px);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+  }
+  .label, .langs {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+  }
+  .label { font-weight: 500; color: var(--text); }
+</style>
