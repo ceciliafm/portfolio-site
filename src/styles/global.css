@@ -186,6 +186,7 @@ ul {
 }
 .section {
   padding-block: var(--section-y);
+  padding-top: calc(var(--section-y) * 2 / 3); /* a third less space between the divider and the section label */
   border-top: 1px solid var(--hairline);
 }
 .section-head {
