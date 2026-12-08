@@ -13,8 +13,12 @@ import { testimonials } from '../content/copy';
           <figure>
             <blockquote><p>“{t.quote}”</p></blockquote>
             <figcaption>
-              {t.logo && <img class="logo" src={t.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />}
               <span class="names"><span class="who">{t.name}</span><span class="role">{t.role}</span></span>
+              {t.logo && (
+                <span class="logo-chip">
+                  <img src={t.logo.src} alt="" width={t.logo.width} height="24" loading="lazy" decoding="async" />
+                </span>
+              )}
             </figcaption>
           </figure>
         </li>
@@ -32,7 +36,18 @@ import { testimonials } from '../content/copy';
   blockquote p { font-size: 1.0625rem; line-height: 1.6; max-width: var(--measure); }
   figcaption { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--hairline); }
   .names { display: grid; gap: 2px; }
-  .logo { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; flex: none; }
+  .logo-chip {
+    margin-left: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 12px;
+    background: #ffffff; /* stays white in dark mode so dark logos remain visible */
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+  }
+  .logo-chip img { height: 24px; width: auto; }
   .who { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
   .role { font-size: 0.9375rem; color: var(--text-muted); }
 </style>

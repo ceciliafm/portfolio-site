@@ -107,13 +107,14 @@ export const stats = {
 };
 
 /**
- * Testimonials. Optional `logo`: put the image in public/logos/ and add e.g.
- * logo: '/logos/frontline-growth.svg' to that person. It shows beside the name.
+ * Testimonials. Optional `logo`: put the image in public/logos/ and set
+ * { src, width } where width is the logo's width when it is 24px tall.
+ * It shows on a small white chip beside the name.
  */
 export const testimonials: {
   eyebrow: string;
   heading: string;
-  items: { quote: string; name: string; role: string; logo?: string }[];
+  items: { quote: string; name: string; role: string; logo?: { src: string; width: number } }[];
 } = {
   eyebrow: 'Testimonials',
   heading: 'People Say',
@@ -123,24 +124,29 @@ export const testimonials: {
         "Cecilia is the best brand manager I've worked with. She protects and builds brands with a sharp eye for detail, while never losing sight of the big picture. She helped elevate our creative capabilities, bridging performance marketing execution with the imperative of client brand building.",
       name: 'Samuel Doualle',
       role: 'Founder, Frontline Growth', // Cecilia, 8 Dec: spell out FG
+      logo: { src: '/logos/frontline-growth.webp', width: 104 },
     },
     {
       quote:
         "She had the rare ability to bridge the gap between creative and ops. She kept the team aligned, motivated, and consistently delivering high-quality work. She could spot what wasn't working before most people had even noticed there was a problem, and she'd already have a solution.",
       name: 'Juan Camilo Vergara',
       role: 'Head of Video, Sidekick Studios',
+      logo: { src: '/logos/sidekick-studios.svg', width: 24 },
     },
     {
       quote:
         "She's meticulous in reviews, catches brand inconsistencies before anything goes live, and keeps approvals moving even under tight deadlines. The impact was real: smoother sign-off, fewer late-stage fixes, and more confidence in what we shipped.",
       name: 'Phil Delaney',
       role: 'OOH, Tide',
+      // Cecilia, 8 Dec: "For Phil, put SKS logo"
+      logo: { src: '/logos/sidekick-studios.svg', width: 24 },
     },
     {
       quote:
         'She quickly understood briefs and turned them into strong, effective campaign assets. Reliable, responsive, and consistently delivered campaigns on time.',
       name: 'Eileen Considine',
       role: 'Performance Marketing, Tide',
+      logo: { src: '/logos/tide.png', width: 58 },
     },
   ],
 };
