@@ -1,16 +1,16 @@
 ---
 import { building } from '../content/copy';
 ---
-<section class="section" id="building" aria-labelledby="building-h">
+<section class="section guardia" id="building" aria-labelledby="building-h">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow">{building.eyebrow}</p>
       <h2 id="building-h" class="h2">{building.heading}</h2>
       <p class="lede">{building.sub}</p>
     </header>
-    <div class="card lift reveal item">
+    <div class="card lift reveal item g-card">
       <p>{building.item}</p>
-      <a class="btn btn-guardia" href={building.linkUrl} rel="noopener" target="_blank">
+      <a class="btn g-btn" href={building.linkUrl} rel="noopener" target="_blank">
         {building.linkLabel}<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
       </a>
     </div>
@@ -18,6 +18,44 @@ import { building } from '../content/copy';
 </section>
 
 <style>
+  /* Guardia palette, this section only (the rest of the site stays cobalt).
+     Deep magenta #C2187E, light tint #FCE8F3, Guardia pink #EF3B6A as the highlight.
+     AA: white on #C2187E 5.6:1; body text on #FCE8F3 16.8:1. */
+  .guardia {
+    --g-deep: #c2187e;
+    --g-tint: #fce8f3;
+    --g-pink: #ef3b6a;
+    --accent: var(--g-deep); /* focus ring inside this section */
+  }
+  .eyebrow::before {
+    background: var(--g-pink);
+  }
+  .g-card {
+    background: var(--g-tint);
+    border-color: transparent;
+  }
+  .g-card p {
+    color: #0b0b0d;
+  }
+  .g-btn {
+    background: var(--g-deep);
+    color: #ffffff;
+  }
+  :global(:root[data-theme='dark']) .g-card {
+    background: #2a1020;
+  }
+  :global(:root[data-theme='dark']) .g-card p {
+    color: var(--text);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .g-card {
+      background: #2a1020;
+    }
+    :global(:root:not([data-theme='light'])) .g-card p {
+      color: var(--text);
+    }
+  }
+
   .item { display: grid; gap: 24px; justify-items: start; max-width: 860px; }
   .item p { font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.3; letter-spacing: -0.02em; }
 </style>

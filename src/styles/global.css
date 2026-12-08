@@ -257,11 +257,6 @@ ul {
   background: var(--tint);
   color: var(--accent); /* 5.35:1 */
 }
-/* Guardia link: brand pink #EF3B6A. White text would be 3.8:1 (fails AA), near-black is 5.15:1. */
-.btn-guardia {
-  background: #ef3b6a;
-  color: #0b0b0d;
-}
 .btn-ghost {
   background: transparent;
   color: var(--text);
