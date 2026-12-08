@@ -9,7 +9,7 @@ const links = [
 ---
 <header class="nav-wrap">
   <nav class="nav glass glass-tint" aria-label="Main">
-    <a class="brand" href="#top">{hero.name}</a>
+    <a class="brand" href="#top">{hero.name}<span class="mark" aria-hidden="true">.</span></a>
     <ul class="links">
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
@@ -47,6 +47,9 @@ const links = [
     letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
+  }
+  .mark {
+    color: var(--accent);
   }
   .links {
     display: none;

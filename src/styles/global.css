@@ -204,9 +204,9 @@ ul {
 }
 .eyebrow::before {
   content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px; /* square marker, echoes Geist's square full stop */
   background: var(--accent);
 }
 .h2 {
@@ -246,9 +246,9 @@ ul {
   box-shadow: var(--shadow);
 }
 .btn .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
   background: var(--accent);
 }
 .btn-ghost {
@@ -342,14 +342,15 @@ ul {
 }
 .glass.glass-tint {
   background: var(--nav-solid);
-  border-color: rgb(var(--accent-rgb) / 0.16);
+  border-color: transparent;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass.glass-tint {
     background:
       linear-gradient(rgb(var(--accent-rgb) / 0.1), rgb(var(--accent-rgb) / 0.1)),
       var(--glass-bg);
-    border-color: rgb(var(--accent-rgb) / 0.16);
+    border-color: transparent;
+    box-shadow: var(--shadow); /* no outline: the tint and soft shadow separate it from the page */
   }
 }
 @media (prefers-reduced-transparency: reduce) {
