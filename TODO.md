@@ -10,18 +10,20 @@ No copy is missing from final-copy.md, so the page shows no `[TODO]` placeholder
 - [x] Headings "My path" and "What I'm building": approved.
 - [x] Positioning: keep the final-copy.md positioning (brand, product marketing and go-to-market) for now.
 - [x] Optional sections A (Worked across) and B (My path): on.
+- [x] Accent: Cobalt. Nav is light cobalt tinted glass; tags are cobalt text on 8% cobalt (5.2:1, AA).
+- [x] Guardia section (C): on. The fintech/crypto marketing compliance check is still to come.
+- [x] Worked across: Fintech, B2B, AI, DTC, Health & wellness, Lifestyle, US, Canada, EU, UK, Latam ("services" dropped).
+- [x] My path: Brand Operations (Contract) row removed.
 
 ## Waiting on Cecilia
 
-- [ ] **Accent colour:** Cobalt (current default) or Magenta. Screenshots of both are in the project files (`portfolio-v1/accent-cobalt.png`, `portfolio-v1/accent-magenta.png`).
-- [ ] **Guardia section (C):** off in the shipped config. Screenshot with it on: `portfolio-v1/guardia-section-on.png`. Still pending the Guardia site copy revision and the fintech/crypto marketing compliance check.
 - [ ] **UI labels added by the build** (not in final-copy.md): nav links "About", "Work", "Testimonials", "Contact"; footer "© 2026 Cecilia Moores" and "Back to top". Change them in the components if you prefer other words.
 - [ ] **Imagery:** v1 is text only. No headshot, logos or work images exist in the project files. `og.png` and the "CM" favicon are generated from the copy.
 
 ## Access, login or money
 
-- [ ] **Claude GitHub App on `ceciliafm/portfolio-site`:** needed so Claude can push. See DEPLOY.md, step 0.
-- [ ] **Vercel:** import `ceciliafm/portfolio-site` at vercel.com/new once the code is pushed.
+- [x] Claude GitHub App has access; code is on `ceciliafm/portfolio-site` and Vercel deploys every push to main.
+- [ ] **Repo visibility:** the repo is public; switch to private in GitHub Settings if you want.
 - [ ] **Domain:** connect cecilia-moores.xyz in Vercel and update DNS at the registrar (DEPLOY.md). DNS has not been touched.
 - [ ] **Plausible:** create the site in Plausible (paid after the trial), then set `plausibleDomain` in `src/site.config.ts`.
 - [ ] **Search Console:** once the domain is live, verify it and submit `https://cecilia-moores.xyz/sitemap-index.xml`.

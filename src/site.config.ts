@@ -14,7 +14,7 @@ export const site = {
   sections: {
     workedAcross: true, // A. "Worked across" strip under the hero
     myPath: true, // B. Career table, after Testimonials
-    whatImBuilding: false, // C. Guardia, before Contact (off until the Guardia copy and compliance check are done)
+    whatImBuilding: true, // C. Guardia, before Contact (Cecilia turned it on, 8 Dec)
   },
 
   /**
