@@ -4,6 +4,7 @@ import { myPath } from '../content/copy';
 <section class="section" id="path" aria-labelledby="path-h">
   <div class="container">
     <header class="section-head reveal">
+      <p class="eyebrow">{myPath.eyebrow}</p>
       <h2 id="path-h" class="h2">{myPath.heading}</h2>
       <p class="lede">{myPath.sub}</p>
     </header>
@@ -23,7 +24,7 @@ import { myPath } from '../content/copy';
       </tbody>
     </table>
     <p class="more reveal">
-      <a class="btn btn-ghost" href={myPath.buttonUrl} rel="noopener" target="_blank">
+      <a class="btn btn-tint" href={myPath.buttonUrl} rel="noopener" target="_blank">
         {myPath.button}<span aria-hidden="true">→</span><span class="visually-hidden"> on LinkedIn (opens in a new tab)</span>
       </a>
     </p>

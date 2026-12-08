@@ -153,6 +153,7 @@ export const testimonials: {
 
 /** OPTIONAL B — toggle in src/site.config.ts (sections.myPath) */
 export const myPath = {
+  eyebrow: 'Experience', // Cecilia, 8 Dec
   heading: 'My path',
   sub: 'Agency-side, in-house-embedded and fractional, across brand, product marketing, growth and data.',
   rows: [
@@ -167,6 +168,7 @@ export const myPath = {
 
 /** OPTIONAL C — toggle in src/site.config.ts (sections.whatImBuilding) */
 export const building = {
+  eyebrow: 'Now', // Cecilia, 8 Dec
   heading: "What I'm building",
   sub: "The future of brand isn't a PDF. It's shared context for people and AI.",
   item: 'Guardia turns a company\'s existing brand guidelines into files AI tools can use and a short brief for designers.',
@@ -176,5 +178,9 @@ export const building = {
 
 export const contact = {
   heading: "Let's talk",
-  line: 'Open to in-house marketing roles and select fractional engagements. Based in Lisbon, working with teams across Europe and the Americas. US contracts via US LLC.',
+  // Cecilia, 8 Dec: "US contracts via US LLC." removed; location line moved above availability.
+  lines: [
+    'Based in Lisbon, working with teams across Europe and the Americas.',
+    'Open to in-house marketing roles and select fractional engagements.',
+  ],
 };

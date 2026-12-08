@@ -5,7 +5,7 @@ import { contact, contactLinks } from '../content/copy';
   <div class="container">
     <div class="panel reveal">
       <h2 id="contact-h" class="big">{contact.heading}<span class="accent-dot" aria-hidden="true">.</span></h2>
-      <p class="lede">{contact.line}</p>
+      <div class="lines">{contact.lines.map((l) => <p class="lede">{l}</p>)}</div>
       <ul class="links">
         <li>
           <a class="btn" href={`mailto:${contactLinks.email}`}><span class="dot" aria-hidden="true"></span>{contactLinks.email}</a>
@@ -22,6 +22,7 @@ import { contact, contactLinks } from '../content/copy';
 
 <style>
   .panel { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .lines { display: grid; gap: 6px; }
   .big {
     font-size: clamp(3rem, 10vw, 7.5rem);
     line-height: 0.95;

@@ -4,12 +4,13 @@ import { building } from '../content/copy';
 <section class="section" id="building" aria-labelledby="building-h">
   <div class="container">
     <header class="section-head reveal">
+      <p class="eyebrow">{building.eyebrow}</p>
       <h2 id="building-h" class="h2">{building.heading}</h2>
       <p class="lede">{building.sub}</p>
     </header>
     <div class="card lift reveal item">
       <p>{building.item}</p>
-      <a class="btn btn-ghost" href={building.linkUrl} rel="noopener" target="_blank">
+      <a class="btn btn-guardia" href={building.linkUrl} rel="noopener" target="_blank">
         {building.linkLabel}<span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
       </a>
     </div>
