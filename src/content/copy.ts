@@ -2,7 +2,7 @@
  * ALL SITE COPY LIVES HERE.
  *
  * Source: final-copy.md (Notion export, approved 7 Dec 2026), used verbatim.
- * Two claim overrides from Cecilia are applied and marked OVERRIDE below.
+ * Changes Cecilia approved after the export are marked with a dated comment below.
  * Edit the text between the quotes and redeploy; nothing else needs to change.
  * Any value containing [TODO] is shown on the page as a visible placeholder.
  */
@@ -93,8 +93,8 @@ export const stats = {
   srHeading: 'More proof',
   items: [
     { value: '5 → 10+', label: 'concurrent projects, no added headcount' },
-    // OVERRIDE (Cecilia, 7 Dec): Tide retainer growth is "+92%". final-copy.md says "+90%".
-    { value: '+92%', label: 'client account growth, from one market to three' },
+    // Cecilia, 8 Dec: this is the Tide retainer; keep "+90%" exactly as in final-copy.md.
+    { value: '+90%', label: 'client account growth, from one market to three' },
     // OVERRIDE (Cecilia, 7 Dec): always 9 brands at Frontline Growth, never 8.
     { value: '9 brands', label: "creative QA on a performance agency's roster" },
     { value: '10 → 4 days', label: 'video production time, with output per batch doubled' },
@@ -113,7 +113,7 @@ export const testimonials = {
       quote:
         "Cecilia is the best brand manager I've worked with. She protects and builds brands with a sharp eye for detail, while never losing sight of the big picture. She helped elevate our creative capabilities, bridging performance marketing execution with the imperative of client brand building.",
       name: 'Samuel Doualle',
-      role: 'Founder, FG',
+      role: 'Founder, Frontline Growth', // Cecilia, 8 Dec: spell out FG
     },
     {
       quote:

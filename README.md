@@ -23,7 +23,7 @@ All words on the page live in **one file: `src/content/copy.ts`**.
 - If a piece of copy is missing, write `[TODO]` in it so it is easy to find; see `TODO.md` for the current list.
 - After changing the hero name, hero line or tags, run `npm run og` to regenerate the social preview image (`public/og.png`) and favicons.
 
-The two claim overrides from 7 Dec are marked `OVERRIDE` in the file: the Tide retainer stat reads **+92%**, and the Frontline Growth tile reads **9 brands**.
+Changes Cecilia approved after the Notion export are marked with a dated comment in the file: the Frontline Growth tile reads **9 brands**, the Tide retainer tile stays at **+90%** as in final-copy.md, and Samuel Doualle's credit spells out **Frontline Growth**.
 
 ## Turn optional sections on or off
 
