@@ -270,6 +270,12 @@ ul {
   color: var(--accent);
   background: rgb(var(--accent-rgb) / 0.08);
 }
+/* Hero focus tags: solid cobalt with light cobalt text (4.9:1, AA), same in both themes */
+.pill.pill-solid {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #e6ebff;
+}
 .pill-list {
   display: flex;
   flex-wrap: wrap;
@@ -352,20 +358,10 @@ ul {
   }
 }
 
-/* Calm tinted backdrop so glass has something soft to sit on */
-.calm-wash {
-  position: relative;
-  isolation: isolate;
-}
-.calm-wash::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 55% at 12% 20%, rgb(var(--accent-rgb) / 0.09), transparent 70%),
-    radial-gradient(50% 50% at 88% 85%, rgb(var(--accent-rgb) / 0.07), transparent 70%);
+/* Light cobalt surfaces (About cards, stats band).
+   Grey body text on them is 6:1, cobalt 5.3:1 (AA). */
+.tint-surface {
+  background: rgb(var(--accent-rgb) / 0.06);
 }
 
 /* ---------- Motion ---------- */

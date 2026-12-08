@@ -1,7 +1,7 @@
 ---
 import { testimonials } from '../content/copy';
 ---
-<section class="section calm-wash alt" id="testimonials" aria-labelledby="testimonials-h">
+<section class="section" id="testimonials" aria-labelledby="testimonials-h">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow">{testimonials.eyebrow}</p>
@@ -12,7 +12,10 @@ import { testimonials } from '../content/copy';
         <li class="glass reveal" style={`--delay:${(i % 2) * 60}ms`}>
           <figure>
             <blockquote><p>“{t.quote}”</p></blockquote>
-            <figcaption><span class="who">{t.name}</span><span class="role">{t.role}</span></figcaption>
+            <figcaption>
+              {t.logo && <img class="logo" src={t.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />}
+              <span class="names"><span class="who">{t.name}</span><span class="role">{t.role}</span></span>
+            </figcaption>
           </figure>
         </li>
       ))}
@@ -21,18 +24,15 @@ import { testimonials } from '../content/copy';
 </section>
 
 <style>
-  .alt::before {
-    background:
-      radial-gradient(55% 50% at 85% 15%, rgb(var(--accent-rgb) / 0.08), transparent 70%),
-      radial-gradient(50% 50% at 10% 90%, rgb(var(--accent-rgb) / 0.06), transparent 70%);
-  }
   .grid { display: grid; gap: 16px; }
   @media (min-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
   li { border-radius: var(--radius-card); padding: clamp(24px, 3vw, 36px); }
   figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; }
   blockquote { margin: 0; }
   blockquote p { font-size: 1.0625rem; line-height: 1.6; max-width: var(--measure); }
-  figcaption { display: grid; gap: 2px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+  figcaption { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+  .names { display: grid; gap: 2px; }
+  .logo { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; flex: none; }
   .who { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
   .role { font-size: 0.9375rem; color: var(--text-muted); }
 </style>

@@ -10,7 +10,7 @@ import { about } from '../content/copy';
     </header>
     <ol class="grid">
       {about.cards.map((c, i) => (
-        <li class="card lift reveal" style={`--delay:${i * 60}ms`}>
+        <li class="card lift reveal callout" style={`--delay:${i * 60}ms`}>
           <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{c.title}</h3>
           <p>{c.body}</p>
@@ -34,6 +34,10 @@ import { about } from '../content/copy';
   }
   @media (min-width: 760px) {
     .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  }
+  .callout {
+    background: rgb(var(--accent-rgb) / 0.06);
+    border-color: rgb(var(--accent-rgb) / 0.12);
   }
   .card { display: grid; align-content: start; gap: 14px; }
   .num {

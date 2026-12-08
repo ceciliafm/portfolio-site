@@ -106,7 +106,15 @@ export const stats = {
   optional: { value: '250+', label: 'OOH artworks for Tide UK (2022–2025)' },
 };
 
-export const testimonials = {
+/**
+ * Testimonials. Optional `logo`: put the image in public/logos/ and add e.g.
+ * logo: '/logos/frontline-growth.svg' to that person. It shows beside the name.
+ */
+export const testimonials: {
+  eyebrow: string;
+  heading: string;
+  items: { quote: string; name: string; role: string; logo?: string }[];
+} = {
   eyebrow: 'Testimonials',
   heading: 'People Say',
   items: [

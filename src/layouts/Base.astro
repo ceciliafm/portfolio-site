@@ -6,7 +6,7 @@ import { seo, hero, contactLinks } from '../content/copy';
 const accent = accents[site.accent];
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
-const accentCss = `:root{--accent:${accent.light};--accent-dark:${accent.dark};--accent-rgb:${accent.soft};}`;
+const accentCss = `:root{--accent:${accent.light};--accent-solid:${accent.light};--accent-dark:${accent.dark};--accent-rgb:${accent.soft};}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
