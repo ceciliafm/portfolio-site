@@ -1,5 +1,5 @@
 ---
-import { contact, contactLinks } from '../content/copy';
+import { askAi, contact, contactLinks } from '../content/copy';
 ---
 <section class="section" id="contact" aria-labelledby="contact-h">
   <div class="container">
@@ -16,6 +16,18 @@ import { contact, contactLinks } from '../content/copy';
           </a>
         </li>
       </ul>
+      <div class="ask">
+        <p class="ask-label" id="ask-ai-label">{askAi.label}</p>
+        <ul class="pill-list" aria-labelledby="ask-ai-label">
+          {askAi.items.map((a) => (
+            <li>
+              <a class="pill ask-pill" href={a.url} rel="noopener" target="_blank">
+                {a.label}<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -31,4 +43,9 @@ import { contact, contactLinks } from '../content/copy';
   .accent-dot { color: var(--accent); }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
   .links .btn { overflow-wrap: anywhere; }
+  .ask { display: grid; gap: 10px; }
+  .ask-label { font-size: 0.9375rem; color: var(--text-muted); margin-top: 8px; }
+  .ask-pill { gap: 6px; text-decoration: none; transition: background-color .2s ease; }
+  .ask-pill:hover { background: rgb(var(--accent-rgb) / 0.12); }
+  .ask-pill .ext { font-size: 0.8em; opacity: 0.8; }
 </style>

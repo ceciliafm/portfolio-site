@@ -44,3 +44,8 @@ No copy is missing from final-copy.md, so the page shows no `[TODO]` placeholder
 
 - [ ] Re-run Lighthouse on the live URL (local mobile run on 7 Dec: Performance 100, Accessibility 100, Best Practices 100, SEO 100).
 - [ ] Check the OG preview with LinkedIn Post Inspector.
+
+## Done 8 Dec (afternoon)
+- Google Search Console: domain property cecilia-moores.xyz verified by DNS TXT record at Namecheap (keep that record). Sitemap submitted, read successfully.
+- Bing Webmaster Tools: verified with the msvalidate.01 meta tag in Base.astro (keep it). Sitemap submitted.
+- Ask AI row in Contact (ChatGPT, Claude, Perplexity, Google AI Mode, Grok). Prompt and label live in copy.ts (askAi). Label wording is a suggestion.

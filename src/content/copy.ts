@@ -185,6 +185,25 @@ export const contact = {
   ],
 };
 
+/**
+ * Ask AI row (Cecilia, 8 Dec: prompt "How can Cecilia Moores help me/us/my company?").
+ * Label wording is Claude's suggestion; change freely.
+ */
+const askPrompt =
+  'How can Cecilia Moores help me or my company? Use her portfolio at https://cecilia-moores.xyz as the source.';
+const q = encodeURIComponent(askPrompt);
+export const askAi = {
+  label: 'Or ask an AI how I can help:',
+  prompt: askPrompt,
+  items: [
+    { label: 'ChatGPT', url: `https://chatgpt.com/?q=${q}` },
+    { label: 'Claude', url: `https://claude.ai/new?q=${q}` },
+    { label: 'Perplexity', url: `https://www.perplexity.ai/search?q=${q}` },
+    { label: 'Google AI', url: `https://www.google.com/search?udm=50&q=${q}` },
+    { label: 'Grok', url: `https://grok.com/?q=${q}` },
+  ],
+};
+
 /** Footer credit (Cecilia, 8 Dec). */
 export const footer = {
   creditLead: 'Designed with',
