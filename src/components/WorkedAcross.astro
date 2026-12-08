@@ -13,37 +13,21 @@ import { workedAcross } from '../content/copy';
 
 <style>
   .strip {
-    padding-bottom: clamp(40px, 5vw, 56px);
+    padding-bottom: clamp(48px, 6vw, 72px);
   }
-  /* Label in its own column; pills and the languages line share one left edge. */
+  /* Stacked: label, then pills, then languages, all on one left edge. */
   .inner {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 12px;
-    padding-top: 24px;
-    border-top: 1px solid var(--hairline);
+    justify-items: start;
   }
   .label {
-    display: flex;
-    align-items: center;
-    min-height: 32px; /* same as a pill, so the label lines up with the first row */
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--text);
-    white-space: nowrap;
   }
   .langs {
     font-size: 0.9375rem;
     color: var(--text-muted);
-  }
-  @media (min-width: 700px) {
-    .inner {
-      grid-template-columns: auto 1fr;
-      column-gap: 20px;
-      row-gap: 10px;
-      align-items: start;
-    }
-    .pill-list, .langs { grid-column: 2; }
-    .label { grid-row: 1; }
   }
 </style>
