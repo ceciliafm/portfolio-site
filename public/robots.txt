@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cecilia-moores.xyz/sitemap-index.xml
+# Plain-text summary for AI assistants: https://cecilia-moores.xyz/llms.txt

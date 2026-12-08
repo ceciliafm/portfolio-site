@@ -1,21 +1,49 @@
 ---
 import '../styles/global.css';
 import { site, accents } from '../site.config';
-import { seo, hero, contactLinks } from '../content/copy';
+import { seo, hero, about, contactLinks } from '../content/copy';
 
 const accent = accents[site.accent];
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 const accentCss = `:root{--accent:${accent.light};--accent-solid:${accent.light};--accent-dark:${accent.dark};--accent-rgb:${accent.soft};}`;
 
+// Structured data for search and answer engines. Built only from the copy file.
+const personId = `${site.url}/#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: hero.name,
-  url: site.url,
-  description: seo.description,
-  address: { '@type': 'PostalAddress', addressLocality: 'Lisbon', addressCountry: 'PT' },
-  sameAs: [contactLinks.linkedinUrl],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: hero.name,
+      description: seo.description,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}/#profile`,
+      url: site.url,
+      name: seo.title,
+      isPartOf: { '@id': `${site.url}/#website` },
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: hero.name,
+      url: site.url,
+      image: new URL('/og.png', site.url).href,
+      description: about.sub,
+      knowsAbout: [...hero.tags, ...about.cards.map((c) => c.title)],
+      knowsLanguage: ['English', 'Spanish', 'French'],
+      email: `mailto:${contactLinks.email}`,
+      homeLocation: { '@type': 'Place', name: 'Lisbon, Portugal' },
+      sameAs: [contactLinks.linkedinUrl],
+    },
+  ],
 };
 ---
 <!doctype html>

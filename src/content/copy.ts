@@ -184,3 +184,11 @@ export const contact = {
     'Open to in-house marketing roles and select fractional engagements.',
   ],
 };
+
+/** Footer credit (Cecilia, 8 Dec). */
+export const footer = {
+  creditLead: 'Designed with',
+  tool: { label: 'Claude Code', url: 'https://claude.com/product/claude-code' },
+  creditMid: ', deployed on',
+  host: { label: 'Vercel', url: 'https://vercel.com' },
+};

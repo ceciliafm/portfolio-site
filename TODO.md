@@ -28,6 +28,18 @@ No copy is missing from final-copy.md, so the page shows no `[TODO]` placeholder
 - [ ] **Plausible:** create the site in Plausible (paid after the trial), then set `plausibleDomain` in `src/site.config.ts`.
 - [ ] **Search Console:** once the domain is live, verify it and submit `https://cecilia-moores.xyz/sitemap-index.xml`.
 
+## SEO and answer engines (done 8 Dec)
+
+- [x] Structured data: WebSite, ProfilePage and Person (skills, languages, Lisbon, LinkedIn), built from the copy file.
+- [x] `/llms.txt`: plain-text summary of the page for AI assistants, generated from the copy file.
+- [x] Sitemap with last-modified date; robots.txt allows all crawlers and points to the sitemap and llms.txt.
+
+## SEO next steps (need your login, about 10 minutes)
+
+- [ ] Google Search Console: add the domain property, verify with the TXT record it gives you (Namecheap, Advanced DNS), submit `https://cecilia-moores.xyz/sitemap-index.xml`.
+- [ ] Bing Webmaster Tools: import from Search Console (Bing also feeds ChatGPT search and Copilot).
+- [ ] LinkedIn: put https://cecilia-moores.xyz in your profile's Website field and Contact info, so the two profiles reinforce each other.
+
 ## After launch
 
 - [ ] Re-run Lighthouse on the live URL (local mobile run on 7 Dec: Performance 100, Accessibility 100, Best Practices 100, SEO 100).

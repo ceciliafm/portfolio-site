@@ -4,6 +4,6 @@ import { site } from './src/site.config.ts';
 
 export default defineConfig({
   site: site.url,
-  integrations: [sitemap()],
+  integrations: [sitemap({ lastmod: new Date() })],
   build: { inlineStylesheets: 'always' },
 });

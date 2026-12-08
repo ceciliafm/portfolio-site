@@ -1,22 +1,28 @@
 ---
-import { hero } from '../content/copy';
+import { hero, footer } from '../content/copy';
 const year = new Date().getFullYear();
 ---
 <footer class="container"><div class="foot">
-  <p>© {year} {hero.name}</p>
+  <p>
+    © {year} {hero.name}. {footer.creditLead}{' '}
+    <a class="credit" href={footer.tool.url} rel="noopener" target="_blank">{footer.tool.label}</a>{footer.creditMid}{' '}
+    <a class="credit" href={footer.host.url} rel="noopener" target="_blank">{footer.host.label}</a>.
+  </p>
   <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
 </div></footer>
 
 <style>
   .foot {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px 16px;
     padding-block: 32px 40px;
     border-top: 1px solid var(--hairline);
     font-size: 0.875rem;
     color: var(--text-muted);
   }
   a { text-decoration: none; }
+  a.credit { color: var(--text); text-decoration: underline; text-decoration-color: rgb(var(--accent-rgb) / 0.4); text-underline-offset: 3px; }
   a:hover { color: var(--text); }
 </style>
