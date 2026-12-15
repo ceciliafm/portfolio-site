@@ -1,16 +1,9 @@
 // Case studies: markdown files in /content/case-studies, synced from Notion
-// by scripts/sync-case-studies.mjs. The build reads only these files.
+// by scripts/sync-case-studies.mjs (words only). Media are placed by
+// content/case-studies/<slug>.media.json (scripts/import-media.mjs).
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-
-const image = z.object({
-  src: z.string(),
-  width: z.number(),
-  height: z.number(),
-  alt: z.string().default(''),
-  widths: z.array(z.number()).optional(),
-});
 
 const caseStudies = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/case-studies' }),
@@ -32,8 +25,6 @@ const caseStudies = defineCollection({
     priority: z.number().nullable().default(99),
     publishedAt: z.string().default(''),
     updatedAt: z.string().default(''),
-    heroImage: image.optional(),
-    images: z.array(image).default([]),
   }),
 });
 

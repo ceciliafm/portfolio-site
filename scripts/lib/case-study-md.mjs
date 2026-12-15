@@ -16,18 +16,12 @@ export function parseKeyStats(text) {
     });
 }
 
-function imageYaml(img, indent) {
-  const pad = ' '.repeat(indent);
-  const lines = [`${pad}- src: ${q(img.src)}`, `${pad}  width: ${img.width}`, `${pad}  height: ${img.height}`, `${pad}  alt: ${q(img.alt)}`];
-  if (img.widths?.length) lines.push(`${pad}  widths: [${img.widths.join(', ')}]`);
-  return lines.join('\n');
-}
-
 /**
  * @param {object} cs  { title, slug, oneLiner, tldr, tags[], client, role, years, markets,
  *                       keyStats[], seoTitle, metaDescription, claimsCheck, status, priority,
- *                       publishedAt, updatedAt, heroImage?, images[] }
+ *                       publishedAt, updatedAt }
  * @param {string} body  page body as markdown (review-notes callouts already removed)
+ * Media are not part of this file: see content/case-studies/<slug>.media.json.
  */
 export function buildCaseStudyFile(cs, body) {
   const fm = [
@@ -52,9 +46,6 @@ export function buildCaseStudyFile(cs, body) {
     `priority: ${cs.priority ?? 99}`,
     `publishedAt: ${q(cs.publishedAt)}`,
     `updatedAt: ${q(cs.updatedAt)}`,
-    ...(cs.heroImage ? ['heroImage:', imageYaml(cs.heroImage, 2).replace(/^  - /, '  ').replace(/\n    /g, '\n  ')] : []),
-    'images:' + (cs.images?.length ? '' : ' []'),
-    ...(cs.images ?? []).map((img) => imageYaml(img, 2)),
     '---',
     '',
   ];

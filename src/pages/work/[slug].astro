@@ -16,7 +16,7 @@ import {
   getCaseStudies,
   relatedTo,
   renderBody,
-  mediaHtml,
+  getMedia,
   pictureHtml,
   clientParts,
   isPublished,
@@ -31,11 +31,11 @@ export async function getStaticPaths() {
 
 const { cs, all } = Astro.props as { cs: CaseStudy; all: CaseStudy[] };
 const d = cs.data;
-const knownImages = [...(d.heroImage ? [d.heroImage] : []), ...d.images];
-const body = renderBody(cs.body ?? '', knownImages);
-// Images from the "Images" property that the body does not already place.
-const inBody = new Set((cs.body ?? '').match(/\]\(([^)\s]+)/g)?.map((m) => m.slice(2)) ?? []);
-const extraMedia = mediaHtml(d.images.filter((i) => !inBody.has(i.src)));
+// Media come only from the assets folder via content/case-studies/<slug>.media.json.
+const media = getMedia(d.slug);
+const body = renderBody(cs.body ?? '', media.sections);
+const hero = media.hero;
+const heroImage = hero.length === 1 ? hero[0] : undefined;
 const related = relatedTo(cs, all);
 const client = clientParts(d.client);
 const metaRow = [
@@ -46,7 +46,7 @@ const metaRow = [
 const stats = d.keyStats.slice(0, 4);
 
 const url = new URL(`/work/${d.slug}`, site.url).href;
-const ogPath = d.heroImage ? d.heroImage.src : `/og/work/${d.slug}.png`;
+const ogPath = heroImage ? heroImage.src : `/og/work/${d.slug}.png`;
 const personId = `${site.url}/#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -106,9 +106,9 @@ const jsonLd = {
   title={d.seoTitle || `${d.title} | ${hero.name}`}
   description={d.metaDescription || d.tldr || d.oneLiner}
   ogImage={ogPath}
-  ogImageWidth={d.heroImage?.width ?? 1200}
-  ogImageHeight={d.heroImage?.height ?? 630}
-  ogImageAlt={d.heroImage?.alt || `${d.title}. ${d.client}`}
+  ogImageWidth={heroImage?.width ?? 1200}
+  ogImageHeight={heroImage?.height ?? 630}
+  ogImageAlt={heroImage?.alt || `${d.title}. ${d.client}`}
   ogType="article"
   jsonLd={jsonLd}
   noindex={!isPublished(cs)}
@@ -117,7 +117,7 @@ const jsonLd = {
   <Nav />
   <main id="main">
     <article class="cs" aria-labelledby="cs-title">
-      <header class:list={['cs-hero', 'container', d.heroImage ? 'has-image' : 'no-image']} id="top">
+      <header class:list={['cs-hero', 'container', hero.length ? 'has-image' : 'no-image', { 'has-frames': hero.length > 1 }]} id="top">
         <div class="cs-hero-panel">
           <div class="cs-hero-text">
             <p class="eyebrow hero-in">Case study{d.client && <> · {d.client}</>}</p>
@@ -136,8 +136,17 @@ const jsonLd = {
               </ul>
             )}
           </div>
-          {d.heroImage ? (
-            <div class="cs-hero-media hero-in" style="--delay:80ms" set:html={pictureHtml(d.heroImage, '(min-width: 960px) 560px, 92vw', { eager: true })} />
+          {hero.length > 1 ? (
+            <div class="cs-hero-frames hero-in" style="--delay:80ms">
+              {hero.slice(0, 3).map((h, i) => (
+                <figure class="cs-hero-frame">
+                  <Fragment set:html={pictureHtml(h, '(min-width: 960px) 190px, 30vw', { eager: i === 0 })} />
+                  {h.caption && <figcaption>{h.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ) : heroImage ? (
+            <div class="cs-hero-media hero-in" style="--delay:80ms" set:html={pictureHtml(heroImage, '(min-width: 960px) 560px, 92vw', { eager: true })} />
           ) : (
             <Motif />
           )}
@@ -178,10 +187,6 @@ const jsonLd = {
         </div>
       )}
 
-      {extraMedia && (
-        <div class="container cs-media" set:html={extraMedia} />
-      )}
-
       {body.faq.length > 0 && (
         <section class="container cs-faq-wrap" aria-labelledby="faq-h">
           <div class="cs-faq">
@@ -220,4 +225,5 @@ const jsonLd = {
   </main>
   <Footer />
   <script src="../../scripts/motion.ts"></script>
+  <script src="../../scripts/video.ts"></script>
 </Base>

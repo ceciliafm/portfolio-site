@@ -3,23 +3,23 @@
 //   NOTION_TOKEN=secret_xxx npm run sync
 //   NOTION_TOKEN=secret_xxx npm run sync -- --status="Cecilia review"   (preview drafts too)
 //
-// Reads rows whose Status is "Ready to publish" or "Live" (plus any --status you add),
-// writes content/case-studies/<Slug>.md and downloads "Hero image" and "Images" into
-// public/case-studies/<slug>/ with WebP and AVIF copies. The site build reads only
-// those files: the Notion token is never part of the deployed site.
+// Reads rows whose Status is "Ready to publish" or "Live" (plus any --status you add)
+// and writes content/case-studies/<Slug>.md. The site build reads only those files:
+// the Notion token is never part of the deployed site.
 //
-// The copy is written as it is in Notion. The only thing removed is a yellow
-// "Review notes" callout. Files for rows that no longer qualify are deleted.
+// MEDIA RULE: words come from Notion; images and videos never do. Media come only from
+// ~/Desktop/Portfolio website assets/case-studies/<slug>/ via `npm run media -- <slug>`
+// (see scripts/import-media.mjs). Image blocks, "Hero image" and "Images" in Notion are ignored.
+//
+// The copy is written as it is in Notion. Removed: the yellow "Review notes" callout and
+// toggles (used for old versions and notes). Files for rows that no longer qualify are deleted.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
-import { join, extname } from 'node:path';
-import sharp from 'sharp';
+import { join } from 'node:path';
 import { buildCaseStudyFile, parseKeyStats } from './lib/case-study-md.mjs';
 
 const DATA_SOURCE_ID = '4365e114-af18-81a2-a745-000b90e6157e';
 const NOTION_VERSION = '2025-09-03';
 const CONTENT_DIR = 'content/case-studies';
-const PUBLIC_DIR = 'public/case-studies';
-const WIDTHS = [480, 960, 1600];
 
 const token = process.env.NOTION_TOKEN;
 if (!token) {
@@ -95,14 +95,14 @@ const isReviewNote = (b) =>
   b.type === 'callout' &&
   (b.callout.color?.startsWith('yellow') || /^review notes/i.test(plain(b.callout.rich_text).trim()));
 
-/** Returns markdown; body images are downloaded through `saveImage`. */
-async function blocksToMd(blocks, saveImage, depth = 0) {
+/** Returns markdown. Image, video and file blocks are skipped (media rule). */
+async function blocksToMd(blocks, depth = 0) {
   const lines = [];
   const indent = '  '.repeat(depth);
   let n = 0;
   for (const b of blocks) {
     if (b.type !== 'numbered_list_item') n = 0;
-    if (isReviewNote(b)) continue;
+    if (isReviewNote(b) || b.type === 'toggle') continue;
     const v = b[b.type] ?? {};
     let text = '';
     switch (b.type) {
@@ -115,16 +115,10 @@ async function blocksToMd(blocks, saveImage, depth = 0) {
       case 'quote': lines.push(`> ${richToMd(v.rich_text)}`, ''); break;
       case 'callout': lines.push(`> ${richToMd(v.rich_text)}`, ''); break;
       case 'divider': lines.push('---', ''); break;
-      case 'image': {
-        const caption = plain(v.caption).trim();
-        const img = await saveImage(v.type === 'file' ? v.file.url : v.external.url, caption);
-        if (img) lines.push(`![${img.alt}](${img.src})`, '');
-        break;
-      }
-      default: break; // other block types are not used by the template
+      default: break; // images, videos, files and other block types are not used (media come from the assets folder)
     }
     if (b.has_children && b.type !== 'callout') {
-      const kids = await blocksToMd(await children(b.id), saveImage, depth + 1);
+      const kids = await blocksToMd(await children(b.id), depth + 1);
       if (kids.trim()) lines.push(kids);
     }
     // close a list before the next non-list block
@@ -134,32 +128,10 @@ async function blocksToMd(blocks, saveImage, depth = 0) {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
-/* ---------- Images ---------- */
-async function downloadImage(url, dir, baseName, alt) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Image download failed: ${res.status} ${url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  const meta = await sharp(buf).metadata();
-  const ext = { jpeg: '.jpg', png: '.png', webp: '.webp', gif: '.gif', avif: '.avif' }[meta.format] ?? extname(new URL(url).pathname) ?? '.jpg';
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, baseName + ext), buf);
-  const widths = WIDTHS.filter((w) => w < meta.width).concat(meta.width);
-  for (const w of widths) {
-    const img = sharp(buf).resize({ width: w });
-    await img.clone().webp({ quality: 78 }).toFile(join(dir, `${baseName}-${w}.webp`));
-    await img.clone().avif({ quality: 55 }).toFile(join(dir, `${baseName}-${w}.avif`));
-  }
-  const slug = dir.split('/').pop();
-  return { src: `/case-studies/${slug}/${baseName}${ext}`, width: meta.width, height: meta.height, alt, widths };
-}
-
-const fileUrl = (f) => (f.type === 'file' ? f.file.url : f.external.url);
-const fileAlt = (f) => f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
-
 /* ---------- Run ---------- */
 const existingDates = {};
 if (existsSync(CONTENT_DIR)) {
-  for (const f of readdirSync(CONTENT_DIR)) {
+  for (const f of readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))) {
     const m = readFileSync(join(CONTENT_DIR, f), 'utf8').match(/^publishedAt: "(.*)"$/m);
     if (m) existingDates[f.replace(/\.md$/, '')] = m[1];
   }
@@ -181,17 +153,7 @@ const kept = new Set();
 for (const page of pages) {
   const slug = prop(page, 'Slug');
   if (!slug) { console.warn(`Skipped "${prop(page, 'Title')}": no Slug.`); continue; }
-  const dir = join(PUBLIC_DIR, slug);
-  rmSync(dir, { recursive: true, force: true });
-
-  const heroFiles = prop(page, 'Hero image') || [];
-  const heroImage = heroFiles[0] ? await downloadImage(fileUrl(heroFiles[0]), dir, 'hero', fileAlt(heroFiles[0])) : undefined;
-  const images = [];
-  for (const [i, f] of (prop(page, 'Images') || []).entries()) images.push(await downloadImage(fileUrl(f), dir, `image-${i + 1}`, fileAlt(f)));
-
-  let bodyImg = 0;
-  const saveImage = (url, caption) => downloadImage(url, dir, `body-${++bodyImg}`, caption);
-  const body = await blocksToMd(await children(page.id), saveImage);
+  const body = await blocksToMd(await children(page.id));
 
   const cs = {
     title: prop(page, 'Title'),
@@ -212,8 +174,6 @@ for (const page of pages) {
     // First sync date is kept as the publish date; Notion's last edit is the modified date.
     publishedAt: existingDates[slug] ?? new Date().toISOString().slice(0, 10),
     updatedAt: String(prop(page, 'Last edited')).slice(0, 10),
-    heroImage,
-    images,
   };
   writeFileSync(join(CONTENT_DIR, `${slug}.md`), buildCaseStudyFile(cs, body));
   kept.add(slug);
@@ -239,11 +199,10 @@ for (const page of allRows) {
 writeFileSync('content/home-cards.json', JSON.stringify(homeCards, null, 2) + '\n');
 console.log(`Wrote content/home-cards.json (${Object.keys(homeCards).length} cards)`);
 
-for (const f of readdirSync(CONTENT_DIR)) {
+for (const f of readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))) {
   const slug = f.replace(/\.md$/, '');
   if (!kept.has(slug)) {
     rmSync(join(CONTENT_DIR, f));
-    rmSync(join(PUBLIC_DIR, slug), { recursive: true, force: true });
     console.log(`Removed ${slug} (no longer ${statuses.join(' / ')})`);
   }
 }

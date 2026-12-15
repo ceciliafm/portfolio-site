@@ -1,5 +1,6 @@
 ---
 import { testimonials } from '../content/copy';
+import Testimonial from './Testimonial.astro';
 ---
 <section class="section" id="testimonials" aria-labelledby="testimonials-h">
   <div class="container">
@@ -10,17 +11,7 @@ import { testimonials } from '../content/copy';
     <ul class="grid">
       {testimonials.items.map((t, i) => (
         <li class="glass reveal" style={`--delay:${(i % 2) * 60}ms`}>
-          <figure>
-            <blockquote><p>“{t.quote}”</p></blockquote>
-            <figcaption>
-              <span class="names"><span class="who">{t.name}</span><span class="role">{t.role}</span></span>
-              {t.logo && (
-                <span class="logo-chip">
-                  <img src={t.logo.src} alt="" width={t.logo.width} height="24" loading="lazy" decoding="async" />
-                </span>
-              )}
-            </figcaption>
-          </figure>
+          <Testimonial t={t} />
         </li>
       ))}
     </ul>
@@ -30,23 +21,7 @@ import { testimonials } from '../content/copy';
 <style>
   .grid { display: grid; gap: 16px; }
   @media (min-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-  li { border-radius: var(--radius-card); padding: clamp(24px, 3vw, 36px); }
-  figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; }
-  blockquote { margin: 0; }
-  blockquote p { font-size: 1.0625rem; line-height: 1.6; max-width: var(--measure); }
-  figcaption { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--hairline); }
-  .names { display: grid; gap: 2px; }
-  .logo-chip {
-    margin-left: auto;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    height: 40px;
-    padding: 0 12px;
-    background: #ffffff; /* stays white in dark mode so dark logos remain visible */
-    border-radius: 10px;
-  }
-  .logo-chip img { height: 24px; width: auto; }
-  .who { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
-  .role { font-size: 0.9375rem; color: var(--text-muted); }
+  li { border-radius: var(--radius-card); padding: clamp(24px, 3vw, 36px); display: flex; }
+  li :global(.testimonial) { flex: 1; }
+  li :global(.testimonial.reveal) { opacity: 1; transform: none; } /* the card itself reveals */
 </style>

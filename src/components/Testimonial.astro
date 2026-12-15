@@ -1,0 +1,6 @@
+---
+import { testimonialHtml, type Testimonial } from '../lib/testimonial';
+interface Props { t: Testimonial; size?: 'large' | 'card' }
+const { t, size = 'card' } = Astro.props;
+---
+<Fragment set:html={testimonialHtml(t, size)} />

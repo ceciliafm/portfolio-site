@@ -26,7 +26,6 @@ status: "Cecilia review"
 priority: 3
 publishedAt: "2026-12-15"
 updatedAt: "2026-12-14"
-images: []
 ---
 ## The challenge
 

@@ -6,7 +6,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "og": "node scripts/make-og.mjs",
-    "sync": "node scripts/sync-case-studies.mjs"
+    "sync": "node scripts/sync-case-studies.mjs",
+    "media": "node scripts/import-media.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

@@ -1,14 +1,14 @@
-// Open Graph image (1200x630) for each case study without a hero image:
+// Open Graph image (1200x630) for each case study without a single hero image:
 // title, client and the first key stat, in the site's type and cobalt.
 import type { APIRoute } from 'astro';
 import { Resvg } from '@resvg/resvg-js';
-import { getCaseStudies, clientParts, type CaseStudy } from '../../../lib/case-studies';
+import { getCaseStudies, getMedia, clientParts, type CaseStudy } from '../../../lib/case-studies';
 import { hero } from '../../../content/copy';
 import { site, accents } from '../../../site.config';
 
 export async function getStaticPaths() {
   const all = await getCaseStudies();
-  return all.filter((cs) => !cs.data.heroImage).map((cs) => ({ params: { slug: cs.data.slug }, props: { cs } }));
+  return all.filter((cs) => getMedia(cs.data.slug).hero.length !== 1).map((cs) => ({ params: { slug: cs.data.slug }, props: { cs } }));
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');

@@ -96,7 +96,7 @@ NOTION_TOKEN=secret_xxx npm run sync -- --status="Cecilia review" # also pull re
 
 3. Check the diff, commit, push. Vercel rebuilds.
 
-What the sync does: writes one markdown file per row (frontmatter from the properties, the page body as markdown), drops the yellow "Review notes" callout, downloads "Hero image", "Images" and any image in the page body into `public/case-studies/<slug>/` with WebP and AVIF copies at 480, 960 and 1600px, and deletes files for rows that no longer qualify. The copy is never rewritten. `publishedAt` is the date a row was first synced and is kept on later syncs.
+What the sync does: writes one markdown file per row (frontmatter from the properties, the page body as markdown), drops the yellow "Review notes" callout and any toggles, writes the homepage card copy for every row to `content/home-cards.json`, and deletes files for rows that no longer qualify. The copy is never rewritten. `publishedAt` is the date a row was first synced and is kept on later syncs. **The sync never pulls images or videos from Notion.**
 
 Production builds (`VERCEL_ENV=production`) only build rows whose status is Ready to publish or Live. Preview builds also build any other synced row, marked `noindex` and left out of the sitemap and `/llms.txt`.
 
@@ -110,11 +110,18 @@ Production builds (`VERCEL_ENV=production`) only build rows whose status is Read
 | A list where every item starts with inline code: `` `T1` Title card `` | Numbered step chips (the slot diagram) |
 | A list where every item is `value \| label` | Stat tiles inside the body |
 | A quote block | Pull quote |
-| An image (caption = alt text) | Wide figure; two or more portrait images in a row become 9:16 phone frames |
-| "Images" property (file name = caption and alt text) | Shown after the body, before the FAQ, with the same rules |
-| "Hero image" property | Beside the title; also used as the share image |
+| A quote block ending `— Name, Title, Company` | Testimonial (large quote, name, title and company, square marker) |
+| Images, videos, "Hero image", "Images" | **Ignored.** Media come from the assets folder (below) |
 
-Without a hero image the hero is a typographic cobalt-tint panel with the square motif, and the share image is generated (`/og/work/<slug>.png`: title, client, first key stat).
+### Media: only from the assets folder
+
+Words come from Notion. Images and videos come only from **`~/Desktop/Portfolio website assets/case-studies/<slug>/`**, placed as that folder's README says.
+
+1. Write `content/case-studies/<slug>.media.json` from the folder's README: `hero` (one image, or three 9:16 frames with captions) and `sections`, keyed by the `## Section` heading each block goes under. A block is a `figure` (one image or video) or a `row` of 2 to 4 tall 9:16 frames with one caption. Captions come from the README and are also the alt text.
+2. Run `npm run media -- <slug>` (needs ffmpeg: `brew install ffmpeg`). It copies the listed files into `public/case-studies/<slug>/`, makes WebP and AVIF sizes of every image, re-encodes every video for the web (720px wide, H.264, about 1 to 3 MB) with a WebP poster, and records sizes in the media file.
+3. Commit and push.
+
+Media blocks sit at the end of their section. Videos are muted, loop, play while on screen and have controls; with reduced motion they never autoplay. Without hero media the hero is the typographic cobalt-tint panel with the square motif. Unless there is a single hero image, the share image is generated (`/og/work/<slug>.png`: title, client, first key stat).
 
 ### Homepage cards
 

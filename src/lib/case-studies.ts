@@ -7,15 +7,38 @@
  * - A list where every item starts with inline code (`T1` Title card) becomes the
  *   numbered step / process component (rounded chips with short codes).
  * - A list where every item is "value | label" becomes stat tiles.
- * - A quote block becomes a pull quote.
- * - Images in the body become figures; two or more portrait images in a row
- *   become a row of 9:16 phone frames. The caption is also the alt text.
+ * - A quote block becomes a pull quote. A quote block that ends
+ *   "— Name, Title, Company" becomes a testimonial.
+ * - Media never come from the markdown or Notion. They come from
+ *   content/case-studies/<slug>.media.json (built by `npm run media -- <slug>` from
+ *   ~/Desktop/Portfolio website assets/case-studies/<slug>/) and are placed at the
+ *   end of the "## Section" they are listed under.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { markdownToHast, hastToHtml } from 'satteri';
+import { existsSync, readFileSync } from 'node:fs';
+import { parseTestimonial, testimonialHtml } from './testimonial';
 
 export type CaseStudy = CollectionEntry<'caseStudies'>;
-export type CaseImage = NonNullable<CaseStudy['data']['heroImage']>;
+export type CaseImage = { src: string; width: number; height: number; alt: string; widths?: number[] };
+export type MediaItem = CaseImage & { type?: 'video' | 'figure'; poster?: string; label?: string; caption?: string };
+export type MediaBlock = (MediaItem & { type: 'figure' | 'video' }) | { type: 'row'; caption?: string; items: MediaItem[] };
+export type CaseMedia = { hero: MediaItem[]; sections: Record<string, MediaBlock[]> };
+
+/** Media placement for a case study, or an empty set when it has none. */
+export function getMedia(slug: string): CaseMedia {
+  const p = `content/case-studies/${slug}.media.json`;
+  if (!existsSync(p)) return { hero: [], sections: {} };
+  const m = JSON.parse(readFileSync(p, 'utf8'));
+  const ready = (i: any) => !!i?.src; // only items the import script has processed
+  const sections: CaseMedia['sections'] = {};
+  for (const [k, blocks] of Object.entries<any[]>(m.sections ?? {})) {
+    sections[k.toLowerCase()] = blocks
+      .map((b) => (b.type === 'row' ? { ...b, items: b.items.filter(ready) } : b))
+      .filter((b) => (b.type === 'row' ? b.items.length > 0 : ready(b)));
+  }
+  return { hero: (m.hero ?? []).filter(ready), sections };
+}
 
 export const PUBLISHED_STATUSES = ['Ready to publish', 'Live'];
 
@@ -67,35 +90,26 @@ export function pictureHtml(img: CaseImage, sizes: string, opts: { eager?: boole
 
 export const isPortrait = (img: { width: number; height: number }) => img.height > img.width * 1.15;
 
-/** One wide figure per landscape image; consecutive portrait images share a row of phone frames. */
-export function mediaHtml(images: CaseImage[]): string {
-  const out: string[] = [];
-  let phones: CaseImage[] = [];
-  const flush = () => {
-    if (!phones.length) return;
-    if (phones.length === 1) out.push(figureHtml(phones[0], 'cs-figure cs-figure-single-phone'));
-    else
-      out.push(
-        `<div class="cs-phones" data-items="${Math.min(phones.length, 3)}">${phones
-          .map((p) => figureHtml(p, 'cs-phone', '(min-width: 760px) 300px, 45vw'))
-          .join('')}</div>`,
-      );
-    phones = [];
-  };
-  for (const img of images) {
-    if (isPortrait(img)) phones.push(img);
-    else {
-      flush();
-      out.push(figureHtml(img, 'cs-figure'));
-    }
+function frameHtml(item: MediaItem, sizes: string) {
+  if (item.type === 'video' || /\.mp4$/i.test(item.src)) {
+    const label = esc(item.label ?? item.caption ?? '');
+    return `<video class="cs-video" src="${esc(item.src)}"${item.poster ? ` poster="${esc(item.poster)}"` : ''} width="${item.width}" height="${item.height}" muted loop playsinline controls preload="none" aria-label="${label}" data-autoplay></video>`;
   }
-  flush();
-  return out.join('\n');
+  return pictureHtml(item, sizes);
 }
 
-function figureHtml(img: CaseImage, cls: string, sizes = '(min-width: 1100px) 1040px, 92vw') {
-  const cap = img.alt ? `<figcaption>${esc(img.alt)}</figcaption>` : '';
-  return `<figure class="${cls} reveal">${pictureHtml(img, sizes)}${cap}</figure>`;
+/** A media block from the media file: a wide figure, a single video, or a row of 9:16 frames. */
+export function mediaBlockHtml(block: MediaBlock): string {
+  if (block.type === 'row') {
+    const n = Math.min(block.items.length, 4);
+    const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : '';
+    return `<figure class="cs-row reveal"><div class="cs-phones" data-items="${n}">${block.items
+      .map((i) => `<div class="cs-phone">${frameHtml(i, '(min-width: 760px) 260px, 30vw')}</div>`)
+      .join('')}</div>${cap}</figure>`;
+  }
+  const portrait = isPortrait(block);
+  const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : '';
+  return `<figure class="${portrait ? 'cs-figure cs-figure-single-phone' : 'cs-figure'} reveal">${frameHtml(block, '(min-width: 1100px) 1040px, 92vw')}${cap}</figure>`;
 }
 
 /* ---------- Body renderer ---------- */
@@ -156,17 +170,9 @@ function statList(list: Node): Node | null {
 }
 
 function pullQuote(bq: Node): Node {
+  const t = parseTestimonial(textOf(bq).trim());
+  if (t) return { type: 'raw', value: testimonialHtml(t, 'large') } as Node;
   return el('figure', { className: ['cs-pullquote', 'reveal'] }, [el('blockquote', {}, elements(bq.children))]);
-}
-
-/** The images of a paragraph that holds only images, else null. */
-function imagesOf(p: Node, known: Map<string, CaseImage>): CaseImage[] | null {
-  const kids = (p.children ?? []).filter((n) => !(n.type === 'text' && !n.value?.trim()));
-  if (!kids.length || !kids.every((n) => isEl(n, 'img'))) return null;
-  return kids.map((n) => {
-    const src = String(n.properties?.src ?? '');
-    return known.get(src) ?? { src, alt: String(n.properties?.alt ?? ''), width: 1600, height: 900 };
-  });
 }
 
 export interface RenderedBody {
@@ -177,31 +183,23 @@ export interface RenderedBody {
 }
 
 /** Renders the markdown body. The FAQ section is returned separately so it sits after the media blocks. */
-export function renderBody(markdown: string, knownImages: CaseImage[] = []): RenderedBody {
+export function renderBody(markdown: string, media: CaseMedia['sections'] = {}): RenderedBody {
   const tree = markdownToHast(markdown) as unknown as Node;
-  const known = new Map(knownImages.map((i) => [i.src, i]));
   const main: Node[] = [];
   const faqNodes: Node[] = [];
   const faq: RenderedBody['faq'] = [];
   const headings: RenderedBody['headings'] = [];
   let inFaq = false;
-  // consecutive image-only paragraphs are laid out together (e.g. a row of phone frames)
-  let pending: CaseImage[] = [];
-  const flushImages = () => {
-    if (pending.length) (inFaq ? faqNodes : main).push({ type: 'raw', value: mediaHtml(pending) } as Node);
-    pending = [];
+  // media listed under a section heading go at the end of that section
+  let section = '';
+  const flushMedia = () => {
+    for (const b of media[section.toLowerCase()] ?? []) main.push({ type: 'raw', value: mediaBlockHtml(b) } as Node);
+    section = '';
   };
 
   for (const n of tree.children ?? []) {
     if (n.type !== 'element') continue;
-    if (n.tagName === 'p') {
-      const imgs = imagesOf(n, known);
-      if (imgs) {
-        pending.push(...imgs);
-        continue;
-      }
-    }
-    flushImages();
+    if (n.tagName === 'h2' || n.tagName === 'h1') flushMedia();
     const target = inFaq ? faqNodes : main;
 
     if (n.tagName === 'h1') n.tagName = 'h2'; // the page has one H1: the title
@@ -209,6 +207,7 @@ export function renderBody(markdown: string, knownImages: CaseImage[] = []): Ren
       const text = textOf(n).trim();
       inFaq = /^faq$|^frequently asked questions$/i.test(text);
       if (inFaq) continue; // the FAQ block renders its own heading
+      section = text;
       const id = slugify(text);
       headings.push({ id, text });
       main.push(el('h2', { id, className: ['reveal'] }, n.children ?? []));
@@ -249,9 +248,11 @@ export function renderBody(markdown: string, knownImages: CaseImage[] = []): Ren
       target.push(pullQuote(n));
       continue;
     }
+    // markdown images are not used: media come from the media file
+    if (n.tagName === 'p' && elements(n.children).length && elements(n.children).every((c) => isEl(c, 'img'))) continue;
     target.push(n);
   }
-  flushImages();
+  flushMedia();
 
   const toHtml = (nodes: Node[]) =>
     nodes.map((n) => (n.type === 'raw' ? n.value ?? '' : hastToHtml(n as any))).join('\n');
