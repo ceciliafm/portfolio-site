@@ -189,7 +189,7 @@ export const contact = {
   // Cecilia, 8 Dec: "US contracts via US LLC." removed; location line moved above availability.
   lines: [
     'Based in Lisbon, working with teams across Europe and the Americas.',
-    'Open to in-house marketing roles and select fractional engagements.',
+    'Open to contract and fractional engagements, and select in-house marketing roles.',
   ],
 };
 
