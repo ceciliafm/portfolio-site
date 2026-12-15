@@ -1,0 +1,95 @@
+---
+/**
+ * /work and /work/tag/<tag>: every case study as a card, with tag filters.
+ * Without JS each tag is a link to its own filtered page. With JS the click
+ * filters in place (no reload) and updates the address bar.
+ */
+import CaseCard from '../CaseCard.astro';
+import { work } from '../../content/copy';
+import { clientParts, tagSlug, type CaseStudy } from '../../lib/case-studies';
+
+interface Props { all: CaseStudy[]; active?: string }
+const { all, active } = Astro.props;
+const tags = [...new Set(all.flatMap((c) => c.data.tags))];
+---
+<section class="container work-index" id="top" aria-labelledby="work-title">
+  <header class="section-head">
+    <p class="eyebrow hero-in">{work.eyebrow}</p>
+    <h1 id="work-title" class="h2 hero-in" style="--delay:40ms">{work.heading}</h1>
+  </header>
+
+  <nav class="filters hero-in" style="--delay:80ms" aria-label="Filter by tag" data-filters>
+    <ul class="pill-list">
+      <li><a class="pill filter" href="/work" data-tag="" aria-current={!active ? 'page' : undefined}>All</a></li>
+      {tags.map((t) => (
+        <li>
+          <a class="pill filter" href={`/work/tag/${tagSlug(t)}`} data-tag={tagSlug(t)} aria-current={active === tagSlug(t) ? 'page' : undefined}>{t}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+  <ul class="cards">
+    {all.map((cs, i) => {
+      const slugs = cs.data.tags.map(tagSlug);
+      return (
+        <CaseCard
+          title={cs.data.title}
+          body={cs.data.oneLiner}
+          meta={[clientParts(cs.data.client).name, cs.data.years]}
+          tags={cs.data.tags}
+          href={`/work/${cs.data.slug}`}
+          level="h2"
+          layout="wide"
+          delay={i * 60}
+          tagSlugs={slugs}
+          hidden={!!active && !slugs.includes(active)}
+        />
+      );
+    })}
+  </ul>
+</section>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-filters]');
+  const list = document.querySelector<HTMLUListElement>('.work-index .cards');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  if (nav && list) {
+    const apply = (tag: string) => {
+      let shown = 0;
+      list.querySelectorAll<HTMLElement>(':scope > li').forEach((card) => {
+        const match = !tag || (card.dataset.tags ?? '').split(' ').includes(tag);
+        card.hidden = !match;
+        if (match) { shown++; card.classList.add('is-visible'); }
+      });
+      nav.querySelectorAll<HTMLAnchorElement>('a[data-tag]').forEach((a) => {
+        if (a.dataset.tag === tag) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      if (status) status.textContent = `${shown} case ${shown === 1 ? 'study' : 'studies'}`;
+    };
+    nav.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-tag]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      apply(a.dataset.tag ?? '');
+      history.pushState({ tag: a.dataset.tag }, '', a.href);
+    });
+    window.addEventListener('popstate', () => {
+      const m = location.pathname.match(/\/work\/tag\/([^/]+)/);
+      apply(m ? m[1] : '');
+    });
+  }
+</script>
+
+<style>
+  .work-index { padding-top: clamp(56px, 10vw, 120px); padding-bottom: clamp(56px, 8vw, 96px); }
+  .work-index .section-head { margin-bottom: clamp(24px, 4vw, 36px); }
+  .filters { margin-bottom: clamp(28px, 4vw, 40px); }
+  .filter { text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+  .filter:hover { background: rgb(var(--accent-rgb) / 0.12); }
+  .filter[aria-current='page'] { background: var(--accent-solid); color: #e6ebff; }
+  .cards { display: grid; gap: 16px; }
+  @media (min-width: 760px) { .cards { gap: 20px; } }
+</style>

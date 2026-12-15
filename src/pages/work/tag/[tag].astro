@@ -1,0 +1,27 @@
+---
+// /work/tag/<tag>: the no-JS version of the /work filter. Not indexed; /work is canonical content.
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import Contact from '../../../components/Contact.astro';
+import Footer from '../../../components/Footer.astro';
+import WorkIndex from '../../../components/case/WorkIndex.astro';
+import { getCaseStudies, tagSlug } from '../../../lib/case-studies';
+import { hero, work } from '../../../content/copy';
+
+export async function getStaticPaths() {
+  const all = await getCaseStudies();
+  const tags = [...new Set(all.flatMap((c) => c.data.tags))];
+  return tags.map((t) => ({ params: { tag: tagSlug(t) }, props: { all, label: t } }));
+}
+const { all, label } = Astro.props;
+const { tag } = Astro.params;
+---
+<Base title={`${label} | ${work.eyebrow} | ${hero.name}`} noindex>
+  <Nav />
+  <main id="main">
+    <WorkIndex all={all} active={tag} />
+    <Contact />
+  </main>
+  <Footer />
+  <script src="../../../scripts/motion.ts"></script>
+</Base>

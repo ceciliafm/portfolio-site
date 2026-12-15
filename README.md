@@ -79,3 +79,43 @@ scripts/make-og.mjs      regenerates og.png and favicons
 ```
 
 See `DEPLOY.md` for Vercel and the domain, and `TODO.md` for open items.
+
+## Case studies (/work)
+
+Case studies are markdown files in **`content/case-studies/<slug>.md`**, synced from the Notion database **Case studies — CMS**. The site build reads only these files; no Notion key is used on Vercel.
+
+### Re-sync from Notion
+
+1. One-time: in Notion, create an internal integration (Settings, Connections, Develop or manage integrations), copy its secret, and share the "Case studies — CMS" database with it (database menu, Connections).
+2. Run:
+
+```bash
+NOTION_TOKEN=secret_xxx npm run sync                            # rows with Status "Ready to publish" or "Live"
+NOTION_TOKEN=secret_xxx npm run sync -- --status="Cecilia review" # also pull review rows, for a preview
+```
+
+3. Check the diff, commit, push. Vercel rebuilds.
+
+What the sync does: writes one markdown file per row (frontmatter from the properties, the page body as markdown), drops the yellow "Review notes" callout, downloads "Hero image", "Images" and any image in the page body into `public/case-studies/<slug>/` with WebP and AVIF copies at 480, 960 and 1600px, and deletes files for rows that no longer qualify. The copy is never rewritten. `publishedAt` is the date a row was first synced and is kept on later syncs.
+
+Production builds (`VERCEL_ENV=production`) only build rows whose status is Ready to publish or Live. Preview builds also build any other synced row, marked `noindex` and left out of the sitemap and `/llms.txt`.
+
+### Writing in Notion: what the template does with it
+
+| In the Notion page | On the site |
+| --- | --- |
+| Empty property (One-liner, TL;DR, Key stats, Role...) | That block is hidden |
+| Key stats, one per line: `value \| label` | Stat tiles under the TL;DR (first 4) |
+| `## FAQ`, then paragraphs that start with a **bold question** | Accordion, plus FAQPage structured data |
+| A list where every item starts with inline code: `` `T1` Title card `` | Numbered step chips (the slot diagram) |
+| A list where every item is `value \| label` | Stat tiles inside the body |
+| A quote block | Pull quote |
+| An image (caption = alt text) | Wide figure; two or more portrait images in a row become 9:16 phone frames |
+| "Images" property (file name = caption and alt text) | Shown after the body, before the FAQ, with the same rules |
+| "Hero image" property | Beside the title; also used as the share image |
+
+Without a hero image the hero is a typographic cobalt-tint panel with the square motif, and the share image is generated (`/og/work/<slug>.png`: title, client, first key stat).
+
+### Linking homepage cards
+
+Each "Selected Work" item in `src/content/copy.ts` has a `slug`. When a case study with that slug is built, the card links to it and shows the case study's tags.

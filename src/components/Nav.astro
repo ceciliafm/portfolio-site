@@ -1,15 +1,18 @@
 ---
 import { hero, contactLinks } from '../content/copy';
+// On the homepage the links scroll to sections; elsewhere they go back to them.
+const home = Astro.url.pathname === '/';
+const base = home ? '' : '/';
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'Work' },
-  { href: '#testimonials', label: 'Testimonials' },
-  { href: '#contact', label: 'Contact' },
+  { href: `${base}#about`, label: 'About' },
+  { href: `${base}#work`, label: 'Work' },
+  { href: `${base}#testimonials`, label: 'Testimonials' },
+  { href: '#contact', label: 'Contact' }, // every page ends with the Let's talk section
 ];
 ---
 <header class="nav-wrap">
   <nav class="nav glass glass-tint" aria-label="Main">
-    <a class="brand" href="#top">{hero.name}<span class="mark" aria-hidden="true">.</span></a>
+    <a class="brand" href={home ? '#top' : '/'}>{hero.name}<span class="mark" aria-hidden="true">.</span></a>
     <ul class="links">
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>

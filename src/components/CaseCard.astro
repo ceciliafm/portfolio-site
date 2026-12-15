@@ -1,0 +1,92 @@
+---
+/**
+ * Work card: homepage "Selected Work", the /work index and "Related" on case study pages.
+ * With href, the title is a link stretched over the whole card (tags stay plain pills).
+ */
+interface Props {
+  title: string;
+  body: string;
+  meta: string[]; // first item shows in cobalt
+  tags: string[];
+  href?: string;
+  level?: 'h2' | 'h3';
+  layout?: 'wide' | 'stack'; // wide = two columns from 960px (homepage)
+  delay?: number;
+  tagSlugs?: string[]; // for the /work filter
+  hidden?: boolean;
+}
+const { title, body, meta, tags, href, level = 'h3', layout = 'wide', delay = 0, tagSlugs, hidden = false } = Astro.props;
+const H = level;
+---
+<li class:list={['card', 'lift', 'reveal', 'case-card', layout, { linked: !!href }]} style={`--delay:${delay}ms`} data-tags={tagSlugs?.join(' ')} hidden={hidden || undefined}>
+  <article>
+    {meta.length > 0 && (
+      <p class="meta">{meta.filter(Boolean).map((m, i) => <>{i > 0 && <span aria-hidden="true">·</span>}<span>{m}</span></>)}</p>
+    )}
+    <H class="title">{href ? <a href={href}>{title}</a> : title}</H>
+    {body && <p class="body">{body}</p>}
+    {tags.length > 0 && (
+      <ul class="pill-list" aria-label="Tags">
+        {tags.map((t) => <li class="pill">{t}</li>)}
+      </ul>
+    )}
+    {href && <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>}
+  </article>
+</li>
+
+<style>
+  .case-card { position: relative; }
+  .case-card[hidden] { display: none; }
+  article { display: grid; gap: 16px; }
+  @media (min-width: 960px) {
+    .wide article {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-areas:
+        'meta body'
+        'title body'
+        'tags body';
+      grid-template-rows: auto auto 1fr;
+      column-gap: 56px;
+    }
+    .wide .meta { grid-area: meta; }
+    .wide .title { grid-area: title; }
+    .wide .body { grid-area: body; }
+    .wide .pill-list { grid-area: tags; align-self: end; }
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .meta span:first-child { color: var(--accent); }
+  .title {
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .stack .title { font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+  .title a { text-decoration: none; }
+  .title a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
+  .title a:focus-visible { outline: none; }
+  .title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .linked:hover .title a { text-decoration: underline; text-decoration-color: rgb(var(--accent-rgb) / 0.4); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .body { color: var(--text-muted); max-width: var(--measure); }
+  .linked { padding-right: clamp(56px, 6vw, 72px); }
+  .go {
+    position: absolute;
+    top: clamp(24px, 3vw, 32px);
+    right: clamp(24px, 3vw, 32px);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-btn);
+    background: var(--tint);
+    color: var(--accent);
+    transition: transform 0.2s var(--ease-out);
+  }
+  .linked:hover .go { transform: translateX(3px); }
+</style>

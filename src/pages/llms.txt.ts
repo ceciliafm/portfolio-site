@@ -3,8 +3,11 @@
 import type { APIRoute } from 'astro';
 import { seo, hero, about, work, stats, testimonials, myPath, building, contact, contactLinks, workedAcross } from '../content/copy';
 import { site } from '../site.config';
+import { getCaseStudies, isPublished } from '../lib/case-studies';
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  // Only Ready/Live case studies are listed, even in preview builds.
+  const cases = (await getCaseStudies()).filter(isPublished);
   const lines = [
     `# ${hero.name}`,
     '',
@@ -23,6 +26,19 @@ export const GET: APIRoute = () => {
     work.sub,
     ...work.items.map((w) => `- ${w.title} (${w.category}, ${w.years}): ${w.body}`),
     '',
+    ...(cases.length
+      ? [
+          '## Case studies',
+          `All case studies: ${new URL('/work', site.url).href}`,
+          '',
+          ...cases.flatMap((c) => [
+            `### [${c.data.title}](${new URL(`/work/${c.data.slug}`, site.url).href})`,
+            [c.data.client, c.data.years].filter(Boolean).join(', '),
+            c.data.tldr,
+            '',
+          ]),
+        ]
+      : []),
     '## Results',
     ...stats.items.map((s) => `- ${s.value} ${s.label}`),
     '',

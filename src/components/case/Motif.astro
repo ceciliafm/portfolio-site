@@ -1,0 +1,26 @@
+---
+// Cobalt square motif for case studies without a hero image. Decorative only.
+// A 6 x 6 field of the site's 1px-radius squares; a stepped run of solid cobalt
+// squares climbs through it, the rest are the light cobalt tint.
+const N = 6;
+const on = new Set(['5-0', '5-1', '4-1', '4-2', '3-2', '3-3', '2-3', '2-4', '1-4', '1-5', '0-5']);
+const cells = Array.from({ length: N * N }, (_, i) => {
+  const r = Math.floor(i / N), c = i % N;
+  return { r, c, on: on.has(`${r}-${c}`) };
+});
+---
+<div class="cs-motif hero-in" style="--delay:120ms" aria-hidden="true">
+  <svg viewBox="0 0 228 228" width="228" height="228" focusable="false">
+    {cells.map((s) => (
+      <rect
+        x={s.c * 40}
+        y={s.r * 40}
+        width="28"
+        height="28"
+        rx="2"
+        class={s.on ? 'sq on' : 'sq'}
+        style={`--i:${s.on ? 5 - s.r + s.c : 0}`}
+      />
+    ))}
+  </svg>
+</div>

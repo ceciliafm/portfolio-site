@@ -1,0 +1,223 @@
+---
+/**
+ * Case study template. One page per markdown file in /content/case-studies.
+ * Every block is optional: an empty field hides its block.
+ */
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import Motif from '../../components/case/Motif.astro';
+import '../../styles/case-study.css';
+import { site } from '../../site.config';
+import { hero, contactLinks } from '../../content/copy';
+import {
+  getCaseStudies,
+  relatedTo,
+  renderBody,
+  mediaHtml,
+  pictureHtml,
+  clientParts,
+  isPublished,
+  tagSlug,
+  type CaseStudy,
+} from '../../lib/case-studies';
+
+export async function getStaticPaths() {
+  const all = await getCaseStudies();
+  return all.map((cs) => ({ params: { slug: cs.data.slug }, props: { cs, all } }));
+}
+
+const { cs, all } = Astro.props as { cs: CaseStudy; all: CaseStudy[] };
+const d = cs.data;
+const knownImages = [...(d.heroImage ? [d.heroImage] : []), ...d.images];
+const body = renderBody(cs.body ?? '', knownImages);
+// Images from the "Images" property that the body does not already place.
+const inBody = new Set((cs.body ?? '').match(/\]\(([^)\s]+)/g)?.map((m) => m.slice(2)) ?? []);
+const extraMedia = mediaHtml(d.images.filter((i) => !inBody.has(i.src)));
+const related = relatedTo(cs, all);
+const client = clientParts(d.client);
+const metaRow = [
+  { label: 'Role', value: d.role },
+  { label: 'Years', value: d.years },
+  { label: 'Markets', value: d.markets },
+].filter((m) => m.value);
+const stats = d.keyStats.slice(0, 4);
+
+const url = new URL(`/work/${d.slug}`, site.url).href;
+const ogPath = d.heroImage ? d.heroImage.src : `/og/work/${d.slug}.png`;
+const personId = `${site.url}/#person`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: d.title,
+      description: d.metaDescription || d.tldr || d.oneLiner,
+      abstract: d.tldr || undefined,
+      url,
+      mainEntityOfPage: url,
+      image: new URL(ogPath, site.url).href,
+      inLanguage: 'en',
+      datePublished: d.publishedAt || undefined,
+      dateModified: d.updatedAt || d.publishedAt || undefined,
+      keywords: d.tags.join(', '),
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+      about: d.client
+        ? { '@type': 'Organization', name: client.name, ...(client.description ? { description: client.description } : {}) }
+        : undefined,
+      isPartOf: { '@id': `${site.url}/#website` },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: hero.name,
+      url: site.url,
+      sameAs: [contactLinks.linkedinUrl],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: hero.name, item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: new URL('/work', site.url).href },
+        { '@type': 'ListItem', position: 3, name: d.title, item: url },
+      ],
+    },
+    ...(body.faq.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${url}#faq`,
+            mainEntity: body.faq.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+<Base
+  title={d.seoTitle || `${d.title} | ${hero.name}`}
+  description={d.metaDescription || d.tldr || d.oneLiner}
+  ogImage={ogPath}
+  ogImageWidth={d.heroImage?.width ?? 1200}
+  ogImageHeight={d.heroImage?.height ?? 630}
+  ogImageAlt={d.heroImage?.alt || `${d.title}. ${d.client}`}
+  ogType="article"
+  jsonLd={jsonLd}
+  noindex={!isPublished(cs)}
+  articleMeta={{ published: d.publishedAt, modified: d.updatedAt, tags: d.tags }}
+>
+  <Nav />
+  <main id="main">
+    <article class="cs" aria-labelledby="cs-title">
+      <header class:list={['cs-hero', 'container', d.heroImage ? 'has-image' : 'no-image']} id="top">
+        <div class="cs-hero-panel">
+          <div class="cs-hero-text">
+            <p class="eyebrow hero-in">Case study{d.client && <> · {d.client}</>}</p>
+            <h1 id="cs-title" class="cs-title hero-in" style="--delay:40ms">{d.title}</h1>
+            {d.oneLiner && <p class="cs-oneliner hero-in" style="--delay:80ms">{d.oneLiner}</p>}
+            {metaRow.length > 0 && (
+              <dl class="cs-meta hero-in" style="--delay:110ms">
+                {metaRow.map((m) => (
+                  <div><dt class="visually-hidden">{m.label}</dt><dd>{m.value}</dd></div>
+                ))}
+              </dl>
+            )}
+            {d.tags.length > 0 && (
+              <ul class="pill-list hero-in" style="--delay:140ms" aria-label="Tags">
+                {d.tags.map((t) => <li><a class="pill" href={`/work/tag/${tagSlug(t)}`}>{t}</a></li>)}
+              </ul>
+            )}
+          </div>
+          {d.heroImage ? (
+            <div class="cs-hero-media hero-in" style="--delay:80ms" set:html={pictureHtml(d.heroImage, '(min-width: 960px) 560px, 92vw', { eager: true })} />
+          ) : (
+            <Motif />
+          )}
+        </div>
+      </header>
+
+      {d.tldr && (
+        <section class="container cs-tldr-wrap" aria-labelledby="tldr-h">
+          <div class="cs-tldr reveal">
+            <h2 id="tldr-h" class="eyebrow">TL;DR</h2>
+            <p>{d.tldr}</p>
+          </div>
+        </section>
+      )}
+
+      {stats.length > 0 && (
+        <section class="cs-stats tint-surface" aria-labelledby="stats-h">
+          <div class="container">
+            <h2 id="stats-h" class="visually-hidden">Key stats</h2>
+            <ul class="stat-grid" data-count={stats.length}>
+              {stats.map((s, i) => (
+                <li class="stat-tile glass reveal" style={`--delay:${(i % 4) * 60}ms`}>
+                  <p class="stat-value">
+                    <span class="visually-hidden">{s.value}</span>
+                    <span aria-hidden="true" data-count={s.value}>{s.value}</span>
+                  </p>
+                  {s.label && <p class="stat-label">{s.label}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {body.html.trim() && (
+        <div class="container cs-body-wrap">
+          <div class="cs-body" set:html={body.html} />
+        </div>
+      )}
+
+      {extraMedia && (
+        <div class="container cs-media" set:html={extraMedia} />
+      )}
+
+      {body.faq.length > 0 && (
+        <section class="container cs-faq-wrap" aria-labelledby="faq-h">
+          <div class="cs-faq">
+            <h2 id="faq-h" class="reveal">FAQ</h2>
+            <div class="cs-faq-list reveal" set:html={body.faqHtml} />
+          </div>
+        </section>
+      )}
+    </article>
+
+    {related.length > 0 && (
+      <section class="section cs-related" aria-labelledby="related-h">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">Related</p>
+            <h2 id="related-h" class="visually-hidden">Related case studies</h2>
+          </header>
+          <ul class="cs-related-list">
+            {related.map((r, i) => (
+              <CaseCard
+                title={r.data.title}
+                body={r.data.oneLiner}
+                meta={[clientParts(r.data.client).name, r.data.years]}
+                tags={r.data.tags}
+                href={`/work/${r.data.slug}`}
+                layout="stack"
+                delay={i * 60}
+              />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <Contact />
+  </main>
+  <Footer />
+  <script src="../../scripts/motion.ts"></script>
+</Base>

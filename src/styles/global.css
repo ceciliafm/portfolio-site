@@ -432,3 +432,32 @@ ul {
   animation: hero-in 0.5s var(--ease-out) both;
   animation-delay: var(--delay, 0ms);
 }
+
+/* ---------- Stat tiles (home "proof" band, case study results) ----------
+   Glass tiles on a cobalt-tint band. Large Geist value, short muted label. */
+.stat-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 620px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.stat-grid > .wide { grid-column: 1 / -1; }
+.stat-tile {
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 3vw, 32px);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-height: 168px;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat-label { color: var(--text-muted); font-size: 1rem; line-height: 1.45; max-width: 30ch; }

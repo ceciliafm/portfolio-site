@@ -66,6 +66,8 @@ export const work = {
   sub: 'Company names are left out; details on request.',
   items: [
     {
+      // slug: the case study this card links to, once that page is built (content/case-studies/<slug>.md)
+      slug: 'tide-video-system-three-markets',
       title: 'Two market launches for a UK fintech',
       category: 'Go-to-market',
       years: '2024–2025',
@@ -73,6 +75,7 @@ export const work = {
       body: "Led the creative and agency delivery for the client's launches in Germany and then France. Germany: a 22-version brand and performance ad set, a local photoshoot and a landing page. France, end to end: brand film, French voice-over and adapted performance video, on a creative framework built to be reused without a production rebuild.",
     },
     {
+      slug: 'tide-brand-and-product-campaigns',
       title: 'Brand and product campaigns for a scaling fintech',
       category: 'Integrated campaigns',
       years: '2022–2025',
@@ -80,6 +83,7 @@ export const work = {
       body: "Embedded brand and creative partner for three and a half years. Three annual brand campaigns and launch creative for seven products across TV, OOH, radio, DV360, CTV and social: 186 projects, 37 to 55 a year. Owned Clearcast and Peach sign-off, and pushed three interest-rate changes through every live asset within the week. For context, over the same period the client's own published figures show its UK customer base roughly doubled and its share of UK small businesses went from 7% to 14%.",
     },
     {
+      slug: 'image-salon-first-data-function',
       title: 'A first data function, built from zero',
       category: 'Data & growth',
       years: '2020–2023',
