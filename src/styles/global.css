@@ -281,7 +281,7 @@ ul {
 .pill.pill-solid {
   background: var(--accent-solid);
   border-color: var(--accent-solid);
-  color: #e6ebff;
+  color: var(--on-accent-solid);
 }
 .pill-list {
   display: flex;
@@ -431,4 +431,90 @@ ul {
 .hero-in {
   animation: hero-in 0.5s var(--ease-out) both;
   animation-delay: var(--delay, 0ms);
+}
+
+/* ---------- Yellow accent (test) ----------
+   Logo yellow #FAFF5A used like a highlighter: a fill behind ink text, never
+   text on white. Light theme: fills are the yellow, text on them is ink (18:1),
+   yellow-family text and lines use olive #6D7000 (5.3:1 on white).
+   Dark theme: the yellow is the text/mark colour (18:1) and the main button. */
+:root[data-accent='yellow'] {
+  --sun: #faff5a;
+  --ink: #0b0b0d;
+  --tint: #fdffd0; /* light highlighter: muted text 6.4:1, ink 19:1 */
+  --accent-on-tint: var(--ink);
+  --mark: var(--sun);
+  --mark-edge: rgb(11 11 13 / 0.55); /* keeps a 7px yellow square visible on white */
+  --nav-solid: #fdffd9;
+  --hl: var(--sun);
+}
+:root[data-accent='yellow'][data-theme='dark'] {
+  --tint: rgb(250 255 90 / 0.06);
+  --accent-on-tint: var(--sun);
+  --mark-edge: transparent;
+  --nav-solid: #1c1d12;
+  --hl: transparent;
+  --btn-bg: var(--sun);
+  --btn-text: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-accent='yellow']:not([data-theme='light']) {
+    --tint: rgb(250 255 90 / 0.06);
+    --accent-on-tint: var(--sun);
+    --mark-edge: transparent;
+    --nav-solid: #1c1d12;
+    --hl: transparent;
+    --btn-bg: var(--sun);
+    --btn-text: var(--ink);
+  }
+}
+/* Pills and light buttons: ink on the highlighter in light, yellow on dark */
+:root[data-accent='yellow'] .pill:not(.pill-solid),
+:root[data-accent='yellow'] .btn-tint {
+  color: var(--accent-on-tint);
+}
+/* Square markers stay yellow; a hairline edge makes them read on white */
+:root[data-accent='yellow'] .eyebrow::before {
+  background: var(--mark);
+  box-shadow: inset 0 0 0 1px var(--mark-edge);
+}
+/* Dot inside the main button: yellow on the ink button, ink on the yellow one */
+:root[data-accent='yellow'] .btn .dot {
+  background: var(--sun);
+}
+:root[data-accent='yellow'][data-theme='dark'] .btn .dot { background: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  :root[data-accent='yellow']:not([data-theme='light']) .btn .dot { background: var(--ink); }
+}
+/* Highlighter swipe behind the hero name and the nav name (light theme only) */
+:root[data-accent='yellow'] .hero .hl,
+:root[data-accent='yellow'] .nav .brand {
+  background-image: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:root[data-accent='yellow'] .nav .brand { color: var(--text); padding-inline: 2px; }
+:root[data-accent='yellow'] .hero .accent-dot,
+:root[data-accent='yellow'] .nav .brand .mark { color: var(--text); }
+:root[data-accent='yellow'][data-theme='dark'] .hero .accent-dot,
+:root[data-accent='yellow'][data-theme='dark'] .nav .brand .mark,
+:root[data-accent='yellow'][data-theme='dark'] .nav .brand { color: var(--sun); }
+@media (prefers-color-scheme: dark) {
+  :root[data-accent='yellow']:not([data-theme='light']) .hero .accent-dot,
+  :root[data-accent='yellow']:not([data-theme='light']) .nav .brand .mark,
+  :root[data-accent='yellow']:not([data-theme='light']) .nav .brand { color: var(--sun); }
+}
+/* Dark nav: a lighter yellow wash so the glass reads charcoal, not khaki */
+:root[data-accent='yellow'][data-theme='dark'] .glass.glass-tint {
+  background: linear-gradient(rgb(250 255 90 / 0.045), rgb(250 255 90 / 0.045)), var(--nav-glass);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-accent='yellow']:not([data-theme='light']) .glass.glass-tint {
+    background: linear-gradient(rgb(250 255 90 / 0.045), rgb(250 255 90 / 0.045)), var(--nav-glass);
+  }
+}
+/* Text selection as a highlighter */
+:root[data-accent='yellow'] ::selection {
+  background: var(--sun);
+  color: var(--ink);
 }

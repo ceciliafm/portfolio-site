@@ -28,7 +28,7 @@ export const site = {
    * Accent colour. Pick one of the presets below (see README for the reasoning).
    * Both pass WCAG AA on white and on the dark theme.
    */
-  accent: 'cobalt' as 'cobalt' | 'magenta',
+  accent: 'yellow' as 'cobalt' | 'magenta' | 'yellow',
 
   /**
    * Plausible analytics. Leave empty to load no analytics at all.
@@ -42,4 +42,12 @@ export const site = {
 export const accents = {
   cobalt: { light: '#2b50f6', dark: '#7b8cff', soft: '43 80 246' },
   magenta: { light: '#c2187e', dark: '#ff6fbf', soft: '194 24 126' },
+  /**
+   * Logo yellow #FAFF5A (test, 15 Dec). The yellow is too light to be text or a
+   * white-text button on white (1.08:1), so in the light theme it is a highlighter
+   * fill behind ink text (18:1), and any yellow-family text uses the derived olive
+   * #6D7000 (5.3:1). In the dark theme the yellow itself is the accent (18:1).
+   * Extra rules for it live at the end of global.css under [data-accent='yellow'].
+   */
+  yellow: { light: '#6d7000', dark: '#faff5a', soft: '250 255 90', solid: '#faff5a', onSolid: '#0b0b0d' },
 } as const;

@@ -3,10 +3,10 @@ import '../styles/global.css';
 import { site, accents } from '../site.config';
 import { seo, hero, about, contactLinks } from '../content/copy';
 
-const accent = accents[site.accent];
+const accent: { light: string; dark: string; soft: string; solid?: string; onSolid?: string } = accents[site.accent];
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
-const accentCss = `:root{--accent:${accent.light};--accent-solid:${accent.light};--accent-dark:${accent.dark};--accent-rgb:${accent.soft};}`;
+const accentCss = `:root{--accent:${accent.light};--accent-solid:${accent.solid ?? accent.light};--on-accent-solid:${accent.onSolid ?? '#e6ebff'};--accent-dark:${accent.dark};--accent-rgb:${accent.soft};}`;
 
 // Structured data for search and answer engines. Built only from the copy file.
 const personId = `${site.url}/#person`;
@@ -47,7 +47,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-accent={site.accent}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -3,7 +3,7 @@ import { hero, contactLinks } from '../content/copy';
 ---
 <section class="hero container" id="top" aria-labelledby="hero-name">
   <div class="inner">
-    <h1 id="hero-name" class="name hero-in">{hero.name}<span class="accent-dot" aria-hidden="true">.</span></h1>
+    <h1 id="hero-name" class="name hero-in"><span class="hl">{hero.name}<span class="accent-dot" aria-hidden="true">.</span></span></h1>
     <p class="line hero-in" style="--delay:60ms">{hero.line}</p>
     <ul class="pill-list hero-tags hero-in" style="--delay:100ms" aria-label="Focus areas">
       {hero.tags.map((t) => <li class="pill pill-solid">{t}</li>)}
