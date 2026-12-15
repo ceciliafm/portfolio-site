@@ -145,7 +145,6 @@
   font-size: clamp(1.125rem, 1.8vw, 1.375rem);
   line-height: 1.5;
   letter-spacing: -0.01em;
-  max-width: 62ch;
 }
 
 /* ---------- Stats band ---------- */
@@ -409,3 +408,17 @@ figcaption {
 .cs-related .section-head { margin-bottom: 24px; }
 .cs-related-list { display: grid; gap: 16px; }
 @media (min-width: 860px) { .cs-related-list { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+
+/* Gallery after the body (15 Dec: media lives here, not inside the text) */
+.cs-gallery { margin-inline: auto; }
+.cs-gallery h2.eyebrow { color: var(--accent); }
+.cs-phone-cap { margin: 8px 0 0; font-size: 0.8125rem; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 7px; }
+.cs-phone-cap::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+
+/* A testimonial inside a case study sits in a callout like the TL;DR */
+.cs-body .testimonial {
+  background: var(--tint);
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 3.4vw, 40px);
+  margin: clamp(32px, 5vw, 48px) 0;
+}

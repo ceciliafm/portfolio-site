@@ -6,7 +6,7 @@
 // MEDIA RULE: words come from Notion; images and videos come only from
 // ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as that folder's
 // README says. The placement lives in content/case-studies/<slug>.media.json
-// (hero, and media per "## Section" heading). Nothing is ever pulled from Notion.
+// (hero, media per "## Section" heading, and a gallery shown after the body). Nothing is ever pulled from Notion.
 //
 // Images get WebP and AVIF copies (480/960/1600/2400px). Videos are re-encoded for
 // the web (H.264, 720px wide, about 1-3 MB each) with a WebP poster. Needs ffmpeg
@@ -67,7 +67,8 @@ async function video(item) {
 const isVideo = (f) => /\.(mp4|mov|webm|m4v)$/i.test(f);
 const one = (item) => (isVideo(item.file) ? video(item) : image(item));
 
-const out = { ...manifest, hero: [], sections: {} };
+const out = { ...manifest, hero: [], sections: {}, gallery: [] };
+const block = async (b) => (b.type === 'row' ? { ...b, items: await Promise.all(b.items.map(one)) } : { ...b, ...(await one(b)), type: b.type ?? 'figure' });
 for (const h of manifest.hero ?? []) out.hero.push(await one(h));
 for (const [section, blocks] of Object.entries(manifest.sections ?? {})) {
   out.sections[section] = [];
@@ -77,5 +78,7 @@ for (const [section, blocks] of Object.entries(manifest.sections ?? {})) {
   }
   console.log(`  ${section}: ${blocks.length} block(s)`);
 }
+for (const b of manifest.gallery ?? []) out.gallery.push(await block(b));
+if (out.gallery.length) console.log(`  gallery: ${out.gallery.length} block(s)`);
 writeFileSync(manifestPath, JSON.stringify(out, null, 2) + '\n');
 console.log(`Media for ${slug} written to ${outDir}`);

@@ -17,6 +17,7 @@ import {
   relatedTo,
   renderBody,
   getMedia,
+  mediaBlockHtml,
   pictureHtml,
   clientParts,
   isPublished,
@@ -185,6 +186,13 @@ const jsonLd = {
         <div class="container cs-body-wrap">
           <div class="cs-body" set:html={body.html} />
         </div>
+      )}
+
+      {media.gallery.length > 0 && (
+        <section class="container cs-media cs-gallery" aria-labelledby="gallery-h">
+          <h2 id="gallery-h" class="eyebrow">Gallery</h2>
+          <Fragment set:html={media.gallery.map(mediaBlockHtml).join('')} />
+        </section>
       )}
 
       {body.faq.length > 0 && (

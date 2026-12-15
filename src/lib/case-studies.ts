@@ -23,21 +23,21 @@ export type CaseStudy = CollectionEntry<'caseStudies'>;
 export type CaseImage = { src: string; width: number; height: number; alt: string; widths?: number[] };
 export type MediaItem = CaseImage & { type?: 'video' | 'figure'; poster?: string; label?: string; caption?: string };
 export type MediaBlock = (MediaItem & { type: 'figure' | 'video' }) | { type: 'row'; caption?: string; items: MediaItem[] };
-export type CaseMedia = { hero: MediaItem[]; sections: Record<string, MediaBlock[]> };
+export type CaseMedia = { hero: MediaItem[]; sections: Record<string, MediaBlock[]>; gallery: MediaBlock[] };
 
 /** Media placement for a case study, or an empty set when it has none. */
 export function getMedia(slug: string): CaseMedia {
   const p = `content/case-studies/${slug}.media.json`;
-  if (!existsSync(p)) return { hero: [], sections: {} };
+  if (!existsSync(p)) return { hero: [], sections: {}, gallery: [] };
   const m = JSON.parse(readFileSync(p, 'utf8'));
   const ready = (i: any) => !!i?.src; // only items the import script has processed
-  const sections: CaseMedia['sections'] = {};
-  for (const [k, blocks] of Object.entries<any[]>(m.sections ?? {})) {
-    sections[k.toLowerCase()] = blocks
+  const clean = (blocks: any[]) =>
+    blocks
       .map((b) => (b.type === 'row' ? { ...b, items: b.items.filter(ready) } : b))
       .filter((b) => (b.type === 'row' ? b.items.length > 0 : ready(b)));
-  }
-  return { hero: (m.hero ?? []).filter(ready), sections };
+  const sections: CaseMedia['sections'] = {};
+  for (const [k, blocks] of Object.entries<any[]>(m.sections ?? {})) sections[k.toLowerCase()] = clean(blocks);
+  return { hero: (m.hero ?? []).filter(ready), sections, gallery: clean(m.gallery ?? []) };
 }
 
 export const PUBLISHED_STATUSES = ['Ready to publish', 'Live'];
@@ -104,7 +104,7 @@ export function mediaBlockHtml(block: MediaBlock): string {
     const n = Math.min(block.items.length, 4);
     const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : '';
     return `<figure class="cs-row reveal"><div class="cs-phones" data-items="${n}">${block.items
-      .map((i) => `<div class="cs-phone">${frameHtml(i, '(min-width: 760px) 260px, 30vw')}</div>`)
+      .map((i) => `<div class="cs-phone">${frameHtml(i, '(min-width: 760px) 260px, 30vw')}${!block.caption && i.caption ? `<p class="cs-phone-cap">${esc(i.caption)}</p>` : ''}</div>`)
       .join('')}</div>${cap}</figure>`;
   }
   const portrait = isPortrait(block);
