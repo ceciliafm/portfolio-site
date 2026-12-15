@@ -22,5 +22,5 @@ export function testimonialHtml(t: Testimonial, size: 'large' | 'card' = 'card')
   const logo = t.logo
     ? `<span class="testimonial-logo"><img src="${esc(t.logo.src)}" alt="" width="${t.logo.width}" height="24" loading="lazy" decoding="async"></span>`
     : '';
-  return `<figure class="testimonial testimonial-${size} reveal"><blockquote><p>“${esc(t.quote)}”</p></blockquote><figcaption><span class="testimonial-names"><span class="testimonial-name">${esc(t.name)}</span><span class="testimonial-role">${esc(t.role)}</span></span>${logo}</figcaption></figure>`;
+  return `<figure class="testimonial testimonial-${size} reveal"><blockquote><p>“${esc(t.quote)}”</p></blockquote><figcaption><span class="testimonial-names"><span class="testimonial-name">${esc(t.name)}</span><span class="testimonial-role">${esc(t.role)}</span></span>${logo}${size === 'large' && !t.logo ? '<span class="testimonial-squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}</figcaption></figure>`;
 }

@@ -22,7 +22,7 @@ keyStats:
 seoTitle: "Tide case study: brand-led performance creative | Cecilia Moores"
 metaDescription: "Integrated marketing for Tide: performance creative and creative testing built on the annual brand campaign, then localised for market entry in Germany and France."
 claimsCheck: "Has proposed claims"
-status: "Cecilia review"
+status: "Ready to publish"
 priority: 1
 publishedAt: "2026-12-15"
 updatedAt: "2026-12-15"
@@ -69,7 +69,7 @@ Every slot was a variable the performance team could test: the opening hook, the
 
 The performance team could brief 20 variations and know exactly what they would get: different openings and different members, enough signal for the algorithm at minimal production cost, with 6, 10 and 15-second cuts for each placement. The brand held because it was built into the system.
 
-> "She quickly understood briefs and turned them into strong, effective campaign assets. Reliable, responsive, and consistently delivered campaigns on time." — Eileen Considine, Performance Marketing, Tide
+> "Cecilia was great to work with and did a fantastic job creating video for us. She quickly understood briefs and turned them into strong, effective campaign assets." — Eileen Considine, Paid Media, Tide
 
 _Context: over the engagement Tide grew from around 400K UK members and 7% UK SME market share in 2022 to 1.8M global members and 14%+ share by 2025._
 

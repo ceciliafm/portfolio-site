@@ -1,90 +1,62 @@
 {
-  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says. Run: npm run media -- <slug>. Fields under each item other than file and caption are written by the script. 15 Dec (Cecilia): no hero images; all media in one gallery after the body; three phone videos (UK, France, Germany).",
+  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says. Run: npm run media -- <slug>. Fields under each item other than file and caption are written by the script. 15 Dec (Cecilia): no hero images; formula image under What I built; three phone videos (UK, France, Germany) under Scaling to new markets, in the text column.",
   "hero": [],
-  "sections": {},
-  "gallery": [
-    {
-      "caption": "The shared brief (slots + the copy Tide supplies per slot).",
-      "alt": "The shared brief (slots + the copy Tide supplies per slot).",
-      "type": "figure",
-      "file": "02 System/03-creating-variations-a-b.png",
-      "src": "/case-studies/tide-performance-video-system/03-creating-variations-a-b.jpg",
-      "width": 1600,
-      "height": 985,
-      "widths": [
-        480,
-        960,
-        1600,
-        2400,
-        3000
-      ]
-    },
-    {
-      "caption": "A 15s video assembled from coded frames.",
-      "alt": "A 15s video assembled from coded frames.",
-      "type": "figure",
-      "file": "02 System/01-video-structure-and-brief.png",
-      "src": "/case-studies/tide-performance-video-system/01-video-structure-and-brief.jpg",
-      "width": 1600,
-      "height": 985,
-      "widths": [
-        480,
-        960,
-        1600,
-        2400,
-        3000
-      ]
-    },
-    {
-      "caption": "Change one slot, get variation B.",
-      "alt": "Change one slot, get variation B.",
-      "type": "figure",
-      "file": "02 System/02-frame-assembly-15s.png",
-      "src": "/case-studies/tide-performance-video-system/02-frame-assembly-15s.jpg",
-      "width": 1600,
-      "height": 985,
-      "widths": [
-        480,
-        960,
-        1600,
-        2400,
-        3000
-      ]
-    },
-    {
-      "type": "row",
-      "items": [
-        {
-          "file": "03 Creative testing UK/01-uk-variation-a-15s.mp4",
-          "poster": "/case-studies/tide-performance-video-system/01-uk-variation-a-15s-poster.webp",
-          "label": "UK",
-          "type": "video",
-          "src": "/case-studies/tide-performance-video-system/01-uk-variation-a-15s.mp4",
-          "width": 720,
-          "height": 1280,
-          "caption": "UK"
-        },
-        {
-          "file": "04 Market entry DE FR/04-france-variation-15s.mp4",
-          "poster": "/case-studies/tide-performance-video-system/04-france-variation-15s-poster.webp",
-          "label": "France",
-          "type": "video",
-          "src": "/case-studies/tide-performance-video-system/04-france-variation-15s.mp4",
-          "width": 720,
-          "height": 1280,
-          "caption": "France"
-        },
-        {
-          "file": "04 Market entry DE FR/05-germany-variation-a-15s.mp4",
-          "poster": "/case-studies/tide-performance-video-system/05-germany-variation-a-15s-poster.webp",
-          "label": "Germany",
-          "type": "video",
-          "src": "/case-studies/tide-performance-video-system/05-germany-variation-a-15s.mp4",
-          "width": 720,
-          "height": 1280,
-          "caption": "Germany"
-        }
-      ]
-    }
-  ]
+  "sections": {
+    "What I built": [
+      {
+        "caption": "A 15s video assembled from coded frames.",
+        "alt": "A 15s video assembled from coded frames.",
+        "type": "figure",
+        "file": "02 System/01-video-structure-and-brief.png",
+        "src": "/case-studies/tide-performance-video-system/01-video-structure-and-brief.jpg",
+        "width": 1600,
+        "height": 985,
+        "widths": [
+          480,
+          960,
+          1600,
+          2400,
+          3000
+        ]
+      }
+    ],
+    "Scaling to new markets": [
+      {
+        "type": "row",
+        "items": [
+          {
+            "file": "03 Creative testing UK/01-uk-variation-a-15s.mp4",
+            "poster": "/case-studies/tide-performance-video-system/01-uk-variation-a-15s-poster.webp",
+            "label": "UK",
+            "type": "video",
+            "src": "/case-studies/tide-performance-video-system/01-uk-variation-a-15s.mp4",
+            "width": 720,
+            "height": 1280,
+            "caption": "UK"
+          },
+          {
+            "file": "04 Market entry DE FR/04-france-variation-15s.mp4",
+            "poster": "/case-studies/tide-performance-video-system/04-france-variation-15s-poster.webp",
+            "label": "France",
+            "type": "video",
+            "src": "/case-studies/tide-performance-video-system/04-france-variation-15s.mp4",
+            "width": 720,
+            "height": 1280,
+            "caption": "France"
+          },
+          {
+            "file": "04 Market entry DE FR/05-germany-variation-a-15s.mp4",
+            "poster": "/case-studies/tide-performance-video-system/05-germany-variation-a-15s-poster.webp",
+            "label": "Germany",
+            "type": "video",
+            "src": "/case-studies/tide-performance-video-system/05-germany-variation-a-15s.mp4",
+            "width": 720,
+            "height": 1280,
+            "caption": "Germany"
+          }
+        ]
+      }
+    ]
+  },
+  "gallery": []
 }
