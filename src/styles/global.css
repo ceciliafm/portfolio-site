@@ -267,7 +267,9 @@ ul {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 4px 14px;
+  padding: 9px 14px;
+  /* Trim the line box to cap height and baseline so the label sits optically centred, equal space above and below */
+  text-box: trim-both cap alphabetic;
   /* Cobalt text on the light cobalt tint: 5.35:1 on white, 6.2:1 in dark mode (WCAG AA) */
   border: 1px solid transparent;
   border-radius: 999px;

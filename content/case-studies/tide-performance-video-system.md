@@ -49,14 +49,10 @@ A shared language between the brief and production. Three components, one workfl
 
 Each video was assembled from coded slots in sequence, so a new variation meant changing one slot and a shorter cut meant removing one. The creative director and Tide's brand team approved the frames and the system once, upfront, which meant that when we needed to move fast, we never had to compromise on the brand. Regulated details such as terms and conditions sat in their own frames, so they could be added or removed without re-editing the video.
 
-## Built for testing
-
-Every slot was a variable the performance team could test: the opening hook, the member on screen, the product message and the length for each placement. Changing one slot while keeping the rest fixed meant each variation tested one idea, so the team could see what worked and feed it into the next batch.
-
 ## Key decisions
 
 - **Start from the brand campaign, not a blank brief.** Building performance creative on the campaign's members kept one story across TV, OOH and paid social.
-- **Design creative for learning, not just volume.** One variable changed per variation, so every test told the team something.
+- **Design creative for learning, not just volume.** Every slot was a variable the performance team could test: the opening hook, the member on screen, the product message and the length for each placement. Changing one slot while keeping the rest fixed meant each variation tested one idea, so the team could see what worked and feed it into the next batch.
 - **Approve the brand once, not every asset.** Brand sign-off went into the system upfront, so speed never cost consistency.
 - **Localise the proposition, not just the language.** Each new market got its own tone and visual register, built on the same foundations.
 
