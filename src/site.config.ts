@@ -28,7 +28,13 @@ export const site = {
    * Accent colour. Pick one of the presets below (see README for the reasoning).
    * Both pass WCAG AA on white and on the dark theme.
    */
-  accent: 'yellow' as 'cobalt' | 'magenta' | 'yellow',
+  accent: 'cobalt' as 'cobalt' | 'magenta' | 'yellow',
+
+  /**
+   * Second colour for pills only (test, 15 Dec): 'yellow' puts the logo yellow
+   * #FAFF5A on the hero tags and pills, with ink text. '' keeps pills in the accent.
+   */
+  highlight: 'yellow' as '' | 'yellow',
 
   /**
    * Plausible analytics. Leave empty to load no analytics at all.

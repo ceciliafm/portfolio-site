@@ -520,3 +520,38 @@ ul {
   }
   :root[data-accent='yellow']:not([data-theme='light']) { --nav-solid: #1c1d12; }
 }
+
+/* ---------- Yellow pills on the cobalt site (test) ----------
+   Cobalt stays the accent (squares, name, buttons, text). The logo yellow
+   #FAFF5A is a second colour for pills only, always with ink text (18:1). */
+:root[data-highlight='yellow'] {
+  --pill-bg: #fdffc4; /* light yellow; ink text 19:1 */
+  --pill-bg-hover: #faff8a;
+  --pill-text: #0b0b0d;
+}
+:root[data-highlight='yellow'][data-theme='dark'] {
+  --pill-bg: rgb(250 255 90 / 0.1);
+  --pill-bg-hover: rgb(250 255 90 / 0.18);
+  --pill-text: #faff5a; /* 14:1 on the dark tint */
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-highlight='yellow']:not([data-theme='light']) {
+    --pill-bg: rgb(250 255 90 / 0.1);
+    --pill-bg-hover: rgb(250 255 90 / 0.18);
+    --pill-text: #faff5a;
+  }
+}
+:root[data-highlight='yellow'] .pill,
+:root[data-highlight='yellow'] .btn-tint {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+}
+:root[data-highlight='yellow'] .ask-pill:hover,
+:root[data-highlight='yellow'] .btn-tint:hover {
+  background: var(--pill-bg-hover);
+}
+:root[data-highlight='yellow'] .pill.pill-solid {
+  background: #faff5a;
+  border-color: #faff5a;
+  color: #0b0b0d;
+}
