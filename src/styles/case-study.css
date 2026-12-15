@@ -134,16 +134,16 @@
   padding-block: clamp(40px, 6vw, 72px);
 }
 @media (min-width: 620px) {
-  .cs-stats .stat-grid[data-count='3'] { grid-template-columns: repeat(3, 1fr); }
+  .cs-stats .stat-grid[data-items='3'] { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 1100px) {
-  .cs-stats .stat-grid[data-count='4'] { grid-template-columns: repeat(4, 1fr); }
-  .cs-stats .stat-grid[data-count='4'] .stat-value { font-size: clamp(2.25rem, 3.3vw, 3rem); }
+  .cs-stats .stat-grid[data-items='4'] { grid-template-columns: repeat(4, 1fr); }
+  .cs-stats .stat-grid[data-items='4'] .stat-value { font-size: clamp(2.25rem, 3.3vw, 3rem); }
 }
 .cs-stats .stat-tile { min-height: 0; }
 /* Two tiles a row from the smallest screens, so four stats stay one glance */
 @media (max-width: 619px) {
-  .cs-stats .stat-grid:not([data-count='1']) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cs-stats .stat-grid:not([data-items='1']) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cs-stats .stat-tile { padding: 18px; gap: 8px; }
   .cs-stats .stat-value { font-size: clamp(1.625rem, 8vw, 2.25rem); white-space: normal; }
   .cs-stats .stat-label { font-size: 0.875rem; }
@@ -308,9 +308,9 @@ figcaption {
   max-width: 820px;
   margin-inline: auto;
 }
-.cs-phones[data-count='3'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-phones[data-items='3'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 700px) {
-  .cs-phones[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-phones[data-items='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .cs-phone { margin: 0; }
 .cs-phone img,

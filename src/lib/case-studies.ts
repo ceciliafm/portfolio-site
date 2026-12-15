@@ -76,7 +76,7 @@ export function mediaHtml(images: CaseImage[]): string {
     if (phones.length === 1) out.push(figureHtml(phones[0], 'cs-figure cs-figure-single-phone'));
     else
       out.push(
-        `<div class="cs-phones" data-count="${Math.min(phones.length, 3)}">${phones
+        `<div class="cs-phones" data-items="${Math.min(phones.length, 3)}">${phones
           .map((p) => figureHtml(p, 'cs-phone', '(min-width: 760px) 300px, 45vw'))
           .join('')}</div>`,
       );

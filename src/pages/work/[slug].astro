@@ -157,7 +157,7 @@ const jsonLd = {
         <section class="cs-stats tint-surface" aria-labelledby="stats-h">
           <div class="container">
             <h2 id="stats-h" class="visually-hidden">Key stats</h2>
-            <ul class="stat-grid" data-count={stats.length}>
+            <ul class="stat-grid" data-items={stats.length}>
               {stats.map((s, i) => (
                 <li class="stat-tile glass reveal" style={`--delay:${(i % 4) * 60}ms`}>
                   <p class="stat-value">
