@@ -1,6 +1,6 @@
 # TODO — open items for v1
 
-No copy is missing from final-copy.md, so the page shows no `[TODO]` placeholders.
+> Superseded copy source: from 15 Dec, homepage text comes only from the Notion page "Homepage copy — CMS" (see CLAUDE.md). References to final-copy.md below are historical.
 
 ## Decided (8 Dec)
 

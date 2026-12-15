@@ -1,8 +1,9 @@
 /**
  * ALL SITE COPY LIVES HERE.
  *
- * Source: final-copy.md (Notion export, approved 7 Dec 2026), used verbatim.
- * Changes Cecilia approved after the export are marked with a dated comment below.
+ * Source of truth (from 15 Dec): the Notion page "Homepage copy — CMS" (42f5e114af18811486c0ece85126ca17).
+ * Read it before changing any homepage text here. final-copy.md (7 Dec export) is superseded.
+ * Dated comments below record Cecilia's decisions.
  * Edit the text between the quotes and redeploy; nothing else needs to change.
  * Any value containing [TODO] is shown on the page as a visible placeholder.
  */
@@ -34,6 +35,8 @@ export const workedAcross = {
   languages: 'In English, Spanish and French.',
 };
 
+// Homepage text: source of truth is the Notion page "Homepage copy — CMS" (42f5e114af18811486c0ece85126ca17).
+// Read it before any change here; never write homepage copy from memory or old briefs. Synced 15 Dec.
 export const about = {
   eyebrow: 'About Me',
   heading: "Hi, I'm Cecilia",
@@ -41,19 +44,19 @@ export const about = {
   cards: [
     {
       title: 'Positioning & Product Marketing',
-      body: "I work out what a product does for its customer and say it simply. Value propositions, messaging and launch narratives, including the creative for a scaling fintech's repositioning from business account to all-in-one finance platform.",
+      body: "I define what a product means to its customer and turn it into clear positioning, value propositions, messaging and launch narratives that sales, marketing and product can all use.",
     },
     {
       title: 'Go-to-Market & Market Entry',
-      body: 'I led the creative and agency delivery for two European market launches for a UK fintech, from brief to live campaign. Each market got its own creative, language and channel adaptation; the playbook was adapted, not copied.',
+      body: 'I plan and run go-to-market for launches and new markets, adapting the proposition, tone and creative to each audience while keeping the brand consistent.',
     },
     {
       title: 'Integrated Campaigns & Creative Direction',
-      body: 'Brand campaigns and product launches across TV, OOH, radio, digital and social, under regulated sign-off. I brief, direct and review the creative until it is right, and I run the delivery behind it.',
+      body: 'I lead integrated campaigns across brand and performance, from the brief and creative direction to TV, OOH, digital and paid social, in regulated categories like fintech.',
     },
     {
       title: 'Data, Testing & AI',
-      body: 'I taught myself SQL to build a company\'s first analytics function, and I build creative testing systems so campaign decisions rest on evidence. I use AI to remove manual work, and I am building a platform that makes brand guidelines usable by AI tools.',
+      body: 'I use data and creative testing to decide what to scale. I also set up AI workflows for marketing teams, with context files, skills, connectors and scheduled agents for research, briefing and reporting.',
     },
   ],
   quote:
@@ -81,7 +84,7 @@ export const work = {
       category: 'Integrated campaigns',
       years: '2022–2025',
       tags: ['Creative direction', 'Regulated marketing'],
-      body: "Embedded brand and creative partner for three and a half years. Three annual brand campaigns and launch creative for seven products across TV, OOH, radio, DV360, CTV and social: 186 projects, 37 to 55 a year. Owned Clearcast and Peach sign-off, and pushed three interest-rate changes through every live asset within the week. For context, over the same period the client's own published figures show its UK customer base roughly doubled and its share of UK small businesses went from 7% to 14%.",
+      body: "Embedded brand and creative partner for 3.5+ years. Three annual brand campaigns and launch creative for six products across TV, OOH, radio, DV360, CTV and social: 180+ projects, 37 to 55 a year. Owned Clearcast and Peach sign-off, with same-week interest-rate updates across every live asset. For context, over the same period the client's own published figures show its UK customer base roughly doubled and its share of UK small businesses went from 7% to 14%.",
     },
     {
       slug: 'image-salon-first-data-function',
@@ -164,7 +167,7 @@ export const myPath = {
   rows: [
     { title: 'Brand Manager (Fractional)', company: 'Performance marketing agency', dates: '2025 → Now' },
     { title: 'Head of Operations & Integrated Marketing', company: 'Creative agency, embedded with a UK fintech', dates: '2022 → 2025' },
-    { title: 'Data & Growth Analyst', company: 'Photo post-production & AI editing', dates: '2020 → 2023' },
+    { title: 'Data Analyst', company: 'Photo post-production & AI editing', dates: '2020 → 2023' },
     { title: 'Business Development & GTM, Europe', company: 'Photo post-production & AI editing', dates: '2019 → 2020' },
   ],
   button: 'View full career',

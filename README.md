@@ -15,7 +15,16 @@ Node 22.23 or newer is required (Astro 7).
 
 ## Edit the copy
 
-All words on the page live in **one file: `src/content/copy.ts`**.
+**Where the words come from (standing rules, 15 Dec):**
+
+- Homepage text comes only from the Notion page **"Homepage copy — CMS"** (id `42f5e114af18811486c0ece85126ca17`). Edit it there first, then sync it into `src/content/copy.ts`. Never write homepage copy from memory or from old briefs or exports.
+- Case study pages and homepage work cards come only from the Notion database **"Case studies — CMS"** (cards use Card title, Card summary and Card tags; see "Case studies" below).
+- Media comes only from `~/Desktop/Portfolio website assets/`, never from Notion.
+- The homepage never names clients (testimonial credits excepted).
+- Sections marked 🟡 on the Notion homepage page are not approved: the live site doesn't change for those unless Cecilia asks.
+- `final-copy.md` (the 7 Dec Notion export) and the older Framer copy are **superseded**. Don't use them.
+
+On the site, the homepage words live in **one file: `src/content/copy.ts`**.
 
 - Change the text between the quotes and save. The dev server updates instantly.
 - Keep the quote style: text in `'single quotes'` must escape apostrophes as `\'`, or switch that line to `"double quotes"`.
@@ -23,7 +32,7 @@ All words on the page live in **one file: `src/content/copy.ts`**.
 - If a piece of copy is missing, write `[TODO]` in it so it is easy to find; see `TODO.md` for the current list.
 - After changing the hero name, hero line or tags, run `npm run og` to regenerate the social preview image (`public/og.png`) and favicons.
 
-Changes Cecilia approved after the Notion export are marked with a dated comment in the file: the Frontline Growth tile reads **9 brands**, the Tide retainer tile stays at **+90%** as in final-copy.md, and Samuel Doualle's credit spells out **Frontline Growth**.
+Some lines carry a dated comment recording a decision of Cecilia's (for example the **9 brands** and **+90%** tiles). If the Notion page and a comment disagree, the Notion page wins; ask Cecilia before changing a decided line.
 
 ## Turn optional sections on or off
 
