@@ -40,7 +40,8 @@ const jsonLd = {
   ],
 };
 ---
-<Base title={`${work.eyebrow} | ${hero.name}`} jsonLd={jsonLd}>
+{/* With no published case study yet, the page exists but is kept out of search. */}
+<Base title={`${work.eyebrow} | ${hero.name}`} jsonLd={jsonLd} noindex={all.length === 0}>
   <Nav />
   <main id="main">
     <WorkIndex all={all} />

@@ -11,6 +11,7 @@ const drafts = existsSync(dir)
       .filter((f) => !/^status: "(Ready to publish|Live)"$/m.test(readFileSync(`${dir}/${f}`, 'utf8')))
       .map((f) => `/work/${f.replace(/\.md$/, '')}`)
   : [];
+const anyPublished = existsSync(dir) && readdirSync(dir).some((f) => f.endsWith('.md') && /^status: "(Ready to publish|Live)"$/m.test(readFileSync(`${dir}/${f}`, 'utf8')));
 
 export default defineConfig({
   site: site.url,
@@ -19,7 +20,7 @@ export default defineConfig({
       lastmod: new Date(),
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '');
-        return !path.startsWith('/work/tag/') && !drafts.includes(path);
+        return !path.startsWith('/work/tag/') && !drafts.includes(path) && (anyPublished || path !== '/work');
       },
     }),
   ],
