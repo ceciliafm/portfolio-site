@@ -116,6 +116,6 @@ Production builds (`VERCEL_ENV=production`) only build rows whose status is Read
 
 Without a hero image the hero is a typographic cobalt-tint panel with the square motif, and the share image is generated (`/og/work/<slug>.png`: title, client, first key stat).
 
-### Linking homepage cards
+### Homepage cards
 
-Each "Selected Work" item in `src/content/copy.ts` has a `slug`. When a case study with that slug is built, the card links to it and shows the case study's tags.
+Each "Selected Work" item in `src/content/copy.ts` names a Notion row by `slug`. When that row has a **Card title**, the card uses the row's Card title, Card summary, Card tags (first tag = eyebrow, the rest are pills) and Years, read from `content/home-cards.json`, which `npm run sync` writes for every row whatever its status. Cards whose row has no Card title yet keep the copy in copy.ts. A card links to its case study only when that page is built (Ready to publish or Live in production).

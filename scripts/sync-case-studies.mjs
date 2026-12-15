@@ -220,6 +220,25 @@ for (const page of pages) {
   console.log(`Wrote ${slug} (${cs.status})`);
 }
 
+// Homepage card copy (Card title, Card summary, Card tags, Years) for every row that has a
+// Card title, whatever its status, so the homepage cards always use the Notion words.
+const allRows = [];
+cursor = undefined;
+do {
+  const r = await notion(`data_sources/${DATA_SOURCE_ID}/query`, { start_cursor: cursor });
+  allRows.push(...r.results);
+  cursor = r.has_more ? r.next_cursor : undefined;
+} while (cursor);
+const homeCards = {};
+for (const page of allRows) {
+  const slug = prop(page, 'Slug');
+  const title = prop(page, 'Card title');
+  if (!slug || !title) continue;
+  homeCards[slug] = { title, summary: prop(page, 'Card summary'), tags: prop(page, 'Card tags') || [], years: prop(page, 'Years') };
+}
+writeFileSync('content/home-cards.json', JSON.stringify(homeCards, null, 2) + '\n');
+console.log(`Wrote content/home-cards.json (${Object.keys(homeCards).length} cards)`);
+
 for (const f of readdirSync(CONTENT_DIR)) {
   const slug = f.replace(/\.md$/, '');
   if (!kept.has(slug)) {

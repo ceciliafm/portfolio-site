@@ -1,31 +1,19 @@
 ---
 import { work } from '../content/copy';
 import CaseCard from './CaseCard.astro';
-import { getCaseStudies } from '../lib/case-studies';
-// Each card links to its case study when that page is built, and then shows the case study's tags.
-const cases = new Map((await getCaseStudies()).map((c) => [c.data.slug, c]));
+import { getHomeCards } from '../lib/home-cards';
+const cards = await getHomeCards();
 ---
 <section class="section" id="work" aria-labelledby="work-h">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow">{work.eyebrow}</p>
       <h2 id="work-h" class="h2">{work.heading}</h2>
-      <p class="lede">{work.sub}</p>
     </header>
     <ul class="list">
-      {work.items.map((w, i) => {
-        const cs = cases.get(w.slug);
-        return (
-          <CaseCard
-            title={w.title}
-            body={w.body}
-            meta={[w.category, w.years]}
-            tags={cs ? cs.data.tags : w.tags}
-            href={cs ? `/work/${cs.data.slug}` : undefined}
-            delay={i * 60}
-          />
-        );
-      })}
+      {cards.map((c, i) => (
+        <CaseCard title={c.title} body={c.body} meta={[c.eyebrow, c.years]} tags={c.tags} href={c.href} delay={i * 60} />
+      ))}
     </ul>
   </div>
 </section>

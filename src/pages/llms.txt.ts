@@ -4,10 +4,12 @@ import type { APIRoute } from 'astro';
 import { seo, hero, about, work, stats, testimonials, myPath, building, contact, contactLinks, workedAcross } from '../content/copy';
 import { site } from '../site.config';
 import { getCaseStudies, isPublished } from '../lib/case-studies';
+import { getHomeCards } from '../lib/home-cards';
 
 export const GET: APIRoute = async () => {
   // Only Ready/Live case studies are listed, even in preview builds.
   const cases = (await getCaseStudies()).filter(isPublished);
+  const cards = await getHomeCards();
   const lines = [
     `# ${hero.name}`,
     '',
@@ -23,8 +25,7 @@ export const GET: APIRoute = async () => {
     ...about.cards.map((c) => `- ${c.title}: ${c.body}`),
     '',
     `## ${work.eyebrow}`,
-    work.sub,
-    ...work.items.map((w) => `- ${w.title} (${w.category}, ${w.years}): ${w.body}`),
+    ...cards.map((c) => `- ${c.title} (${c.eyebrow}, ${c.years}): ${c.body}`),
     '',
     ...(cases.length
       ? [

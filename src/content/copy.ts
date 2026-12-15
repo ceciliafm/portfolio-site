@@ -63,11 +63,12 @@ export const about = {
 export const work = {
   eyebrow: 'Selected Work',
   heading: "What I'm Proud of",
-  sub: 'Company names are left out; details on request.',
   items: [
     {
-      // slug: the case study this card links to, once that page is built (content/case-studies/<slug>.md)
-      slug: 'tide-video-system-three-markets',
+      // slug: the Notion row behind this card. Once the row has a Card title, the card's words
+      // come from Notion (see src/lib/home-cards.ts) and the fields below are ignored.
+      // Cecilia, 15 Dec: card 1 from row "tide-performance-video-system"; cards 2 and 3 keep this copy until their rows are filled.
+      slug: 'tide-performance-video-system',
       title: 'Two market launches for a UK fintech',
       category: 'Go-to-market',
       years: '2024–2025',
