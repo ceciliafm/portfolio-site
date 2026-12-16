@@ -1,5 +1,5 @@
 // Open Graph image (1200x630) for each case study without a single hero image:
-// title, client and the first key stat, in the site's type and cobalt.
+// title, client and (optionally) the key stats as small pills, in the site's type and cobalt.
 import type { APIRoute } from 'astro';
 import { Resvg } from '@resvg/resvg-js';
 import { getCaseStudies, getMedia, clientParts, type CaseStudy } from '../../../lib/case-studies';
@@ -26,22 +26,42 @@ export const GET: APIRoute = ({ props }) => {
   const { cs } = props as { cs: CaseStudy };
   const d = cs.data;
   const accent = accents[site.accent].light;
-  const titleRows = wrap(d.title, 24).slice(0, 3);
-  const tSize = titleRows.length > 2 ? 72 : 84;
-  const stat = d.keyStats[0];
-  const labelRows = stat ? wrap(stat.label, 26).slice(0, 3) : [];
+  // Fit the whole title: pick the largest size whose wrapped rows fit the panel (Geist averages ~0.5em per character).
+  const usable = 1000;
+  let tSize = 84;
+  let titleRows = wrap(d.title, Math.floor(usable / (tSize * 0.5)));
+  for (const size of [84, 76, 68, 62, 56]) {
+    tSize = size;
+    titleRows = wrap(d.title, Math.floor(usable / (size * 0.5)));
+    if (titleRows.length <= 3) break;
+  }
+  const lineH = Math.round(tSize * 1.06);
   const client = clientParts(d.client).name;
+  const variant = (process.env.OG_VARIANT ?? 'pills') as 'none' | 'pills';
+
+  // Key stats as small white pills with cobalt numbers, right-aligned on the name line.
+  let pills = '';
+  if (variant === 'pills' && d.keyStats.length) {
+    const fs = 22, padX = 18, h = 44, gap = 10;
+    const widths = d.keyStats.map((k) => Math.round(k.value.length * fs * 0.56 + padX * 2));
+    let x = 1104 - widths.reduce((a, b) => a + b, 0) - gap * (widths.length - 1);
+    pills = d.keyStats
+      .map((k, i) => {
+        const w = widths[i];
+        const out = `<rect x="${x}" y="${520 - 30}" width="${w}" height="${h}" rx="${h / 2}" fill="#ffffff"/><text x="${x + w / 2}" y="${520}" text-anchor="middle" font-family="Geist" font-weight="500" font-size="${fs}" fill="${accent}">${esc(k.value)}</text>`;
+        x += w + gap;
+        return out;
+      })
+      .join('\n  ');
+  }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#ffffff"/>
   <rect x="40" y="40" width="1120" height="550" rx="28" fill="#f2f4fe"/>
   <rect x="96" y="104" width="12" height="12" rx="2" fill="${accent}"/>
   <text x="122" y="116" font-family="Geist" font-weight="500" font-size="26" fill="#5c5c63">${esc(`Case study · ${client}`)}</text>
-  ${titleRows.map((r, i) => `<text x="94" y="${210 + i * (tSize + 4)}" font-family="Geist" font-weight="500" font-size="${tSize}" letter-spacing="-3" fill="#0b0b0d">${esc(r)}</text>`).join('\n  ')}
-  ${stat ? `
-  <rect x="808" y="330" width="296" height="206" rx="20" fill="#ffffff"/>
-  <text x="836" y="410" font-family="Geist" font-weight="500" font-size="${stat.value.length > 7 ? 52 : 64}" letter-spacing="-2" fill="${accent}">${esc(stat.value)}</text>
-  ${labelRows.map((r, i) => `<text x="836" y="${452 + i * 28}" font-family="Geist" font-weight="400" font-size="21" fill="#5c5c63">${esc(r)}</text>`).join('\n  ')}` : ''}
+  ${titleRows.map((r, i) => `<text x="94" y="${200 + tSize * 0.1 + i * lineH}" font-family="Geist" font-weight="500" font-size="${tSize}" letter-spacing="${-tSize * 0.035}" fill="#0b0b0d">${esc(r)}</text>`).join('\n  ')}
+  ${pills}
   <text x="96" y="530" font-family="Geist" font-weight="500" font-size="30" letter-spacing="-0.6" fill="#0b0b0d">${esc(hero.name)}<tspan fill="${accent}">.</tspan></text>
 </svg>`;
 
