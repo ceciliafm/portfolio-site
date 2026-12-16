@@ -470,6 +470,7 @@ ul {
    Card size sits on glass in the homepage grid; large size runs full measure in case studies. */
 .testimonial { margin: 0; display: flex; flex-direction: column; gap: 22px; }
 .testimonial::before {
+  display: none; /* 16 Dec: no square marker on testimonials (Cecilia) */
   content: '';
   width: 10px;
   height: 10px;

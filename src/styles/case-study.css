@@ -163,7 +163,7 @@
 @media (max-width: 619px) {
   .cs-stats .stat-grid:not([data-items='1']) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cs-stats .stat-tile { padding: 18px; gap: 8px; }
-  .cs-stats .stat-value { font-size: clamp(1.625rem, 8vw, 2.25rem); white-space: normal; }
+  .cs-stats .stat-value { font-size: clamp(1.375rem, 7vw, 2rem); white-space: nowrap; }
   .cs-stats .stat-label { font-size: 0.875rem; }
 }
 
@@ -445,3 +445,8 @@ figcaption {
   .testimonial.is-visible .testimonial-squares i:nth-child(5) { animation-delay: 240ms; }
 }
 @keyframes tsq { from { transform: translateY(6px); opacity: 0; } }
+
+/* Phones: the title uses the full panel width and a smaller size, so it takes fewer lines */
+@media (max-width: 640px) {
+  .cs-title { max-width: none; font-size: clamp(1.875rem, 8.4vw, 2.25rem); line-height: 1.04; letter-spacing: -0.035em; text-wrap: pretty; }
+}
