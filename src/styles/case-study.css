@@ -448,5 +448,9 @@ figcaption {
 
 /* Phones: the title uses the full panel width and a smaller size, so it takes fewer lines */
 @media (max-width: 640px) {
-  .cs-title { max-width: none; font-size: clamp(1.875rem, 8.4vw, 2.25rem); line-height: 1.04; letter-spacing: -0.035em; text-wrap: pretty; }
+  .no-image .cs-hero-panel { padding-inline: 20px; }
+  .cs-title { max-width: none; font-size: 8vw; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+  /* 17 Dec: smaller tag pills on phones, packed by src/scripts/pack-pills.ts */
+  .cs-hero .pill-list { gap: 6px; }
+  .cs-hero .pill { height: 28px; padding: 0 11px 2px; font-size: 0.8125rem; }
 }

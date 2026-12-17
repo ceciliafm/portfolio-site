@@ -135,7 +135,7 @@ const jsonLd = {
               </dl>
             )}
             {d.tags.length > 0 && (
-              <ul class="pill-list hero-in" style="--delay:140ms" aria-label="Tags">
+              <ul class="pill-list hero-in" style="--delay:140ms" aria-label="Tags" data-pack>
                 {d.tags.map((t) => <li><a class="pill" href={`/work/tag/${tagSlug(t)}`}>{t}</a></li>)}
               </ul>
             )}
@@ -237,4 +237,5 @@ const jsonLd = {
   <Footer />
   <script src="../../scripts/motion.ts"></script>
   <script src="../../scripts/video.ts"></script>
+  <script src="../../scripts/pack-pills.ts"></script>
 </Base>
