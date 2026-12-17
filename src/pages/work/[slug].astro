@@ -1,5 +1,6 @@
 ---
 import { createHash } from 'node:crypto';
+import homeCards from '../../../content/home-cards.json';
 /**
  * Case study template. One page per markdown file in /content/case-studies.
  * Every block is optional: an empty field hides its block.
@@ -35,6 +36,9 @@ const { cs, all } = Astro.props as { cs: CaseStudy; all: CaseStudy[] };
 const d = cs.data;
 // Media come only from the assets folder via content/case-studies/<slug>.media.json.
 const media = getMedia(d.slug);
+// Phone pill packing: lead with the card's primary tag (Card tags[0]) when it is a page tag.
+const leadTag = (homeCards as Record<string, { tags?: string[] }>)[d.slug]?.tags?.[0];
+const packLead = leadTag && d.tags.includes(leadTag) ? leadTag : '';
 const body = renderBody(cs.body ?? '', media.sections);
 const hero = media.hero;
 const heroImage = hero.length === 1 ? hero[0] : undefined;
@@ -135,7 +139,7 @@ const jsonLd = {
               </dl>
             )}
             {d.tags.length > 0 && (
-              <ul class="pill-list hero-in" style="--delay:140ms" aria-label="Tags" data-pack>
+              <ul class="pill-list hero-in" style="--delay:140ms" aria-label="Tags" data-pack data-lead={packLead}>
                 {d.tags.map((t) => <li><a class="pill" href={`/work/tag/${tagSlug(t)}`}>{t}</a></li>)}
               </ul>
             )}
