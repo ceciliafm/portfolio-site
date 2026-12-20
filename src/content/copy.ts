@@ -65,7 +65,7 @@ export const about = {
 
 export const work = {
   eyebrow: 'Selected Work',
-  heading: "What I'm Proud of",
+  heading: "Work I'm proud of",
   items: [
     {
       // slug: the Notion row behind this card. Once the row has a Card title, the card's words
