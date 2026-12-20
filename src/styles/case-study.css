@@ -571,3 +571,6 @@ figcaption {
   .cs-decision { grid-template-columns: 1fr; }
   .cs-decision-num { grid-row: auto; margin-bottom: 8px; }
 }
+/* 20 Dec (hers): key stat numbers in cobalt on every case study */
+.cs-stats .stat-value,
+.cs-body .cs-inline-stats .stat-value { color: var(--accent); }
