@@ -563,3 +563,11 @@ figcaption {
 }
 .cs-decision-text { margin: 0; color: var(--text-muted); line-height: 1.6; }
 @media (max-width: 640px) { .cs-body .cs-decisions { grid-template-columns: 1fr; } }
+/* 20 Dec (hers): one card per row, number on the left, title and text beside it */
+.cs-body .cs-decisions { grid-template-columns: 1fr; }
+.cs-decision { grid-template-columns: auto 1fr; column-gap: clamp(20px, 3vw, 36px); row-gap: 8px; }
+.cs-decision-num { grid-row: span 2; margin-bottom: 0; min-width: 2.2ch; }
+@media (max-width: 480px) {
+  .cs-decision { grid-template-columns: 1fr; }
+  .cs-decision-num { grid-row: auto; margin-bottom: 8px; }
+}
