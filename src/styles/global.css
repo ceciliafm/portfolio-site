@@ -186,8 +186,7 @@ ul {
 }
 .section {
   padding-block: var(--section-y);
-  padding-top: calc(var(--section-y) * 2 / 3); /* a third less space between the divider and the section label */
-  border-top: 1px solid var(--hairline);
+  /* 20 Dec premium test: spacing separates sections, no hairlines */
 }
 .section-head {
   display: grid;
@@ -196,7 +195,7 @@ ul {
   max-width: 760px;
 }
 .eyebrow {
-  /* 20 Dec (Cecilia): caps, larger, square at the end like the logo's full stop */
+  /* 20 Dec (Cecilia): caps, larger. The square full stop belongs to the name and "Let's talk." only. */
   display: inline-block;
   font-family: var(--font-display);
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
@@ -206,6 +205,7 @@ ul {
   color: var(--text);
 }
 .eyebrow::after {
+  display: none !important;
   content: '';
   display: inline-block;
   width: 0.34em;
@@ -283,10 +283,11 @@ ul {
   background: var(--tint);
 }
 /* Hero focus tags: solid cobalt with light cobalt text (4.9:1, AA), same in both themes */
+/* 20 Dec premium test: quiet outline in ink, so cobalt is saved for the full stop */
 .pill.pill-solid {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: #e6ebff;
+  background: transparent;
+  border-color: var(--hairline-strong);
+  color: var(--text);
 }
 .pill-list {
   display: flex;

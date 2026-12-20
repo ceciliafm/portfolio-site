@@ -4,9 +4,7 @@ import { workedAcross } from '../content/copy';
 <section class="strip container" aria-label="Sectors and languages">
   <div class="inner reveal">
     <p class="label">{workedAcross.label}</p>
-    <ul class="pill-list">
-      {workedAcross.items.map((i) => <li class="pill">{i}</li>)}
-    </ul>
+    <p class="items">{workedAcross.items.join(' · ')}</p>
     <p class="langs">{workedAcross.languages}</p>
   </div>
 </section>
@@ -26,6 +24,7 @@ import { workedAcross } from '../content/copy';
     font-weight: 500;
     color: var(--text);
   }
+  .items { font-size: 1.0625rem; color: var(--text); line-height: 1.6; }
   .langs {
     font-size: 0.9375rem;
     color: var(--text-muted);
