@@ -196,8 +196,10 @@ ul {
   max-width: 760px;
 }
 .eyebrow {
-  /* 20 Dec (Cecilia): caps, larger, square at the end like the logo's full stop */
-  display: inline-block;
+  /* 20 Dec (Cecilia): caps, larger; square before, like the buttons and meta lines */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   font-weight: 600;
@@ -205,12 +207,11 @@ ul {
   text-transform: uppercase;
   color: var(--text);
 }
-.eyebrow::after {
+.eyebrow::before {
   content: '';
-  display: inline-block;
-  width: 0.34em;
-  height: 0.34em;
-  margin-left: 0.18em;
+  width: 7px;
+  height: 7px;
+  flex: none;
   border-radius: 1px;
   background: var(--accent);
 }
@@ -505,3 +506,7 @@ ul {
   border-radius: 10px;
 }
 .testimonial-logo img { height: 24px; width: auto; }
+
+/* 20 Dec (Cecilia, "make it match"): every white card uses the same shell as the stat tiles and
+   testimonials (hairline edge + soft shadow), so Work, Stats and Testimonials read as one family. */
+.case-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }

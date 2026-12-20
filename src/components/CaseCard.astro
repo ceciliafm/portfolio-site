@@ -63,12 +63,13 @@ const H = level;
   }
   .meta span:first-child { color: var(--accent); }
   .title {
+    color: var(--accent); /* 20 Dec: card titles cobalt, matching the About cards */
     font-size: clamp(1.5rem, 2.6vw, 2.125rem);
     line-height: 1.12;
     letter-spacing: -0.03em;
   }
   .stack .title { font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
-  .title a { text-decoration: none; }
+  .title a { text-decoration: none; color: inherit; }
   .title a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
   .title a:focus-visible { outline: none; }
   .title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
