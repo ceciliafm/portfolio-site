@@ -455,3 +455,85 @@ figcaption {
   .cs-hero .pill { height: 28px; padding: 0 11px 2px; font-size: 0.8125rem; }
   .cs-hero .pill-list > [data-alone] { flex-basis: 100%; }
 }
+
+/* ---------- Results panel (20 Dec) ----------
+   A "Results" list of "**Label:** text" items becomes the one solid cobalt moment on the page:
+   labels as small eyebrows, the result in large Geist, then the takeaway line under a hairline.
+   Squares motif top right, in the same run-of-squares language as the testimonial. */
+.cs-body .cs-results {
+  position: relative;
+  background: var(--accent-solid);
+  color: #fff;
+  border-radius: var(--radius-card);
+  padding: clamp(28px, 4.4vw, 52px) clamp(24px, 4vw, 48px);
+  margin-block: clamp(28px, 4vw, 40px) clamp(32px, 5vw, 48px);
+  display: grid;
+  gap: clamp(24px, 3.4vw, 36px);
+  overflow: hidden;
+}
+.cs-results-motif { position: absolute; top: clamp(20px, 3vw, 28px); right: clamp(20px, 3vw, 28px); display: flex; gap: 5px; }
+.cs-results-motif i { width: 9px; height: 9px; border-radius: 1px; background: #fff; opacity: 0.3; }
+.cs-results-motif i:nth-child(n + 3) { opacity: 1; }
+.cs-results-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.4vw, 36px) clamp(20px, 3.4vw, 40px);
+}
+.cs-result { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.28); }
+.cs-results .cs-result-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.78);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cs-results .cs-result-label::before { content: ''; width: 7px; height: 7px; border-radius: 1px; background: #fff; flex: none; }
+.cs-results .cs-result-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: pretty;
+}
+.cs-results .cs-results-takeaway {
+  margin: 0;
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.92);
+}
+.cs-results strong { color: inherit; }
+@media (max-width: 560px) {
+  .cs-results-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-results.is-visible .cs-results-motif i { animation: tsq 0.5s ease-out both; }
+  .cs-results.is-visible .cs-results-motif i:nth-child(2) { animation-delay: 60ms; }
+  .cs-results.is-visible .cs-results-motif i:nth-child(3) { animation-delay: 120ms; }
+  .cs-results.is-visible .cs-results-motif i:nth-child(4) { animation-delay: 180ms; }
+}
+
+/* Section headings get the brand's small cobalt square, so the page has a rhythm down the side */
+.cs-body h2:not(.eyebrow)::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--accent);
+  margin-bottom: 16px;
+}
+/* the panel edge frames the first row, so it has no hairline (and the squares never cross one) */
+.cs-result:nth-child(-n + 2) { border-top: 0; padding-top: 0; }
+@media (max-width: 560px) { .cs-result:nth-child(2) { border-top: 1px solid rgb(255 255 255 / 0.28); padding-top: 16px; } }

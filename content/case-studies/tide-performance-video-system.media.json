@@ -1,5 +1,5 @@
 {
-  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says. Run: npm run media -- <slug>. Fields under each item other than file and caption are written by the script. 15 Dec (Cecilia): no hero images; formula image under What I built; three phone videos (UK, France, Germany) under Scaling to new markets, in the text column.",
+  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says. Run: npm run media -- <slug>. Fields under each item other than file and caption are written by the script. 15 Dec (Cecilia): no hero images; formula image under What I built; three phone videos (UK, France, Germany) under Scaling to new markets, in the text column. 20 Dec: \"afterParagraph\": n places a block after the section's nth paragraph (formula image sits between the two What I built paragraphs).",
   "hero": [],
   "sections": {
     "What I built": [
@@ -17,7 +17,8 @@
           1600,
           2400,
           3000
-        ]
+        ],
+        "afterParagraph": 1
       }
     ],
     "Scaling to Germany and France": [

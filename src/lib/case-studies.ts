@@ -169,6 +169,32 @@ function statList(list: Node): Node | null {
   );
 }
 
+/** "Results" section: a list whose items all start with "**Label:** text" becomes a results panel
+ *  (label as a cobalt eyebrow, the text large). The paragraph right after it becomes the takeaway line. */
+function resultsList(list: Node): Node | null {
+  const items = elements(list.children).filter((n) => isEl(n, 'li'));
+  if (items.length < 2 || items.length > 6) return null;
+  const parts = items.map((li) => {
+    const kids = (li.children ?? []).filter((c) => !(c.type === 'text' && !(c.value ?? '').trim()));
+    const first = kids[0];
+    if (!first || !isEl(first, 'strong')) return null;
+    const label = textOf(first).trim().replace(/:$/, '');
+    if (!textOf(first).trim().endsWith(':')) return null;
+    return { label, rest: trimText(kids.slice(1)) };
+  });
+  if (!parts.every(Boolean)) return null;
+  return el(
+    'ul',
+    { className: ['cs-results-grid'] },
+    parts.map((x, i) =>
+      el('li', { className: ['cs-result', 'reveal'], style: `--delay:${(i % 4) * 60}ms` }, [
+        el('p', { className: ['cs-result-label'] }, [txt(x!.label)]),
+        el('p', { className: ['cs-result-text'] }, x!.rest),
+      ]),
+    ),
+  );
+}
+
 function pullQuote(bq: Node): Node {
   const t = parseTestimonial(textOf(bq).trim());
   if (t) return { type: 'raw', value: testimonialHtml(t, 'large') } as Node;
@@ -192,9 +218,18 @@ export function renderBody(markdown: string, media: CaseMedia['sections'] = {}):
   let inFaq = false;
   // media listed under a section heading go at the end of that section
   let section = '';
+  let paras = 0;
+  let resultsPanel: Node | null = null; // open results panel; the next paragraph joins it as the takeaway
+  const blocksHere = () => media[section.toLowerCase()] ?? [];
   const flushMedia = () => {
-    for (const b of media[section.toLowerCase()] ?? []) main.push({ type: 'raw', value: mediaBlockHtml(b) } as Node);
+    for (const b of blocksHere()) if ((b as any).afterParagraph == null) main.push({ type: 'raw', value: mediaBlockHtml(b) } as Node);
     section = '';
+    paras = 0;
+    resultsPanel = null;
+  };
+  // a block with "afterParagraph": n sits right after the section's nth paragraph
+  const placeAfterParagraph = () => {
+    for (const b of blocksHere()) if ((b as any).afterParagraph === paras) main.push({ type: 'raw', value: mediaBlockHtml(b) } as Node);
   };
 
   for (const n of tree.children ?? []) {
@@ -239,6 +274,23 @@ export function renderBody(markdown: string, media: CaseMedia['sections'] = {}):
       }
     }
 
+    if ((n.tagName === 'ul' || n.tagName === 'ol') && !inFaq && /^results$/i.test(section.trim())) {
+      const grid = resultsList(n);
+      if (grid) {
+        resultsPanel = el('section', { className: ['cs-results', 'reveal'], ariaLabel: 'Results' }, [
+          el('span', { className: ['cs-results-motif'], ariaHidden: 'true' }, [0, 1, 2, 3].map(() => el('i', {}, []))),
+          grid,
+        ]);
+        main.push(resultsPanel);
+        continue;
+      }
+    }
+    if (resultsPanel && n.tagName === 'p') {
+      resultsPanel.children!.push(el('p', { className: ['cs-results-takeaway'] }, n.children ?? []));
+      resultsPanel = null;
+      continue;
+    }
+    resultsPanel = null;
     if (n.tagName === 'ul' || n.tagName === 'ol') {
       const special = stepsList(n) ?? statList(n);
       target.push(special ?? n);
@@ -251,6 +303,7 @@ export function renderBody(markdown: string, media: CaseMedia['sections'] = {}):
     // markdown images are not used: media come from the media file
     if (n.tagName === 'p' && elements(n.children).length && elements(n.children).every((c) => isEl(c, 'img'))) continue;
     target.push(n);
+    if (!inFaq && n.tagName === 'p') { paras++; placeAfterParagraph(); }
   }
   flushMedia();
 

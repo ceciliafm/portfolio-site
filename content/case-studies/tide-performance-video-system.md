@@ -25,7 +25,7 @@ claimsCheck: "Has proposed claims"
 status: "Ready to publish"
 priority: 1
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-20"
 ---
 ## The challenge
 
@@ -41,6 +41,8 @@ Tide invested in a brand campaign every year, and performance needed constant fr
 
 A creative system on the footage from Tide's annual brand campaign shoot: a frame library in Figma (title cards, benefit frames, CTAs and end frames, each with a short code), a footage catalogue mapped by member, scene type and format, and a shared brief where marketing supplied volume and copy and production got slot-by-slot instructions. Each video was assembled from coded slots, so a new variation meant changing one slot. Regulated details such as terms and conditions sat in their own frames, so they could be added or removed without re-editing the video.
 
+The performance team could brief 20 variations and know exactly what they would get: different openings and different members, enough signal for the algorithm at minimal production cost, with 6, 10 and 15-second cuts for each placement.
+
 ## Key decisions
 
 - **Start from the brand campaign, not a blank brief.** Building performance creative on the campaign's members kept one story across TV, OOH and paid social.
@@ -55,7 +57,7 @@ A creative system on the footage from Tide's annual brand campaign shoot: a fram
 - **One shoot, every channel:** annual campaign members on TV, OOH and paid social
 - **Scale:** UK, Germany and France on one creative system
 
-The performance team could brief 20 variations and know exactly what they would get: different openings and different members, enough signal for the algorithm at minimal production cost, with 6, 10 and 15-second cuts for each placement. The brand held because it was built into the system.
+When the system is built around the strategy and what each channel needs, with the brand protected inside it, volume, speed and consistency stop pulling against each other.
 
 > "Cecilia was great to work with and did a fantastic job creating video for us. She quickly understood briefs and turned them into strong, effective campaign assets." — Eileen Considine, Paid Media, Tide
 
