@@ -205,7 +205,7 @@ ul {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--text-muted); /* 20 Dec (Cecilia): grey, like the years on the work cards */
 }
 .eyebrow::before {
   content: '';
@@ -213,7 +213,7 @@ ul {
   height: 7px;
   flex: none;
   border-radius: 1px;
-  background: var(--text); /* 20 Dec (Cecilia): section labels fully in ink */
+  background: var(--accent); /* 20 Dec (Cecilia): square stays cobalt */
 }
 .h2 {
   font-size: clamp(2.25rem, 5.2vw, 4rem);
