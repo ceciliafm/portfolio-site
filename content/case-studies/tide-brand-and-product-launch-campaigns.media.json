@@ -1,22 +1,6 @@
 {
-  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says (20 Dec): hero = 01 Hero/hero-time-to-lead-ooh.png; the three campaign images go in What I owned, in order, with the README captions. The 00 and 90 folders are not used. Run: npm run media -- <slug>.",
-  "hero": [
-    {
-      "type": "figure",
-      "file": "01 Hero/hero-time-to-lead-ooh.png",
-      "alt": "Two Tide Time to Lead portrait posters: Tide members from Shotley Vineyard and Cambridge Watch Company each hold a Tide card under the line Time for business.",
-      "src": "/case-studies/tide-brand-and-product-launch-campaigns/hero-time-to-lead-ooh.jpg",
-      "width": 1600,
-      "height": 1287,
-      "widths": [
-        480,
-        960,
-        1600,
-        2400,
-        3000
-      ]
-    }
-  ],
+  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says (20 Dec): the three campaign images go in What I owned, in order, with the README captions. The 00 and 90 folders are not used. Run: npm run media -- <slug>. 20 Dec (hers): no hero image, typographic motif hero like the other cases.",
+  "hero": [],
   "sections": {
     "What I owned": [
       {
