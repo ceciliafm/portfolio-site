@@ -198,6 +198,31 @@ function resultsList(list: Node): Node | null {
   );
 }
 
+/** "Key decisions" section: a list whose items all start with a bold sentence becomes numbered cards
+ *  (number in cobalt, the bold sentence as the card title, the rest as its text). */
+function decisionsList(list: Node): Node | null {
+  const items = elements(list.children).filter((n) => isEl(n, 'li'));
+  if (items.length < 2 || items.length > 8) return null;
+  const parts = items.map((li) => {
+    const kids = (li.children ?? []).filter((c) => !(c.type === 'text' && !(c.value ?? '').trim()));
+    const first = kids[0];
+    if (!first || !isEl(first, 'strong')) return null;
+    return { title: first.children ?? [], rest: trimText(kids.slice(1)) };
+  });
+  if (!parts.every(Boolean)) return null;
+  return el(
+    'ol',
+    { className: ['cs-decisions'] },
+    parts.map((x, i) =>
+      el('li', { className: ['cs-decision', 'reveal'], style: `--delay:${(i % 2) * 60}ms` }, [
+        el('span', { className: ['cs-decision-num'], ariaHidden: 'true' }, [txt(String(i + 1).padStart(2, '0'))]),
+        el('h3', { className: ['cs-decision-title'] }, x!.title),
+        el('p', { className: ['cs-decision-text'] }, x!.rest),
+      ]),
+    ),
+  );
+}
+
 function pullQuote(bq: Node): Node {
   const t = parseTestimonial(textOf(bq).trim());
   if (t) return { type: 'raw', value: testimonialHtml(t, 'large') } as Node;
@@ -287,6 +312,10 @@ export function renderBody(markdown: string, media: CaseMedia['sections'] = {}):
         main.push(resultsPanel);
         continue;
       }
+    }
+    if ((n.tagName === 'ul' || n.tagName === 'ol') && !inFaq && /^key decisions$/i.test(section.trim())) {
+      const cards = decisionsList(n);
+      if (cards) { main.push(cards); continue; }
     }
     if (resultsPanel && n.tagName === 'p') {
       resultsPanel.children!.push(el('p', { className: ['cs-results-takeaway'] }, n.children ?? []));
