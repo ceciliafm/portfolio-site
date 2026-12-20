@@ -455,6 +455,7 @@ ul {
   min-height: 168px;
 }
 .stat-value {
+  color: var(--accent); /* 20 Dec (Cecilia): stat numbers in cobalt, homepage and case studies */
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2.5rem, 4.6vw, 3.5rem);
