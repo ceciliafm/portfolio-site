@@ -524,16 +524,6 @@ figcaption {
   .cs-results.is-visible .cs-results-motif i:nth-child(4) { animation-delay: 180ms; }
 }
 
-/* Section headings get the brand's small cobalt square, so the page has a rhythm down the side */
-.cs-body h2:not(.eyebrow)::before {
-  content: '';
-  display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 1px;
-  background: var(--accent);
-  margin-bottom: 16px;
-}
 /* the panel edge frames the first row, so it has no hairline (and the squares never cross one) */
 .cs-result:nth-child(-n + 2) { border-top: 0; padding-top: 0; }
 @media (max-width: 560px) { .cs-result:nth-child(2) { border-top: 1px solid rgb(255 255 255 / 0.28); padding-top: 16px; } }
