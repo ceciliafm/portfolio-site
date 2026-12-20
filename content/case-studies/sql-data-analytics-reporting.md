@@ -12,7 +12,7 @@ years: "2020–2023"
 markets: "Global (31 countries)"
 keyStats:
   - value: "3×"
-    label: "production time on some products, which led to repricing"
+    label: "production time on some products, which led to a 20% price rise"
   - value: "30%"
     label: "of clients arrived without files, which led to a files-first onboarding rule"
   - value: "3"
@@ -21,7 +21,7 @@ keyStats:
     label: "countries in the KPI dashboard behind PHAiTO's growth strategy"
 seoTitle: "Image Salon & PHAiTO case study: SQL data analytics and reporting | Cecilia Moores"
 metaDescription: "How self-taught SQL and a weekly insight loop gave a 150-person studio its first data for sales, marketing and product decisions."
-claimsCheck: "Needs numbers"
+claimsCheck: "Has proposed claims"
 status: "Ready to publish"
 priority: 3
 publishedAt: "2026-12-20"
@@ -52,9 +52,9 @@ In practice, Sales, Marketing, Ops and Finance could bring a question to the wee
 
 ## Results
 
-- **Pricing:** some products took up to 3× their quoted production time, which drove a pricing review that raised prices on the affected products by \[X\]%
-- **Onboarding:** 30% of clients arrived at onboarding without files, which became a files-first onboarding rule, so the team's onboarding time went to clients who were ready to start production
-- **Lifecycle:** 80% of revenue sat in one high-spend tier; the segments targeted three re-engagement campaigns, and a seasonality report showed which campaigns to push in which months, market by market
+- **Pricing:** some products took up to 3× their quoted production time, which drove a pricing review that raised Profile prices by 20% from January 2022
+- **Onboarding:** 30% of clients arrived at onboarding without files, which became a files-first onboarding rule, so clients who booked a call came ready to start production
+- **Lifecycle:** 80% of revenue sat in one high-spend tier; the segments targeted three re-engagement campaigns, and a seasonality report set a marketing calendar for four markets and helped Ops plan hiring
 - **New product:** PHAiTO launched with a KPI dashboard across 31 countries that leadership used to set its product and growth priorities
 
 When analysis starts from the questions teams are already asking, data stops being a reporting task and starts changing how the business prices, onboards, markets, and scales.
