@@ -100,7 +100,13 @@
   }
 }
 
-.has-image .cs-hero-panel { padding-block: clamp(16px, 3vw, 40px); }
+/* 20 Dec (hers): an image hero sits in the same tint callout panel as the typographic one */
+.has-image .cs-hero-panel {
+  background: var(--cs-panel);
+  border-radius: var(--radius-card);
+  padding: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 64px);
+}
+.has-image .pill { background: var(--bg); }
 @media (min-width: 960px) {
   .has-image .cs-hero-panel { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 }
@@ -448,7 +454,7 @@ figcaption {
 
 /* Phones: the title uses the full panel width and a smaller size, so it takes fewer lines */
 @media (max-width: 640px) {
-  .no-image .cs-hero-panel { padding-inline: 20px; }
+  .no-image .cs-hero-panel, .has-image .cs-hero-panel { padding-inline: 20px; }
   .cs-title { max-width: none; font-size: 8vw; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
   /* 17 Dec: smaller tag pills on phones, packed by src/scripts/pack-pills.ts */
   .cs-hero .pill-list { gap: 6px; }
