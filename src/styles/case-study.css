@@ -489,7 +489,7 @@ figcaption {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.78);
+  color: #fff;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -502,7 +502,7 @@ figcaption {
   font-size: clamp(1.25rem, 2.2vw, 1.625rem);
   line-height: 1.22;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: rgb(255 255 255 / 0.78);
   text-wrap: pretty;
 }
 .cs-results .cs-results-takeaway {
