@@ -54,7 +54,8 @@ const stats = d.keyStats.slice(0, 4);
 const url = new URL(`/work/${d.slug}`, site.url).href;
 // Versioned URL: LinkedIn and others cache share images by URL, so a new design or new copy gets a new URL.
 const ogVersion = createHash('sha1').update(JSON.stringify([d.title, d.client, d.keyStats, 'og-pills-1'])).digest('hex').slice(0, 8);
-const ogPath = heroImage ? heroImage.src : `/og/work/${d.slug}.png?v=${ogVersion}`;
+// 20 Dec: every case uses the generated share card (title + key stat pills, her 16 Dec pick), even with a hero image
+const ogPath = `/og/work/${d.slug}.png?v=${ogVersion}`;
 const personId = `${site.url}/#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -114,9 +115,9 @@ const jsonLd = {
   title={d.seoTitle || `${d.title} | ${hero.name}`}
   description={d.metaDescription || d.tldr || d.oneLiner}
   ogImage={ogPath}
-  ogImageWidth={heroImage?.width ?? 1200}
-  ogImageHeight={heroImage?.height ?? 630}
-  ogImageAlt={heroImage?.alt || `${d.title}. ${d.client}`}
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  ogImageAlt={`${d.title}. ${d.client}`}
   ogType="article"
   jsonLd={jsonLd}
   noindex={!isPublished(cs)}

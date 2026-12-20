@@ -1,0 +1,73 @@
+{
+  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says (20 Dec): hero = 01 Hero/hero-time-to-lead-ooh.png; the three campaign images go in What I owned, in order, with the README captions. The 00 and 90 folders are not used. Run: npm run media -- <slug>.",
+  "hero": [
+    {
+      "type": "figure",
+      "file": "01 Hero/hero-time-to-lead-ooh.png",
+      "alt": "Two Tide Time to Lead portrait posters: Tide members from Shotley Vineyard and Cambridge Watch Company each hold a Tide card under the line Time for business.",
+      "src": "/case-studies/tide-brand-and-product-launch-campaigns/hero-time-to-lead-ooh.jpg",
+      "width": 1600,
+      "height": 1287,
+      "widths": [
+        480,
+        960,
+        1600,
+        2400,
+        3000
+      ]
+    }
+  ],
+  "sections": {
+    "What I owned": [
+      {
+        "type": "figure",
+        "afterParagraph": 1,
+        "file": "02 Campaigns - one image each/campaign-1-get-more-joy.jpg",
+        "caption": "Get More Joy Out of Your Business: Tide's first TV campaign, built on six real members.",
+        "alt": "Get More Joy Out of Your Business campaign: Tide members cooking at their Mexican restaurant Buena Onda, a member with her dog, a digital outdoor screen and a Tide card on a restaurant table.",
+        "src": "/case-studies/tide-brand-and-product-launch-campaigns/campaign-1-get-more-joy.jpg",
+        "width": 1600,
+        "height": 900,
+        "widths": [
+          480,
+          960,
+          1600,
+          2400
+        ]
+      },
+      {
+        "type": "figure",
+        "afterParagraph": 1,
+        "file": "02 Campaigns - one image each/campaign-2-tide-means-business.jpg",
+        "caption": "Tide Means Business: the same members, carried across national outdoor.",
+        "alt": "Tide Means Business outdoor ads featuring Tide members on a London bus, above WHSmith at a station, on a roadside billboard, at Oxford Circus and on two portrait posters.",
+        "src": "/case-studies/tide-brand-and-product-launch-campaigns/campaign-2-tide-means-business.jpg",
+        "width": 1600,
+        "height": 900,
+        "widths": [
+          480,
+          960,
+          1600,
+          2400
+        ]
+      },
+      {
+        "type": "figure",
+        "afterParagraph": 1,
+        "file": "02 Campaigns - one image each/campaign-3-time-to-lead.jpg",
+        "caption": "Time to Lead: one shoot behind TV, OOH and a year of launch content.",
+        "alt": "Time to Lead campaign: a film still of a vineyard owner checking interest earned on her phone, two Time for business portrait posters, a landscape poster and a still of a member meeting a client.",
+        "src": "/case-studies/tide-brand-and-product-launch-campaigns/campaign-3-time-to-lead.jpg",
+        "width": 1600,
+        "height": 900,
+        "widths": [
+          480,
+          960,
+          1600,
+          2400
+        ]
+      }
+    ]
+  },
+  "gallery": []
+}

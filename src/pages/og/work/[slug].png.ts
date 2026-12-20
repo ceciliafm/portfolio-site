@@ -8,7 +8,7 @@ import { site, accents } from '../../../site.config';
 
 export async function getStaticPaths() {
   const all = await getCaseStudies();
-  return all.filter((cs) => getMedia(cs.data.slug).hero.length !== 1).map((cs) => ({ params: { slug: cs.data.slug }, props: { cs } }));
+  return all.map((cs) => ({ params: { slug: cs.data.slug }, props: { cs } }));
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');

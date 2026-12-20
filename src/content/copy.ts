@@ -79,7 +79,7 @@ export const work = {
       body: "Led the creative and agency delivery for the client's launches in Germany and then France. Germany: a 22-version brand and performance ad set, a local photoshoot and a landing page. France, end to end: brand film, French voice-over and adapted performance video, on a creative framework built to be reused without a production rebuild.",
     },
     {
-      slug: 'tide-brand-and-product-campaigns',
+      slug: 'tide-brand-and-product-launch-campaigns',
       title: 'Brand and product campaigns for a scaling fintech',
       category: 'Integrated campaigns',
       years: '2022–2025',

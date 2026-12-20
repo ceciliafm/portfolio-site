@@ -47,7 +47,7 @@ async function image(item) {
   const top = widths[widths.length - 1];
   await sharp(file).resize({ width: Math.min(top, 1600) }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(outDir, `${name}.jpg`));
   const h = Math.round((meta.height * Math.min(top, 1600)) / meta.width);
-  return { ...item, src: `/case-studies/${slug}/${name}.jpg`, width: Math.min(top, 1600), height: h, widths, alt: item.caption ?? item.label ?? '' };
+  return { ...item, src: `/case-studies/${slug}/${name}.jpg`, width: Math.min(top, 1600), height: h, widths, alt: item.alt ?? item.caption ?? item.label ?? '' };
 }
 
 async function video(item) {
