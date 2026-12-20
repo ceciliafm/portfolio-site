@@ -87,7 +87,7 @@ export const work = {
       body: "Embedded brand and creative partner for 3.5+ years. Three annual brand campaigns and launch creative for six products across TV, OOH, radio, DV360, CTV and social: 180+ projects, 37 to 55 a year. Owned Clearcast and Peach sign-off, with same-week interest-rate updates across every live asset. For context, over the same period the client's own published figures show its UK customer base roughly doubled and its share of UK small businesses went from 7% to 14%.",
     },
     {
-      slug: 'image-salon-first-data-function',
+      slug: 'sql-data-analytics-reporting',
       title: 'A first data function, built from zero',
       category: 'Data & growth',
       years: '2020–2023',
