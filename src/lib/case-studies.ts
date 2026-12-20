@@ -180,7 +180,10 @@ function resultsList(list: Node): Node | null {
     if (!first || !isEl(first, 'strong')) return null;
     const label = textOf(first).trim().replace(/:$/, '');
     if (!textOf(first).trim().endsWith(':')) return null;
-    return { label, rest: trimText(kids.slice(1)) };
+    const rest = trimText(kids.slice(1));
+    // keep "up from 9" / "down from 10" together so the comparison never splits across lines
+    for (const c of rest) if (c.type === 'text' && c.value) c.value = c.value.replace(/\b(up|down) from (\S+)/g, '$1\u00a0from\u00a0$2');
+    return { label, rest };
   });
   if (!parts.every(Boolean)) return null;
   return el(
