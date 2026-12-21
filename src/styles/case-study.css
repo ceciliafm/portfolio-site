@@ -468,11 +468,9 @@ figcaption {
    Squares motif top right, in the same run-of-squares language as the testimonial. */
 .cs-body .cs-results {
   position: relative;
-  /* 21 Dec test (hers): white text on the lighter cobalt #7b8cff. Contrast 3.0:1, below AA (4.5:1 small, 3:1 large text).
-     Ink text (--cs-on: 11 11 13) was 6.6:1. */
-  --cs-on: 255 255 255;
-  background: var(--accent-dark);
-  color: rgb(var(--cs-on));
+  /* 21 Dec (hers): same pale panel as the TL;DR and hero, ink text, result titles in cobalt */
+  background: var(--cs-panel);
+  color: var(--text);
   border-radius: var(--radius-card);
   padding: clamp(28px, 4.4vw, 52px) clamp(24px, 4vw, 48px);
   margin-block: clamp(28px, 4vw, 40px) clamp(32px, 5vw, 48px);
@@ -481,7 +479,7 @@ figcaption {
   overflow: hidden;
 }
 .cs-results-motif { position: absolute; top: clamp(20px, 3vw, 28px); right: clamp(20px, 3vw, 28px); display: flex; gap: 5px; }
-.cs-results-motif i { width: 9px; height: 9px; border-radius: 1px; background: rgb(var(--cs-on)); opacity: 0.3; }
+.cs-results-motif i { width: 9px; height: 9px; border-radius: 1px; background: var(--accent); opacity: 0.25; }
 .cs-results-motif i:nth-child(n + 3) { opacity: 1; }
 .cs-results-grid {
   list-style: none;
@@ -492,19 +490,19 @@ figcaption {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 3.4vw, 36px);
 }
-.cs-result { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 1px solid rgb(var(--cs-on) / 0.28); }
+.cs-result { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 1px solid var(--hairline); }
 .cs-results .cs-result-label {
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgb(var(--cs-on));
+  color: var(--accent); /* 21 Dec (hers): titles in punchy cobalt (5.3:1 on the pale panel) */
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.cs-results .cs-result-label::before { content: ''; width: 7px; height: 7px; border-radius: 1px; background: rgb(var(--cs-on)); flex: none; }
+.cs-results .cs-result-label::before { content: ''; width: 7px; height: 7px; border-radius: 1px; background: var(--accent); flex: none; }
 .cs-results .cs-result-text {
   margin: 0;
   font-family: var(--font-display);
@@ -512,16 +510,16 @@ figcaption {
   font-size: clamp(1.25rem, 2.2vw, 1.625rem);
   line-height: 1.22;
   letter-spacing: -0.02em;
-  color: rgb(var(--cs-on));
+  color: var(--text);
   text-wrap: pretty;
 }
 .cs-results .cs-results-takeaway {
   margin: 0;
   padding-top: clamp(20px, 3vw, 28px);
-  border-top: 1px solid rgb(var(--cs-on) / 0.28);
+  border-top: 1px solid var(--hairline);
   font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   line-height: 1.5;
-  color: rgb(var(--cs-on));
+  color: var(--text);
 }
 .cs-results strong { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
