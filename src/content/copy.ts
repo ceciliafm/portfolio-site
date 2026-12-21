@@ -40,23 +40,23 @@ export const workedAcross = {
 export const about = {
   eyebrow: 'About Me',
   heading: "Hi, I'm Cecilia",
-  sub: 'Brand and product marketer. I set the strategy, lead the creative, and hold the work to what the numbers say.',
+  sub: 'Brand and product marketer. I set the strategy, lead the campaigns and creative, and hold the work to what the numbers say.',
   cards: [
     {
-      title: 'Positioning & Product Marketing',
-      body: "I define what a product means to its customer and turn it into clear positioning, value propositions, messaging and launch narratives that sales, marketing and product can all use.",
+      title: 'Product Marketing & Go-to-Market',
+      body: 'I define what a product means to its customer, turn it into positioning and messaging, and take it to market, from product launches to new-country entry and localisation.',
     },
     {
-      title: 'Go-to-Market & Market Entry',
-      body: 'I plan and run go-to-market for launches and new markets, adapting the proposition, tone and creative to each audience while keeping the brand consistent.',
+      title: 'Integrated Marketing & Campaigns',
+      body: 'I plan and run integrated campaigns across TV, radio, OOH, digital and paid social, from objectives and channel calendar to delivery and reporting.',
     },
     {
-      title: 'Integrated Campaigns & Creative Direction',
-      body: 'I lead integrated campaigns across brand and performance, from the brief and creative direction to TV, OOH, digital and paid social, in regulated categories like fintech.',
+      title: 'Brand & Creative Strategy',
+      body: 'I manage brands and lead creative direction, from the brief to final QA, including in regulated categories like fintech.',
     },
     {
-      title: 'Data, Testing & AI',
-      body: 'I use data and creative testing to decide what to scale. I also set up AI workflows for marketing teams, with context files, skills, connectors and scheduled agents for research, briefing and reporting.',
+      title: 'Data & AI Workflows',
+      body: 'I build dashboards and reporting that show what to scale, and set up AI workflows for research, briefing and content.',
     },
   ],
   quote:
