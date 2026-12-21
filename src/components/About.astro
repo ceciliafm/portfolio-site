@@ -17,7 +17,7 @@ import { about } from '../content/copy';
       ))}
     </ol>
     <figure class="quote reveal">
-      <blockquote><p>{about.quote}</p></blockquote>
+      <blockquote><p>{about.quote.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</p></blockquote>
     </figure>
   </div>
 </section>

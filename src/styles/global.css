@@ -534,15 +534,14 @@ ul {
 :root:not([data-tag-colors='off']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); --fam-d: var(--fam-creative-d); }
 :root:not([data-tag-colors='off']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); --fam-d: var(--fam-data-d); }
 :root:not([data-tag-colors='off']) .pill[data-family='ai'] { --fam: var(--fam-ai); --fam-bg: var(--fam-ai-bg); --fam-d: var(--fam-ai-d); }
-:root:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']):not(.pill-solid) { color: var(--fam); background: var(--fam-bg); }
-:root:not([data-tag-colors='off']) .pill.pill-solid[data-family]:not([data-family='sector']) { color: #fff; background: var(--fam); border-color: var(--fam); }
-:root[data-tag-colors='b'] .pill.pill-solid[data-family='data'] { color: var(--fam-data-solid-text); background: var(--fam-data-solid); border-color: var(--fam-data-solid); }
+:root:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']) { color: var(--fam); background: var(--fam-bg); border-color: transparent; }
+/* 21 Dec (hers): hero focus tags use the same light tones as every other tag; a sector tag there keeps the solid cobalt */
 /* dark: lighter text on its own colour at 14% over the page */
-:root[data-theme='dark']:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']):not(.pill-solid) {
+:root[data-theme='dark']:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']) {
   color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']):not(.pill-solid) {
+  :root:not([data-theme='light']):not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']) {
     color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
   }
 }

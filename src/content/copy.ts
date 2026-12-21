@@ -24,7 +24,7 @@ export const hero = {
   name: 'Cecilia Moores',
   line: 'I lead brand, product marketing and go-to-market for fast-scaling companies, from positioning to live campaigns in new markets.',
   button: "Let's talk",
-  tags: ['Product Marketing', 'Brand', 'Creative Direction', 'GTM'],
+  tags: ['Product Marketing', 'Brand', 'GTM', 'Integrated Marketing', 'Creative Direction', 'Marketing Analytics', 'AI Workflows'],
 };
 
 /** OPTIONAL A — toggle in src/site.config.ts (sections.workedAcross) */
@@ -60,7 +60,7 @@ export const about = {
     },
   ],
   quote:
-    'Brand, growth and the business rarely want the same thing at the same time. That tension is where I work.',
+    'Brand, growth and the business rarely want the same thing at the same time.\nThat tension is where I work.',
 };
 
 export const work = {
