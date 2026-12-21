@@ -551,3 +551,16 @@ ul {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light'])[data-tag-colors='y'] .pill:not(.ask-pill) { color: #faff5a; background: color-mix(in srgb, #faff5a 14%, transparent); }
 }
+
+/* ---------- Palette test 'p' (21 Dec, Cecilia): ?palette=p ----------
+   The lighter cobalt of the Results panel (#7b8cff) becomes the main colour for tags and light
+   buttons, with ink text (6.6:1, same on black and white pages). The punchy cobalt (#2b50f6)
+   is kept for highlights: hero focus tags (white text 5.9:1), squares, stat numbers, logo. */
+:root[data-palette='p'] .pill:not(.pill-solid):not(.ask-pill),
+:root[data-palette='p'] .btn-tint {
+  background: #7b8cff;
+  color: #0b0b0d;
+  border-color: transparent;
+}
+:root[data-palette='p'] .cs-hero .pill-list a.pill:hover { background: #8f9dff; }
+:root[data-palette='p'] .pill.pill-solid { background: #2b50f6; border-color: #2b50f6; color: #fff; }
