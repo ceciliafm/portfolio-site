@@ -468,8 +468,9 @@ figcaption {
    Squares motif top right, in the same run-of-squares language as the testimonial. */
 .cs-body .cs-results {
   position: relative;
-  /* 20 Dec (hers): the lighter cobalt (#7b8cff, the dark-theme accent) with ink text, 6.6:1 */
-  --cs-on: 11 11 13;
+  /* 21 Dec test (hers): white text on the lighter cobalt #7b8cff. Contrast 3.0:1, below AA (4.5:1 small, 3:1 large text).
+     Ink text (--cs-on: 11 11 13) was 6.6:1. */
+  --cs-on: 255 255 255;
   background: var(--accent-dark);
   color: rgb(var(--cs-on));
   border-radius: var(--radius-card);
@@ -511,7 +512,7 @@ figcaption {
   font-size: clamp(1.25rem, 2.2vw, 1.625rem);
   line-height: 1.22;
   letter-spacing: -0.02em;
-  color: rgb(var(--cs-on) / 0.78);
+  color: rgb(var(--cs-on));
   text-wrap: pretty;
 }
 .cs-results .cs-results-takeaway {
@@ -520,7 +521,7 @@ figcaption {
   border-top: 1px solid rgb(var(--cs-on) / 0.28);
   font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   line-height: 1.5;
-  color: rgb(var(--cs-on) / 0.92);
+  color: rgb(var(--cs-on));
 }
 .cs-results strong { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
