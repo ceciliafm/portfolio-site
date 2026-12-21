@@ -567,3 +567,6 @@ ul {
 :root[data-palette] .case-card .go { color: var(--acc-text); }
 :root[data-palette] .pill.pill-solid { background: #7b8cff; border-color: #7b8cff; color: #fff; }
 :root[data-palette='pi'] .pill.pill-solid { color: #0b0b0d; }
+/* round 3 (hers): nav name and About card titles back to the punchy cobalt in light mode (dark keeps #7b8cff) */
+:root[data-palette] .nav .brand,
+:root[data-palette] #about .card h3 { color: var(--acc-text); }
