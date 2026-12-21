@@ -11,6 +11,7 @@ import { clientParts, tagSlug, type CaseStudy } from '../../lib/case-studies';
 interface Props { all: CaseStudy[]; active?: string }
 const { all, active } = Astro.props;
 const tags = [...new Set(all.flatMap((c) => c.data.tags))];
+import { tagFamily } from '../../lib/tag-families';
 ---
 <section class="container work-index" id="top" aria-labelledby="work-title">
   <header class="section-head">
@@ -23,7 +24,7 @@ const tags = [...new Set(all.flatMap((c) => c.data.tags))];
       <li><a class="pill filter" href="/work" data-tag="" aria-current={!active ? 'page' : undefined}>All</a></li>
       {tags.map((t) => (
         <li>
-          <a class="pill filter" href={`/work/tag/${tagSlug(t)}`} data-tag={tagSlug(t)} aria-current={active === tagSlug(t) ? 'page' : undefined}>{t}</a>
+          <a class="pill filter" data-family={tagFamily(t)} href={`/work/tag/${tagSlug(t)}`} data-tag={tagSlug(t)} aria-current={active === tagSlug(t) ? 'page' : undefined}>{t}</a>
         </li>
       ))}
     </ul>

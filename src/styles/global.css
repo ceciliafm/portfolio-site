@@ -510,3 +510,39 @@ ul {
 /* 20 Dec (Cecilia, "make it match"): every white card uses the same shell as the stat tiles and
    testimonials (hairline edge + soft shadow), so Work, Stats and Testimonials read as one family. */
 .case-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }
+
+/* ---------- Tag colour families (21 Dec test) ----------
+   Pills carry data-family (src/lib/tag-families.ts). html[data-tag-colors] picks the version.
+   Every pair is AA: text on its own light tint 5.1 to 7.6:1, and 5.3 to 7.4:1 on dark. */
+:root {
+  --fam-marketing: #2b50f6; --fam-marketing-bg: #eaeefe;
+  --fam-sector: #4a4a52;    --fam-sector-bg: #efeff1;
+}
+:root[data-tag-colors='a'] {
+  --fam-creative: #a8461a;  --fam-creative-bg: #fbebe3; /* terracotta */
+  --fam-data: #0b7066;      --fam-data-bg: #e2f3f0;     /* teal */
+}
+:root[data-tag-colors='b'] {
+  --fam-creative: #b3166b;  --fam-creative-bg: #fce8f3; /* pink */
+  --fam-data: #6a3bd6;      --fam-data-bg: #f0ebfd;     /* violet */
+}
+:root[data-theme='dark'] {
+  --fam-marketing: #7b8cff; --fam-sector: #b4b4bc;
+}
+:root[data-theme='dark'][data-tag-colors='a'] { --fam-creative: #f0936a; --fam-data: #5cc8b8; }
+:root[data-theme='dark'][data-tag-colors='b'] { --fam-creative: #ff7dc4; --fam-data: #a88bff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --fam-marketing: #7b8cff; --fam-sector: #b4b4bc; }
+  :root:not([data-theme='light'])[data-tag-colors='a'] { --fam-creative: #f0936a; --fam-data: #5cc8b8; }
+  :root:not([data-theme='light'])[data-tag-colors='b'] { --fam-creative: #ff7dc4; --fam-data: #a88bff; }
+}
+:root:not([data-tag-colors='off']) .pill[data-family] { color: var(--fam); background: var(--fam-bg); }
+:root:not([data-tag-colors='off']) .pill[data-family='marketing'] { --fam: var(--fam-marketing); --fam-bg: var(--fam-marketing-bg); }
+:root:not([data-tag-colors='off']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); }
+:root:not([data-tag-colors='off']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); }
+:root:not([data-tag-colors='off']) .pill[data-family='sector'] { --fam: var(--fam-sector); --fam-bg: var(--fam-sector-bg); }
+/* dark: each tint is its own colour at 14% over the page */
+:root[data-theme='dark']:not([data-tag-colors='off']) .pill[data-family] { background: color-mix(in srgb, var(--fam) 14%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-tag-colors='off']) .pill[data-family] { background: color-mix(in srgb, var(--fam) 14%, transparent); }
+}
