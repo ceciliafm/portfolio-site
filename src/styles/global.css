@@ -552,15 +552,18 @@ ul {
   :root:not([data-theme='light'])[data-tag-colors='y'] .pill:not(.ask-pill) { color: #faff5a; background: color-mix(in srgb, #faff5a 14%, transparent); }
 }
 
-/* ---------- Palette test 'p' (21 Dec, Cecilia): ?palette=p ----------
-   The lighter cobalt of the Results panel (#7b8cff) becomes the main colour for tags and light
-   buttons, with ink text (6.6:1, same on black and white pages). The punchy cobalt (#2b50f6)
-   is kept for highlights: hero focus tags (white text 5.9:1), squares, stat numbers, logo. */
-:root[data-palette='p'] .pill:not(.pill-solid):not(.ask-pill),
-:root[data-palette='p'] .btn-tint {
-  background: #7b8cff;
-  color: #0b0b0d;
-  border-color: transparent;
-}
-:root[data-palette='p'] .cs-hero .pill-list a.pill:hover { background: #8f9dff; }
-:root[data-palette='p'] .pill.pill-solid { background: #2b50f6; border-color: #2b50f6; color: #fff; }
+/* ---------- Palette test 'p' (21 Dec, Cecilia, round 2): ?palette=p (white text on hero pills), ?palette=pi (ink text) ----------
+   Highlights move to the lighter cobalt #7b8cff: logo name, every square, About titles, stat numbers,
+   decision numbers, hero focus pills. Pale tints (tag pills, cards, stats band) stay as they were,
+   and small functional text (tag pill text, links, light buttons, card arrows) stays punchy cobalt so it reads.
+   Contrast of #7b8cff: on black 6.6:1 (passes); on white 3.0:1 (squares OK as decoration, text fails AA);
+   white text on it 3.0:1 (fails AA for 14px pill text); ink text on it 6.6:1 (passes). */
+:root[data-palette] { --accent: #7b8cff; --accent-solid: #7b8cff; --acc-text: #2b50f6; }
+:root[data-palette][data-theme='dark'] { --acc-text: #7b8cff; }
+@media (prefers-color-scheme: dark) { :root[data-palette]:not([data-theme='light']) { --acc-text: #7b8cff; } }
+:root[data-palette] .pill:not(.pill-solid),
+:root[data-palette] .btn-tint,
+:root[data-palette] .cs-body a,
+:root[data-palette] .case-card .go { color: var(--acc-text); }
+:root[data-palette] .pill.pill-solid { background: #7b8cff; border-color: #7b8cff; color: #fff; }
+:root[data-palette='pi'] .pill.pill-solid { color: #0b0b0d; }

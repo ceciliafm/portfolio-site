@@ -135,7 +135,7 @@ const jsonLd = pageJsonLd ?? homeJsonLd;
         try {
           // 21 Dec palette test: ?palette=p (lighter cobalt main, punchy cobalt highlights), ?palette=off
           var pq = new URLSearchParams(location.search).get('palette');
-          if (pq === 'p' || pq === 'off') sessionStorage.setItem('palette', pq);
+          if (pq === 'p' || pq === 'pi' || pq === 'off') sessionStorage.setItem('palette', pq);
           var ps = sessionStorage.getItem('palette');
           if (ps && ps !== 'off') d.dataset.palette = ps;
         } catch (e) {}
