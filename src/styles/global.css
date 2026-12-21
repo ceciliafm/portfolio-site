@@ -255,7 +255,13 @@ ul {
   width: 7px;
   height: 7px;
   border-radius: 1px;
-  background: var(--accent);
+  /* 21 Dec colour rule (Cecilia): the shade follows the background. The button is ink in light mode,
+     so its square is Pastel cobalt; in dark mode the button is light, so the square is Punchy cobalt. */
+  background: var(--accent-dark);
+}
+:root[data-theme='dark'] .btn .dot { background: var(--accent-solid); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn .dot { background: var(--accent-solid); }
 }
 .btn-tint {
   background: var(--tint);
@@ -510,63 +516,3 @@ ul {
 /* 20 Dec (Cecilia, "make it match"): every white card uses the same shell as the stat tiles and
    testimonials (hairline edge + soft shadow), so Work, Stats and Testimonials read as one family. */
 .case-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }
-
-/* ---------- Tag colour families (21 Dec test, round 2) ----------
-   Pills carry data-family (src/lib/tag-families.ts). html[data-tag-colors] picks the version.
-   Sector tags keep the cobalt pill. Categories get colours. Hero focus tags (.pill-solid) use the
-   solid version: white on the deep colour, or ink on yellow.
-   AA: text on its own tint 4.9 to 5.7:1 (also on the case hero panel), white on solid 5.7 to 6.5:1,
-   ink on yellow 18:1, and 6.1 to 13:1 in dark mode. */
-:root[data-tag-colors='a'] {
-  --fam-marketing: #0b7066;  --fam-marketing-bg: #e2f3f0; --fam-marketing-d: #5cc8b8; /* teal */
-  --fam-creative: #a8461a;   --fam-creative-bg: #fbebe3;  --fam-creative-d: #f0936a;  /* terracotta */
-  --fam-data: #875800;       --fam-data-bg: #fbf1dc;      --fam-data-d: #e6b450;      /* ochre */
-  --fam-ai: #6a3bd6;         --fam-ai-bg: #f0ebfd;        --fam-ai-d: #a88bff;        /* violet */
-}
-:root[data-tag-colors='b'] {
-  --fam-marketing: #6a3bd6;  --fam-marketing-bg: #f0ebfd; --fam-marketing-d: #a88bff; /* violet */
-  --fam-creative: #b3166b;   --fam-creative-bg: #fce8f3;  --fam-creative-d: #ff7dc4;  /* pink */
-  --fam-data: #636600;       --fam-data-bg: #f9fbc4;      --fam-data-d: #faff5a;      /* yellow (olive text) */
-  --fam-ai: #b83c12;         --fam-ai-bg: #fdebe3;        --fam-ai-d: #ff8a65;        /* coral */
-  --fam-data-solid: #faff5a; --fam-data-solid-text: #0b0b0d; /* yellow solid with ink text */
-}
-:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='marketing'] { --fam: var(--fam-marketing); --fam-bg: var(--fam-marketing-bg); --fam-d: var(--fam-marketing-d); }
-:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); --fam-d: var(--fam-creative-d); }
-:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); --fam-d: var(--fam-data-d); }
-:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='ai'] { --fam: var(--fam-ai); --fam-bg: var(--fam-ai-bg); --fam-d: var(--fam-ai-d); }
-:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family]:not([data-family='sector']) { color: var(--fam); background: var(--fam-bg); border-color: transparent; }
-/* 21 Dec (hers): hero focus tags use the same light tones as every other tag; a sector tag there keeps the solid cobalt */
-/* dark: lighter text on its own colour at 14% over the page */
-:root[data-theme='dark']:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family]:not([data-family='sector']) {
-  color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family]:not([data-family='sector']) {
-    color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
-  }
-}
-/* 21 Dec test 'y': every tag one soft yellow with ink text (ink on #fbfdb0: 17:1); dark = yellow text on 14% yellow */
-:root[data-tag-colors='y'] .pill:not(.ask-pill) { color: #0b0b0d; background: #fbfdb0; border-color: transparent; }
-:root[data-theme='dark'][data-tag-colors='y'] .pill:not(.ask-pill) { color: #faff5a; background: color-mix(in srgb, #faff5a 14%, transparent); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light'])[data-tag-colors='y'] .pill:not(.ask-pill) { color: #faff5a; background: color-mix(in srgb, #faff5a 14%, transparent); }
-}
-
-/* ---------- Palette test 'p' (21 Dec, Cecilia, round 2): ?palette=p (white text on hero pills), ?palette=pi (ink text) ----------
-   Highlights move to the lighter cobalt #7b8cff: logo name, every square, About titles, stat numbers,
-   decision numbers, hero focus pills. Pale tints (tag pills, cards, stats band) stay as they were,
-   and small functional text (tag pill text, links, light buttons, card arrows) stays punchy cobalt so it reads.
-   Contrast of #7b8cff: on black 6.6:1 (passes); on white 3.0:1 (squares OK as decoration, text fails AA);
-   white text on it 3.0:1 (fails AA for 14px pill text); ink text on it 6.6:1 (passes). */
-:root[data-palette] { --accent: #7b8cff; --accent-solid: #7b8cff; --acc-text: #2b50f6; }
-:root[data-palette][data-theme='dark'] { --acc-text: #7b8cff; }
-@media (prefers-color-scheme: dark) { :root[data-palette]:not([data-theme='light']) { --acc-text: #7b8cff; } }
-:root[data-palette] .pill:not(.pill-solid),
-:root[data-palette] .btn-tint,
-:root[data-palette] .cs-body a,
-:root[data-palette] .case-card .go { color: var(--acc-text); }
-:root[data-palette] .pill.pill-solid { background: #7b8cff; border-color: #7b8cff; color: #fff; }
-:root[data-palette='pi'] .pill.pill-solid { color: #0b0b0d; }
-/* round 3 (hers): nav name and About card titles back to the punchy cobalt in light mode (dark keeps #7b8cff) */
-:root[data-palette] .nav .brand,
-:root[data-palette] #about .card h3 { color: var(--acc-text); }

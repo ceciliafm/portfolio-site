@@ -74,7 +74,7 @@ const homeJsonLd = {
 const jsonLd = pageJsonLd ?? homeJsonLd;
 ---
 <!doctype html>
-<html lang="en" class="no-js" data-tag-colors={site.tagColors}>
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -124,20 +124,6 @@ const jsonLd = pageJsonLd ?? homeJsonLd;
         try {
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') d.dataset.theme = t;
-        } catch (e) {}
-        try {
-          // 21 Dec tag colour test: ?tags=a|b|off switches and remembers the version
-          var q = new URLSearchParams(location.search).get('tags');
-          if (q === 'a' || q === 'b' || q === 'y' || q === 'off') sessionStorage.setItem('tags', q);
-          var s = sessionStorage.getItem('tags');
-          if (s) d.dataset.tagColors = s;
-        } catch (e) {}
-        try {
-          // 21 Dec palette test: ?palette=p (lighter cobalt main, punchy cobalt highlights), ?palette=off
-          var pq = new URLSearchParams(location.search).get('palette');
-          if (pq === 'p' || pq === 'pi' || pq === 'off') sessionStorage.setItem('palette', pq);
-          var ps = sessionStorage.getItem('palette');
-          if (ps && ps !== 'off') d.dataset.palette = ps;
         } catch (e) {}
       })();
     </script>

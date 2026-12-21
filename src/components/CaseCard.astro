@@ -17,7 +17,6 @@ interface Props {
 }
 const { title, body, meta, tags, href, level = 'h3', layout = 'wide', delay = 0, tagSlugs, hidden = false } = Astro.props;
 const H = level;
-import { tagFamily } from '../lib/tag-families';
 ---
 <li class:list={['card', 'lift', 'reveal', 'case-card', layout, { linked: !!href }]} style={`--delay:${delay}ms`} data-tags={tagSlugs?.join(' ')} hidden={hidden || undefined}>
   <article>
@@ -28,7 +27,7 @@ import { tagFamily } from '../lib/tag-families';
     {body && <p class="body">{body}</p>}
     {tags.length > 0 && (
       <ul class="pill-list" aria-label="Tags">
-        {tags.map((t) => <li class="pill" data-family={tagFamily(t)}>{t}</li>)}
+        {tags.map((t) => <li class="pill">{t}</li>)}
       </ul>
     )}
     {href && <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>}

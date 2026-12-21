@@ -30,12 +30,6 @@ export const site = {
    */
   accent: 'cobalt' as 'cobalt' | 'magenta',
 
-  /**
-   * Tag pill colours (21 Dec test). 'off' = every tag cobalt (the live look),
-   * 'a' = soft multi-tint by family, 'b' = cobalt to violet to pink by family.
-   * Families are in src/lib/tag-families.ts. On a preview, add ?tags=a, ?tags=b or ?tags=off to compare.
-   */
-  tagColors: 'off' as 'off' | 'a' | 'b' | 'y',
 
   /**
    * Plausible analytics. Leave empty to load no analytics at all.
