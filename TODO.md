@@ -5,15 +5,15 @@
 ## Decided (8 Dec)
 
 - [x] Tide retainer tile: it is the Tide retainer, and it stays at **+90%** as in final-copy.md.
-- [x] Samuel Doualle's credit: spelled out as "Founder, Frontline Growth".
+- [x] Samuel Doualle's credit: "Founder, FG", as in Notion (21 Dec; was spelled out on 8 Dec).
 - [x] 250+ OOH tile: parked, stays off (`showOohStat: false`).
 - [x] Headings "My path" and "What I'm building": approved.
 - [x] Positioning: keep the final-copy.md positioning (brand, product marketing and go-to-market) for now.
 - [x] Optional sections A (Worked across) and B (My path): on.
 - [x] Accent: Cobalt. Nav is light cobalt tinted glass; tags are cobalt text on 8% cobalt (5.2:1, AA).
 - [x] Guardia section (C): on. The fintech/crypto marketing compliance check is still to come.
-- [x] Worked across: Fintech, B2B, AI, DTC, Health & wellness, Lifestyle, US, Canada, EU, UK, Latam ("services" dropped).
-- [x] My path: Brand Operations (Contract) row removed.
+- [x] Worked across: Fintech, AI, DTC, Health & wellness, B2B services, as in Notion (21 Dec).
+- [x] My path: Brand Operations (Contract) row back, as in Notion (21 Dec).
 
 ## Waiting on Cecilia
 

@@ -30,8 +30,8 @@ export const hero = {
 /** OPTIONAL A — toggle in src/site.config.ts (sections.workedAcross) */
 export const workedAcross = {
   label: 'Worked across:',
-  // Cecilia, 8 Dec: B2B after Fintech, "services" dropped, Lifestyle and regions added.
-  items: ['Fintech', 'B2B', 'AI', 'DTC', 'Health & wellness', 'Lifestyle', 'US', 'Canada', 'EU', 'UK', 'Latam'],
+  // Cecilia, 21 Dec: apply the Notion page exactly (replaces the 8 Dec list).
+  items: ['Fintech', 'AI', 'DTC', 'Health & wellness', 'B2B services'],
   languages: 'In English, Spanish and French.',
 };
 
@@ -131,7 +131,7 @@ export const testimonials: {
       quote:
         "Cecilia is the best brand manager I've worked with. She protects and builds brands with a sharp eye for detail, while never losing sight of the big picture. She helped elevate our creative capabilities, bridging performance marketing execution with the imperative of client brand building.",
       name: 'Samuel Doualle',
-      role: 'Founder, Frontline Growth', // Cecilia, 8 Dec: spell out FG
+      role: 'Founder, FG', // Cecilia, 21 Dec: as in Notion (was spelled out on 8 Dec)
       logo: { src: '/logos/frontline-growth.webp', width: 104 },
     },
     {
@@ -166,6 +166,7 @@ export const myPath = {
   sub: 'Agency-side, in-house-embedded and fractional, across brand, product marketing, growth and data.',
   rows: [
     { title: 'Brand Manager (Fractional)', company: 'Performance marketing agency', dates: '2025 → Now' },
+    { title: 'Brand Operations (Contract)', company: 'B2B fintech, Africa', dates: '2026 → Now' },
     { title: 'Head of Operations & Integrated Marketing', company: 'Creative agency, embedded with a UK fintech', dates: '2022 → 2025' },
     { title: 'Data Analyst', company: 'Photo post-production & AI editing', dates: '2020 → 2023' },
     { title: 'Business Development & GTM, Europe', company: 'Photo post-production & AI editing', dates: '2019 → 2020' },
@@ -186,10 +187,11 @@ export const building = {
 
 export const contact = {
   heading: "Let's talk",
-  // Cecilia, 8 Dec: "US contracts via US LLC." removed; location line moved above availability.
+  // Cecilia, 21 Dec: as in Notion, availability first and the US LLC line back.
   lines: [
-    'Based in Lisbon, working with teams across Europe and the Americas.',
     'Open to contract and fractional engagements, and select in-house marketing roles.',
+    'Based in Lisbon, working with teams across Europe and the Americas.',
+    'US contracts via US LLC.',
   ],
 };
 
