@@ -530,18 +530,24 @@ ul {
   --fam-ai: #b83c12;         --fam-ai-bg: #fdebe3;        --fam-ai-d: #ff8a65;        /* coral */
   --fam-data-solid: #faff5a; --fam-data-solid-text: #0b0b0d; /* yellow solid with ink text */
 }
-:root:not([data-tag-colors='off']) .pill[data-family='marketing'] { --fam: var(--fam-marketing); --fam-bg: var(--fam-marketing-bg); --fam-d: var(--fam-marketing-d); }
-:root:not([data-tag-colors='off']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); --fam-d: var(--fam-creative-d); }
-:root:not([data-tag-colors='off']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); --fam-d: var(--fam-data-d); }
-:root:not([data-tag-colors='off']) .pill[data-family='ai'] { --fam: var(--fam-ai); --fam-bg: var(--fam-ai-bg); --fam-d: var(--fam-ai-d); }
-:root:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']) { color: var(--fam); background: var(--fam-bg); border-color: transparent; }
+:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='marketing'] { --fam: var(--fam-marketing); --fam-bg: var(--fam-marketing-bg); --fam-d: var(--fam-marketing-d); }
+:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); --fam-d: var(--fam-creative-d); }
+:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); --fam-d: var(--fam-data-d); }
+:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family='ai'] { --fam: var(--fam-ai); --fam-bg: var(--fam-ai-bg); --fam-d: var(--fam-ai-d); }
+:root:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family]:not([data-family='sector']) { color: var(--fam); background: var(--fam-bg); border-color: transparent; }
 /* 21 Dec (hers): hero focus tags use the same light tones as every other tag; a sector tag there keeps the solid cobalt */
 /* dark: lighter text on its own colour at 14% over the page */
-:root[data-theme='dark']:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']) {
+:root[data-theme='dark']:not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family]:not([data-family='sector']) {
   color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']) {
+  :root:not([data-theme='light']):not([data-tag-colors='off']):not([data-tag-colors='y']) .pill[data-family]:not([data-family='sector']) {
     color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
   }
+}
+/* 21 Dec test 'y': every tag one soft yellow with ink text (ink on #fbfdb0: 17:1); dark = yellow text on 14% yellow */
+:root[data-tag-colors='y'] .pill:not(.ask-pill) { color: #0b0b0d; background: #fbfdb0; border-color: transparent; }
+:root[data-theme='dark'][data-tag-colors='y'] .pill:not(.ask-pill) { color: #faff5a; background: color-mix(in srgb, #faff5a 14%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-tag-colors='y'] .pill:not(.ask-pill) { color: #faff5a; background: color-mix(in srgb, #faff5a 14%, transparent); }
 }

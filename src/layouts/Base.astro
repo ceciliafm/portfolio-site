@@ -128,7 +128,7 @@ const jsonLd = pageJsonLd ?? homeJsonLd;
         try {
           // 21 Dec tag colour test: ?tags=a|b|off switches and remembers the version
           var q = new URLSearchParams(location.search).get('tags');
-          if (q === 'a' || q === 'b' || q === 'off') sessionStorage.setItem('tags', q);
+          if (q === 'a' || q === 'b' || q === 'y' || q === 'off') sessionStorage.setItem('tags', q);
           var s = sessionStorage.getItem('tags');
           if (s) d.dataset.tagColors = s;
         } catch (e) {}

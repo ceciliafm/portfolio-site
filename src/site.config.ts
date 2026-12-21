@@ -35,7 +35,7 @@ export const site = {
    * 'a' = soft multi-tint by family, 'b' = cobalt to violet to pink by family.
    * Families are in src/lib/tag-families.ts. On a preview, add ?tags=a, ?tags=b or ?tags=off to compare.
    */
-  tagColors: 'a' as 'off' | 'a' | 'b',
+  tagColors: 'off' as 'off' | 'a' | 'b' | 'y',
 
   /**
    * Plausible analytics. Leave empty to load no analytics at all.
