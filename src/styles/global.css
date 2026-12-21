@@ -289,11 +289,12 @@ ul {
   color: var(--accent);
   background: var(--tint);
 }
-/* Hero focus tags: solid cobalt with light cobalt text (4.9:1, AA), same in both themes */
+/* Hero focus tags: Pastel cobalt with white text, same in both themes (her call 21 Dec;
+   white on #7b8cff is 3.0:1, below AA for small text; ink text would be 6.6:1) */
 .pill.pill-solid {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: #e6ebff;
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #ffffff;
 }
 .pill-list {
   display: flex;
