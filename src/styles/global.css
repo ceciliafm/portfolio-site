@@ -511,38 +511,38 @@ ul {
    testimonials (hairline edge + soft shadow), so Work, Stats and Testimonials read as one family. */
 .case-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }
 
-/* ---------- Tag colour families (21 Dec test) ----------
+/* ---------- Tag colour families (21 Dec test, round 2) ----------
    Pills carry data-family (src/lib/tag-families.ts). html[data-tag-colors] picks the version.
-   Every pair is AA: text on its own light tint 5.1 to 7.6:1, and 5.3 to 7.4:1 on dark. */
-:root {
-  --fam-marketing: #2b50f6; --fam-marketing-bg: #eaeefe;
-  --fam-sector: #4a4a52;    --fam-sector-bg: #efeff1;
-}
+   Sector tags keep the cobalt pill. Categories get colours. Hero focus tags (.pill-solid) use the
+   solid version: white on the deep colour, or ink on yellow.
+   AA: text on its own tint 4.9 to 5.7:1 (also on the case hero panel), white on solid 5.7 to 6.5:1,
+   ink on yellow 18:1, and 6.1 to 13:1 in dark mode. */
 :root[data-tag-colors='a'] {
-  --fam-creative: #a8461a;  --fam-creative-bg: #fbebe3; /* terracotta */
-  --fam-data: #0b7066;      --fam-data-bg: #e2f3f0;     /* teal */
+  --fam-marketing: #0b7066;  --fam-marketing-bg: #e2f3f0; --fam-marketing-d: #5cc8b8; /* teal */
+  --fam-creative: #a8461a;   --fam-creative-bg: #fbebe3;  --fam-creative-d: #f0936a;  /* terracotta */
+  --fam-data: #875800;       --fam-data-bg: #fbf1dc;      --fam-data-d: #e6b450;      /* ochre */
+  --fam-ai: #6a3bd6;         --fam-ai-bg: #f0ebfd;        --fam-ai-d: #a88bff;        /* violet */
 }
 :root[data-tag-colors='b'] {
-  --fam-creative: #b3166b;  --fam-creative-bg: #fce8f3; /* pink */
-  --fam-data: #6a3bd6;      --fam-data-bg: #f0ebfd;     /* violet */
+  --fam-marketing: #6a3bd6;  --fam-marketing-bg: #f0ebfd; --fam-marketing-d: #a88bff; /* violet */
+  --fam-creative: #b3166b;   --fam-creative-bg: #fce8f3;  --fam-creative-d: #ff7dc4;  /* pink */
+  --fam-data: #636600;       --fam-data-bg: #f9fbc4;      --fam-data-d: #faff5a;      /* yellow (olive text) */
+  --fam-ai: #b83c12;         --fam-ai-bg: #fdebe3;        --fam-ai-d: #ff8a65;        /* coral */
+  --fam-data-solid: #faff5a; --fam-data-solid-text: #0b0b0d; /* yellow solid with ink text */
 }
-:root[data-theme='dark'] {
-  --fam-marketing: #7b8cff; --fam-sector: #b4b4bc;
+:root:not([data-tag-colors='off']) .pill[data-family='marketing'] { --fam: var(--fam-marketing); --fam-bg: var(--fam-marketing-bg); --fam-d: var(--fam-marketing-d); }
+:root:not([data-tag-colors='off']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); --fam-d: var(--fam-creative-d); }
+:root:not([data-tag-colors='off']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); --fam-d: var(--fam-data-d); }
+:root:not([data-tag-colors='off']) .pill[data-family='ai'] { --fam: var(--fam-ai); --fam-bg: var(--fam-ai-bg); --fam-d: var(--fam-ai-d); }
+:root:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']):not(.pill-solid) { color: var(--fam); background: var(--fam-bg); }
+:root:not([data-tag-colors='off']) .pill.pill-solid[data-family]:not([data-family='sector']) { color: #fff; background: var(--fam); border-color: var(--fam); }
+:root[data-tag-colors='b'] .pill.pill-solid[data-family='data'] { color: var(--fam-data-solid-text); background: var(--fam-data-solid); border-color: var(--fam-data-solid); }
+/* dark: lighter text on its own colour at 14% over the page */
+:root[data-theme='dark']:not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']):not(.pill-solid) {
+  color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
 }
-:root[data-theme='dark'][data-tag-colors='a'] { --fam-creative: #f0936a; --fam-data: #5cc8b8; }
-:root[data-theme='dark'][data-tag-colors='b'] { --fam-creative: #ff7dc4; --fam-data: #a88bff; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --fam-marketing: #7b8cff; --fam-sector: #b4b4bc; }
-  :root:not([data-theme='light'])[data-tag-colors='a'] { --fam-creative: #f0936a; --fam-data: #5cc8b8; }
-  :root:not([data-theme='light'])[data-tag-colors='b'] { --fam-creative: #ff7dc4; --fam-data: #a88bff; }
-}
-:root:not([data-tag-colors='off']) .pill[data-family] { color: var(--fam); background: var(--fam-bg); }
-:root:not([data-tag-colors='off']) .pill[data-family='marketing'] { --fam: var(--fam-marketing); --fam-bg: var(--fam-marketing-bg); }
-:root:not([data-tag-colors='off']) .pill[data-family='creative'] { --fam: var(--fam-creative); --fam-bg: var(--fam-creative-bg); }
-:root:not([data-tag-colors='off']) .pill[data-family='data'] { --fam: var(--fam-data); --fam-bg: var(--fam-data-bg); }
-:root:not([data-tag-colors='off']) .pill[data-family='sector'] { --fam: var(--fam-sector); --fam-bg: var(--fam-sector-bg); }
-/* dark: each tint is its own colour at 14% over the page */
-:root[data-theme='dark']:not([data-tag-colors='off']) .pill[data-family] { background: color-mix(in srgb, var(--fam) 14%, transparent); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-tag-colors='off']) .pill[data-family] { background: color-mix(in srgb, var(--fam) 14%, transparent); }
+  :root:not([data-theme='light']):not([data-tag-colors='off']) .pill[data-family]:not([data-family='sector']):not(.pill-solid) {
+    color: var(--fam-d); background: color-mix(in srgb, var(--fam-d) 14%, transparent);
+  }
 }
