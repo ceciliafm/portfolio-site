@@ -68,9 +68,11 @@ Both pass WCAG AA for text on white and on the dark background.
 - **Motion:** sections fade and slide up 14px over 400ms as they enter the viewport, stat numbers count up once, cards lift slightly on hover, anchor links scroll smoothly, and the theme toggle uses the View Transitions API where supported. `prefers-reduced-motion` switches all of it off.
 - **Dark mode:** follows the system setting; the moon/sun button in the nav overrides it and remembers the choice.
 
-## Analytics (Plausible)
+## Analytics
 
-The site loads no analytics until you set `plausibleDomain` in `src/site.config.ts` (for example `'cecilia-moores.xyz'`). Plausible sets no cookies, so no cookie banner is needed.
+Vercel Web Analytics is on (`vercelAnalytics` in `src/site.config.ts`). It is free on the Hobby plan up to 50,000 page views a month and sets no cookies. See the numbers in the Vercel dashboard under portfolio-site, Analytics.
+
+Plausible is an optional alternative. It loads only if you set `plausibleDomain` in `src/site.config.ts` (for example `'cecilia-moores.xyz'`). Plausible sets no cookies, so no cookie banner is needed.
 
 ## SEO
 

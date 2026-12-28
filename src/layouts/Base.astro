@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { site, accents } from '../site.config';
 import { seo, hero } from '../content/copy';
 import { person, personId, website, websiteId } from '../lib/schema';
@@ -118,5 +119,6 @@ const jsonLd = pageJsonLd ?? homeJsonLd;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    {site.vercelAnalytics && <Analytics />}
   </body>
 </html>

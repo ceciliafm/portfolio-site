@@ -32,6 +32,12 @@ export const site = {
 
 
   /**
+   * Vercel Web Analytics (Cecilia, 28 Dec): free on the Hobby plan, no cookies, so no banner.
+   * Numbers: Vercel dashboard, portfolio-site, Analytics.
+   */
+  vercelAnalytics: true,
+
+  /**
    * Plausible analytics. Leave empty to load no analytics at all.
    * Set to your domain (e.g. 'cecilia-moores.xyz') once the site exists in Plausible.
    * Plausible sets no cookies, so no cookie banner is needed.
