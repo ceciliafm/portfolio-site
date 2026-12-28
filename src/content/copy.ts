@@ -11,7 +11,7 @@
 export const seo = {
   title: 'Cecilia Moores | Brand, Product Marketing & Go-to-Market',
   description:
-    'Brand and product marketer for fast-scaling companies. Positioning, go-to-market, market entry, integrated campaigns and creative direction, held to what the numbers say. Fintech, AI, B2B, SaaS, DTC. English, Spanish, French.',
+    'Brand and product marketer for fintech, AI, B2B, SaaS and DTC. Positioning, go-to-market and integrated campaigns. English, Spanish, French.',
 };
 
 export const contactLinks = {
