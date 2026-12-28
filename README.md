@@ -74,7 +74,7 @@ The site loads no analytics until you set `plausibleDomain` in `src/site.config.
 
 ## SEO
 
-Title and description come from `seo` in `copy.ts`. The build also produces canonical and Open Graph/Twitter tags, `og.png` (1200×630), JSON-LD for a Person, `robots.txt` and `sitemap-index.xml`. The production URL is set once in `src/site.config.ts` (`url`).
+Title and description come from `seo` in `copy.ts`. The build also produces canonical and Open Graph/Twitter tags, `og.png` (1200×630), JSON-LD (`src/lib/schema.ts`), `robots.txt` and `sitemap-index.xml`. Every page has one address, without a trailing slash (`trailingSlash` in `vercel.json` and `astro.config.mjs`). Sitemap dates are the case studies' Notion last-edit dates. Tags on `/work` are filters (`/work#tag=<tag>`), not pages. The production URL is set once in `src/site.config.ts` (`url`).
 
 ## Project layout
 

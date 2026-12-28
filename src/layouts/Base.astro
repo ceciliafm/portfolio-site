@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { site, accents } from '../site.config';
-import { seo, hero, about, contactLinks } from '../content/copy';
+import { seo, hero } from '../content/copy';
+import { person, personId, website, websiteId } from '../lib/schema';
 
 interface Props {
   /** Defaults are the homepage's; subpages pass their own. */
@@ -30,45 +31,25 @@ const {
 } = Astro.props;
 
 const accent = accents[site.accent];
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// One address per page: no trailing slash (vercel.json redirects the slash version here).
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), site.url).href;
 const ogImage = new URL(ogPath, site.url).href;
 const accentCss = `:root{--accent:${accent.light};--accent-solid:${accent.light};--accent-dark:${accent.dark};--accent-rgb:${accent.soft};}`;
 
 // Structured data for search and answer engines. Built only from the copy file.
-const personId = `${site.url}/#person`;
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: site.url,
-      name: hero.name,
-      description: seo.description,
-      inLanguage: 'en',
-      publisher: { '@id': personId },
-    },
+    website,
     {
       '@type': 'ProfilePage',
       '@id': `${site.url}/#profile`,
       url: site.url,
       name: seo.title,
-      isPartOf: { '@id': `${site.url}/#website` },
+      isPartOf: { '@id': websiteId },
       mainEntity: { '@id': personId },
     },
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name: hero.name,
-      url: site.url,
-      image: new URL('/og.png', site.url).href,
-      description: about.sub,
-      knowsAbout: [...hero.tags, ...about.cards.map((c) => c.title)],
-      knowsLanguage: ['English', 'Spanish', 'French'],
-      email: `mailto:${contactLinks.email}`,
-      homeLocation: { '@type': 'Place', name: 'Lisbon, Portugal' },
-      sameAs: [contactLinks.linkedinUrl],
-    },
+    person,
   ],
 };
 const jsonLd = pageJsonLd ?? homeJsonLd;
@@ -81,7 +62,7 @@ const jsonLd = pageJsonLd ?? homeJsonLd;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="author" content={hero.name} />
     <meta name="msvalidate.01" content="3692DEB6F1B905D5F60547D63F5E898E" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />

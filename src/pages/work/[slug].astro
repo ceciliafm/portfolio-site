@@ -13,7 +13,8 @@ import CaseCard from '../../components/CaseCard.astro';
 import Motif from '../../components/case/Motif.astro';
 import '../../styles/case-study.css';
 import { site } from '../../site.config';
-import { hero, contactLinks } from '../../content/copy';
+import { hero } from '../../content/copy';
+import { person, personId, website, websiteId, breadcrumbs } from '../../lib/schema';
 import {
   getCaseStudies,
   relatedTo,
@@ -40,8 +41,8 @@ const media = getMedia(d.slug);
 const leadTag = (homeCards as Record<string, { tags?: string[] }>)[d.slug]?.tags?.[0];
 const packLead = leadTag && d.tags.includes(leadTag) ? leadTag : '';
 const body = renderBody(cs.body ?? '', media.sections);
-const hero = media.hero;
-const heroImage = hero.length === 1 ? hero[0] : undefined;
+const heroMedia = media.hero; // not `hero`: that is the copy file's hero (her name)
+const heroImage = heroMedia.length === 1 ? heroMedia[0] : undefined;
 const related = relatedTo(cs, all);
 const client = clientParts(d.client);
 const metaRow = [
@@ -56,7 +57,6 @@ const url = new URL(`/work/${d.slug}`, site.url).href;
 const ogVersion = createHash('sha1').update(JSON.stringify([d.title, d.client, d.keyStats, 'og-pills-1'])).digest('hex').slice(0, 8);
 // 20 Dec: every case uses the generated share card (title + key stat pills, her 16 Dec pick), even with a hero image
 const ogPath = `/og/work/${d.slug}.png?v=${ogVersion}`;
-const personId = `${site.url}/#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -78,23 +78,11 @@ const jsonLd = {
       about: d.client
         ? { '@type': 'Organization', name: client.name, ...(client.description ? { description: client.description } : {}) }
         : undefined,
-      isPartOf: { '@id': `${site.url}/#website` },
+      isPartOf: { '@id': websiteId },
     },
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name: hero.name,
-      url: site.url,
-      sameAs: [contactLinks.linkedinUrl],
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: hero.name, item: site.url },
-        { '@type': 'ListItem', position: 2, name: 'Work', item: new URL('/work', site.url).href },
-        { '@type': 'ListItem', position: 3, name: d.title, item: url },
-      ],
-    },
+    person,
+    website,
+    breadcrumbs([{ name: 'Work', path: '/work' }, { name: d.title, path: `/work/${d.slug}` }]),
     ...(body.faq.length
       ? [
           {
@@ -126,7 +114,7 @@ const jsonLd = {
   <Nav />
   <main id="main">
     <article class="cs" aria-labelledby="cs-title">
-      <header class:list={['cs-hero', 'container', hero.length ? 'has-image' : 'no-image', { 'has-frames': hero.length > 1 }]} id="top">
+      <header class:list={['cs-hero', 'container', heroMedia.length ? 'has-image' : 'no-image', { 'has-frames': heroMedia.length > 1 }]} id="top">
         <div class="cs-hero-panel">
           <div class="cs-hero-text">
             <p class="eyebrow hero-in">Case study{d.client && <> · {d.client}</>}</p>
@@ -141,13 +129,13 @@ const jsonLd = {
             )}
             {d.tags.length > 0 && (
               <ul class="pill-list hero-in" style="--delay:140ms" aria-label="Tags" data-pack data-lead={packLead}>
-                {d.tags.map((t) => <li><a class="pill" href={`/work/tag/${tagSlug(t)}`}>{t}</a></li>)}
+                {d.tags.map((t) => <li><a class="pill" href={`/work#tag=${tagSlug(t)}`}>{t}</a></li>)}
               </ul>
             )}
           </div>
-          {hero.length > 1 ? (
+          {heroMedia.length > 1 ? (
             <div class="cs-hero-frames hero-in" style="--delay:80ms">
-              {hero.slice(0, 3).map((h, i) => (
+              {heroMedia.slice(0, 3).map((h, i) => (
                 <figure class="cs-hero-frame">
                   <Fragment set:html={pictureHtml(h, '(min-width: 960px) 190px, 30vw', { eager: i === 0 })} />
                   {h.caption && <figcaption>{h.caption}</figcaption>}

@@ -7,8 +7,13 @@ import WorkIndex from '../../components/case/WorkIndex.astro';
 import { getCaseStudies } from '../../lib/case-studies';
 import { site } from '../../site.config';
 import { hero, work } from '../../content/copy';
+import { getHomeCards } from '../../lib/home-cards';
+import { person, personId, website, websiteId, breadcrumbs } from '../../lib/schema';
 
 const all = await getCaseStudies();
+// Its own description (not the homepage's), made of the Notion card titles.
+const cards = (await getHomeCards()).filter((c) => c.href);
+const description = cards.length ? `Case studies by ${hero.name}: ${cards.map((c) => c.title).join('; ')}.` : undefined;
 const url = new URL('/work', site.url).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -18,8 +23,9 @@ const jsonLd = {
       '@id': `${url}#page`,
       url,
       name: `${work.eyebrow} | ${hero.name}`,
-      isPartOf: { '@id': `${site.url}/#website` },
-      author: { '@id': `${site.url}/#person` },
+      description,
+      isPartOf: { '@id': websiteId },
+      author: { '@id': personId },
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: all.map((cs, i) => ({
@@ -30,18 +36,14 @@ const jsonLd = {
         })),
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: hero.name, item: site.url },
-        { '@type': 'ListItem', position: 2, name: 'Work', item: url },
-      ],
-    },
+    person,
+    website,
+    breadcrumbs([{ name: 'Work', path: '/work' }]),
   ],
 };
 ---
 {/* With no published case study yet, the page exists but is kept out of search. */}
-<Base title={`${work.eyebrow} | ${hero.name}`} jsonLd={jsonLd} noindex={all.length === 0}>
+<Base title={`${work.eyebrow} | ${hero.name}`} description={description} jsonLd={jsonLd} noindex={all.length === 0}>
   <Nav />
   <main id="main">
     <WorkIndex all={all} />

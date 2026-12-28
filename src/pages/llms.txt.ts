@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { seo, hero, about, work, stats, testimonials, myPath, building, contact, contactLinks, workedAcross } from '../content/copy';
 import { site } from '../site.config';
-import { getCaseStudies, isPublished } from '../lib/case-studies';
+import { getCaseStudies, isPublished, renderBody } from '../lib/case-studies';
 import { getHomeCards } from '../lib/home-cards';
 
 export const GET: APIRoute = async () => {
@@ -37,6 +37,7 @@ export const GET: APIRoute = async () => {
             [c.data.client, c.data.years].filter(Boolean).join(', '),
             c.data.tldr,
             '',
+            ...renderBody(c.body ?? '').faq.flatMap((f) => [`Q: ${f.question}`, `A: ${f.answer}`, '']),
           ]),
         ]
       : []),
