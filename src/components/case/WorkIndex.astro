@@ -92,8 +92,8 @@ const tags = [...new Set(all.flatMap((c) => c.data.tags))];
   .work-index .section-head { margin-bottom: clamp(24px, 4vw, 36px); }
   .filters { margin-bottom: clamp(28px, 4vw, 40px); }
   .filter { text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-  .filter:hover { background: rgb(var(--accent-rgb) / 0.12); }
-  .filter[aria-current='page'] { background: var(--accent-solid); color: #e6ebff; }
+  .filter:hover { background: var(--hairline-strong); }
+  .filter[aria-current='page'] { background: var(--btn-bg); color: var(--btn-text); }
   .cards { display: grid; gap: 16px; }
   @media (min-width: 760px) { .cards { gap: 20px; } }
 </style>

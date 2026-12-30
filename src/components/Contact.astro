@@ -4,7 +4,7 @@ import { askAi, contact, contactLinks } from '../content/copy';
 <section class="section" id="contact" aria-labelledby="contact-h">
   <div class="container">
     <div class="panel reveal">
-      <h2 id="contact-h" class="big">{contact.heading}<span class="accent-dot" aria-hidden="true">.</span></h2>
+      <h2 id="contact-h" class="big">{contact.heading}<span aria-hidden="true">.</span></h2>
       <div class="lines">{contact.lines.map((l) => <p class="lede">{l}</p>)}</div>
       <ul class="links">
         <li>
@@ -40,12 +40,11 @@ import { askAi, contact, contactLinks } from '../content/copy';
     line-height: 0.95;
     letter-spacing: -0.055em;
   }
-  .accent-dot { color: var(--accent-dark); } /* Pastel cobalt (hers 21 Dec) */
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
   .links .btn { overflow-wrap: anywhere; }
   .ask { display: grid; gap: 10px; }
   .ask-label { font-size: 0.9375rem; color: var(--text-muted); margin-top: 8px; }
   .ask-pill { gap: 6px; text-decoration: none; transition: background-color .2s ease; }
-  .ask-pill:hover { background: rgb(var(--accent-rgb) / 0.12); }
-  .ask-pill .ext { font-size: 0.8em; opacity: 0.8; }
+  .ask-pill:hover { background: var(--hairline-strong); }
+  .ask-pill .ext { font-size: 0.8em; color: var(--accent); }
 </style>

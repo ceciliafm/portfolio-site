@@ -47,6 +47,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* The one light cobalt: pills, About cards, stats band, light buttons */
   --tint: rgb(var(--accent-rgb) / 0.06);
+  /* Calmer colours (preview test, 30 Dec): neutral grey for tags and small round buttons, ink at 6% */
+  --neutral: rgb(11 11 13 / 0.06);
 }
 
 :root[data-theme='dark'] {
@@ -65,6 +67,7 @@
   --glass-border: rgb(255 255 255 / 0.08);
   --glass-edge: rgb(255 255 255 / 0.04);
   --glass-solid: #16161a;
+  --neutral: var(--hairline);
   --accent: var(--accent-dark);
 }
 @media (prefers-color-scheme: dark) {
@@ -84,6 +87,7 @@
     --glass-border: rgb(255 255 255 / 0.08);
     --glass-edge: rgb(255 255 255 / 0.04);
     --glass-solid: #16161a;
+    --neutral: var(--hairline);
     --accent: var(--accent-dark);
   }
 }
@@ -264,8 +268,8 @@ ul {
   :root:not([data-theme='light']) .btn .dot { background: var(--accent-solid); }
 }
 .btn-tint {
-  background: var(--tint);
-  color: var(--accent); /* 5.35:1 */
+  background: var(--neutral);
+  color: var(--text); /* the arrow stays cobalt (MyPath) */
 }
 .btn-ghost {
   background: transparent;
@@ -280,21 +284,14 @@ ul {
      lowercase (most of every tag) so it reads as centred. Measured in Chrome, 15 Dec. */
   padding: 0 14px 2px;
   white-space: nowrap;
-  /* Cobalt text on the light cobalt tint: 5.35:1 on white, 6.2:1 in dark mode (WCAG AA) */
+  /* Calmer colours test: near-black text on light neutral grey, both themes well above AA */
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
-  color: var(--accent);
-  background: var(--tint);
-}
-/* Hero focus tags: Pastel cobalt with white text, same in both themes (her call 21 Dec;
-   white on #7b8cff is 3.0:1, below AA for small text; ink text would be 6.6:1) */
-.pill.pill-solid {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-  color: #ffffff;
+  color: var(--text);
+  background: var(--neutral);
 }
 .pill-list {
   display: flex;
@@ -347,19 +344,18 @@ ul {
   }
 }
 
-/* Nav glass: light cobalt tint over the frosted layer.
-   Grey nav text stays at 5.7:1 or better on it, and 4.9:1 over the tinted sections. */
+/* Nav glass: neutral (calmer colours test), white over the frosted layer, near-black in dark mode. */
 :root {
-  --nav-solid: #e9edfe;
+  --nav-solid: var(--glass-solid);
   --nav-glass: rgb(255 255 255 / 0.78);
 }
 :root[data-theme='dark'] {
-  --nav-solid: #171a29;
+  --nav-solid: var(--glass-solid);
   --nav-glass: rgb(22 22 26 / 0.78);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --nav-solid: #171a29;
+    --nav-solid: var(--glass-solid);
     --nav-glass: rgb(22 22 26 / 0.78);
   }
 }
@@ -369,11 +365,9 @@ ul {
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass.glass-tint {
-    background:
-      linear-gradient(rgb(var(--accent-rgb) / 0.1), rgb(var(--accent-rgb) / 0.1)),
-      var(--nav-glass);
+    background: var(--nav-glass);
     border-color: transparent;
-    box-shadow: var(--shadow); /* no outline: the tint and soft shadow separate it from the page */
+    box-shadow: var(--shadow); /* no outline: the soft shadow separates it from the page */
   }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -516,4 +510,5 @@ ul {
 
 /* 20 Dec (Cecilia, "make it match"): every white card uses the same shell as the stat tiles and
    testimonials (hairline edge + soft shadow), so Work, Stats and Testimonials read as one family. */
-.case-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }
+.case-card.card,
+.service-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }

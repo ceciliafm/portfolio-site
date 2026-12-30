@@ -44,7 +44,7 @@ const links = [
     border-radius: 999px;
   }
   .brand {
-    color: var(--accent); /* 4.9:1 or better on the nav glass, 5.8:1 in dark mode */
+    color: var(--text);
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.0625rem;
@@ -75,7 +75,7 @@ const links = [
   .links li + li::before { content: ''; width: 5px; height: 5px; border-radius: 1px; background: var(--accent); flex: none; }
   .links a:hover {
     color: var(--text);
-    background: rgb(var(--accent-rgb) / 0.08);
+    background: var(--neutral);
   }
   .actions {
     display: flex;
@@ -94,7 +94,7 @@ const links = [
     cursor: pointer;
   }
   .theme-toggle:hover {
-    background: rgb(var(--accent-rgb) / 0.08);
+    background: var(--neutral);
   }
   .i-sun {
     display: none;

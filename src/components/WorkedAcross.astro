@@ -4,8 +4,8 @@ import { workedAcross } from '../content/copy';
 <section class="strip container" aria-label="Sectors and languages">
   <div class="inner reveal">
     <p class="label">{workedAcross.label}</p>
-    <ul class="pill-list">
-      {workedAcross.items.map((i) => <li class="pill">{i}</li>)}
+    <ul class="items">
+      {workedAcross.items.map((i) => <li>{i}</li>)}
     </ul>
     <p class="langs">{workedAcross.languages}</p>
   </div>
@@ -25,6 +25,33 @@ import { workedAcross } from '../content/copy';
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--text);
+  }
+  /* Plain text with a small cobalt square between items, like the nav links.
+     Each square sits before its item; the clip hides the one that opens a line,
+     so no square is left dangling when the list wraps on phones. */
+  .items {
+    --sep: 29px; /* 12px + 5px square + 12px */
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    margin-left: calc(-1 * var(--sep));
+    clip-path: inset(0 0 0 var(--sep));
+    color: var(--text);
+  }
+  .items li {
+    position: relative;
+    padding-left: var(--sep);
+    white-space: nowrap;
+  }
+  .items li::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: calc(50% - 2.5px);
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--accent);
   }
   .langs {
     font-size: 0.9375rem;
