@@ -75,7 +75,7 @@ const links = [
   .links li + li::before { content: ''; width: 5px; height: 5px; border-radius: 1px; background: var(--accent); flex: none; }
   .links a:hover {
     color: var(--text);
-    background: var(--neutral);
+    background: rgb(var(--accent-rgb) / 0.08);
   }
   .actions {
     display: flex;
@@ -94,7 +94,7 @@ const links = [
     cursor: pointer;
   }
   .theme-toggle:hover {
-    background: var(--neutral);
+    background: rgb(var(--accent-rgb) / 0.08);
   }
   .i-sun {
     display: none;

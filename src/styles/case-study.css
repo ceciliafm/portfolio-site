@@ -66,8 +66,8 @@
 }
 .cs-meta dd { margin: 0; }
 .cs-hero .pill-list a.pill { text-decoration: none; transition: background-color 0.2s; }
-.cs-hero .pill-list a.pill:hover { background: var(--hairline-strong); }
-.no-image .pill { background: var(--bg); } /* pills stay readable on the tint panel (near-black on white) */
+.cs-hero .pill-list a.pill:hover { background: rgb(var(--accent-rgb) / 0.12); }
+.no-image .pill { background: var(--bg); } /* pills stay readable on the tint panel (cobalt on white 5.7:1) */
 
 .cs-motif { display: none; }
 @media (min-width: 900px) {

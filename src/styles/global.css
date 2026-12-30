@@ -47,7 +47,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* The one light cobalt: pills, About cards, stats band, light buttons */
   --tint: rgb(var(--accent-rgb) / 0.06);
-  /* Calmer colours (preview test, 30 Dec): neutral grey for tags and small round buttons, ink at 6% */
+  /* Calmer colours (preview test, 30 Dec): neutral grey for light buttons and Ask AI links, ink at 6% */
   --neutral: rgb(11 11 13 / 0.06);
 }
 
@@ -284,14 +284,15 @@ ul {
      lowercase (most of every tag) so it reads as centred. Measured in Chrome, 15 Dec. */
   padding: 0 14px 2px;
   white-space: nowrap;
-  /* Calmer colours test: near-black text on light neutral grey, both themes well above AA */
+  /* Cobalt text on the light cobalt tint: 5.35:1 on white, 6.2:1 in dark mode (WCAG AA).
+     Hero tags use it too (Cecilia, 30 Dec). */
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
-  color: var(--text);
-  background: var(--neutral);
+  color: var(--accent);
+  background: var(--tint);
 }
 .pill-list {
   display: flex;
@@ -344,18 +345,19 @@ ul {
   }
 }
 
-/* Nav glass: neutral (calmer colours test), white over the frosted layer, near-black in dark mode. */
+/* Nav glass: light cobalt tint over the frosted layer.
+   Grey nav text stays at 5.7:1 or better on it, and 4.9:1 over the tinted sections. */
 :root {
-  --nav-solid: var(--glass-solid);
+  --nav-solid: #e9edfe;
   --nav-glass: rgb(255 255 255 / 0.78);
 }
 :root[data-theme='dark'] {
-  --nav-solid: var(--glass-solid);
+  --nav-solid: #171a29;
   --nav-glass: rgb(22 22 26 / 0.78);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --nav-solid: var(--glass-solid);
+    --nav-solid: #171a29;
     --nav-glass: rgb(22 22 26 / 0.78);
   }
 }
@@ -365,9 +367,11 @@ ul {
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass.glass-tint {
-    background: var(--nav-glass);
+    background:
+      linear-gradient(rgb(var(--accent-rgb) / 0.1), rgb(var(--accent-rgb) / 0.1)),
+      var(--nav-glass);
     border-color: transparent;
-    box-shadow: var(--shadow); /* no outline: the soft shadow separates it from the page */
+    box-shadow: var(--shadow); /* no outline: the tint and soft shadow separate it from the page */
   }
 }
 @media (prefers-reduced-transparency: reduce) {
