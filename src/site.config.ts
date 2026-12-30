@@ -12,7 +12,7 @@ export const site = {
    * Each one is self-contained, so hiding it changes nothing else on the page.
    */
   sections: {
-    workedAcross: true, // A. "Worked across" strip under the hero
+    workedAcross: false, // A. "Worked across" strip under the hero (Cecilia removed it, 30 Dec)
     myPath: true, // B. Career table, after Testimonials
     whatImBuilding: true, // C. Guardia, before Contact (Cecilia turned it on, 8 Dec)
   },

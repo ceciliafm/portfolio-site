@@ -40,7 +40,7 @@ Open **`src/site.config.ts`** and flip the flags:
 
 ```ts
 sections: {
-  workedAcross: true,    // A. "Worked across" strip under the hero
+  workedAcross: false,   // A. "Worked across" strip under the hero (off since 30 Dec)
   myPath: true,          // B. Career table, after Testimonials
   whatImBuilding: false, // C. Guardia, before Contact
 },
