@@ -514,5 +514,4 @@ ul {
 
 /* 20 Dec (Cecilia, "make it match"): every white card uses the same shell as the stat tiles and
    testimonials (hairline edge + soft shadow), so Work, Stats and Testimonials read as one family. */
-.case-card.card,
-.service-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }
+.case-card.card { border-color: var(--hairline); box-shadow: var(--shadow); }
