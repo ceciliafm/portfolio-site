@@ -180,8 +180,10 @@ for (const page of pages) {
   console.log(`Wrote ${slug} (${cs.status})`);
 }
 
-// Homepage card copy (Card title, Card summary, Card tags, Years) for every row that has a
-// Card title, whatever its status, so the homepage cards always use the Notion words.
+// Homepage card copy ([Homepage] Card title, Card summary, Card tags, plus Years) for every row
+// that has a card title, whatever its status, so the homepage cards always use the Notion words.
+// Cecilia renamed the three card fields on 30 Dec ("Card title" -> "[Homepage] Card title" etc.).
+const CARD = { title: '[Homepage] Card title', summary: '[Homepage] Card summary', tags: '[Homepage] Card tags' };
 const allRows = [];
 cursor = undefined;
 do {
@@ -189,12 +191,22 @@ do {
   allRows.push(...r.results);
   cursor = r.has_more ? r.next_cursor : undefined;
 } while (cursor);
+// Stop if a card field is missing from the database (renamed again) or comes back empty on
+// every row: writing home-cards.json then would silently drop the cards' Notion words.
+for (const name of Object.values(CARD)) {
+  if (!allRows.some((pg) => name in pg.properties)) throw new Error(`Notion has no property "${name}". Was it renamed? home-cards.json not written.`);
+  if (!allRows.some((pg) => { const v = prop(pg, name); return Array.isArray(v) ? v.length : v; }))
+    throw new Error(`"${name}" is empty on every row. home-cards.json not written.`);
+}
 const homeCards = {};
 for (const page of allRows) {
   const slug = prop(page, 'Slug');
-  const title = prop(page, 'Card title');
+  const title = prop(page, CARD.title);
   if (!slug || !title) continue;
-  homeCards[slug] = { title, summary: prop(page, 'Card summary'), tags: prop(page, 'Card tags') || [], years: prop(page, 'Years') };
+  const card = { title, summary: prop(page, CARD.summary), tags: prop(page, CARD.tags) || [], years: prop(page, 'Years') };
+  const empty = ['summary', 'tags'].filter((k) => (Array.isArray(card[k]) ? !card[k].length : !card[k]));
+  if (empty.length) throw new Error(`Row ${slug} has a card title but empty ${empty.map((k) => CARD[k]).join(' and ')}. home-cards.json not written.`);
+  homeCards[slug] = card;
 }
 writeFileSync('content/home-cards.json', JSON.stringify(homeCards, null, 2) + '\n');
 console.log(`Wrote content/home-cards.json (${Object.keys(homeCards).length} cards)`);

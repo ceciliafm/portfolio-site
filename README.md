@@ -18,7 +18,7 @@ Node 22.23 or newer is required (Astro 7).
 **Where the words come from (standing rules, 15 Dec):**
 
 - Homepage text comes only from the Notion page **"Homepage copy — CMS"** (id `42f5e114af18811486c0ece85126ca17`). Edit it there first, then sync it into `src/content/copy.ts`. Never write homepage copy from memory or from old briefs or exports.
-- Case study pages and homepage work cards come only from the Notion database **"Case studies — CMS"** (cards use Card title, Card summary and Card tags; see "Case studies" below).
+- Case study pages and homepage work cards come only from the Notion database **"Case studies — CMS"** (cards use [Homepage] Card title, [Homepage] Card summary and [Homepage] Card tags; see "Case studies" below).
 - Media comes only from `~/Desktop/Portfolio website assets/`, never from Notion.
 - The homepage never names clients (testimonial credits excepted).
 - Sections marked 🟡 on the Notion homepage page are not approved: the live site doesn't change for those unless Cecilia asks.
@@ -136,4 +136,4 @@ Media blocks sit at the end of their section. Videos are muted, loop, play while
 
 ### Homepage cards
 
-Each "Selected Work" item in `src/content/copy.ts` names a Notion row by `slug`. When that row has a **Card title**, the card uses the row's Card title, Card summary, Card tags (first tag = eyebrow, the rest are pills) and Years, read from `content/home-cards.json`, which `npm run sync` writes for every row whatever its status. Cards whose row has no Card title yet keep the copy in copy.ts. A card links to its case study only when that page is built (Ready to publish or Live in production).
+Each "Selected Work" item in `src/content/copy.ts` names a Notion row by `slug`. When that row has a **[Homepage] Card title**, the card uses the row's [Homepage] Card title, [Homepage] Card summary, [Homepage] Card tags (first tag = eyebrow, the rest are pills) and Years, read from `content/home-cards.json`, which `npm run sync` writes for every row whatever its status. Cards whose row has no [Homepage] Card title yet keep the copy in copy.ts. A card links to its case study only when that page is built (Ready to publish or Live in production).

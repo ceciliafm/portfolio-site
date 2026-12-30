@@ -60,6 +60,14 @@ async function video(item) {
   if (item.poster) {
     await sharp(join(srcDir, item.poster)).resize({ width: 720 }).webp({ quality: 78 }).toFile(join(outDir, `${name}-poster.webp`));
     poster = `/case-studies/${slug}/${name}-poster.webp`;
+  } else {
+    // No poster file given: use the frame at posterAt seconds (default 1s), so a video that
+    // does not autoplay still shows a picture before it is played.
+    const png = join(outDir, `${name}-poster.png`);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(item.posterAt ?? 1), '-i', file, '-frames:v', '1', png]);
+    await sharp(png).resize({ width: 720 }).webp({ quality: 78 }).toFile(join(outDir, `${name}-poster.webp`));
+    rmSync(png);
+    poster = `/case-studies/${slug}/${name}-poster.webp`;
   }
   return { ...item, type: 'video', src: `/case-studies/${slug}/${name}.mp4`, width: +probe[0], height: +probe[1], poster };
 }

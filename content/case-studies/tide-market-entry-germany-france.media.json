@@ -1,0 +1,73 @@
+{
+  "_comment": "Media for this case study. Files come only from ~/Desktop/Portfolio website assets/case-studies/<slug>/, placed as its README says (30 Dec): in What I delivered, the Germany then France adaptation images stacked full width after the paragraph starting 'On the creative side', with the README captions; the Germany and France 15s videos side by side, labelled, after the paragraph starting 'On the execution side'. Videos: controls, no autoplay (hers 30 Dec); poster = frame at 1s. No hero image. Run: npm run media -- <slug>.",
+  "hero": [],
+  "sections": {
+    "What I delivered": [
+      {
+        "type": "figure",
+        "afterParagraph": 2,
+        "file": "germany-adaptations.jpg",
+        "caption": "Germany: bold and typographic, led by simplicity.",
+        "src": "/case-studies/tide-market-entry-germany-france/germany-adaptations.jpg",
+        "width": 1600,
+        "height": 503,
+        "widths": [
+          480,
+          960,
+          1600,
+          2400,
+          2554
+        ],
+        "alt": "Six German Tide ads in a bold, typographic style: 'Geschäftskonto eröffnen?', 'Mit Tide', a repeated 'sicher', and 'Mit Tide geht das einfach' with a business owner in a yellow jacket."
+      },
+      {
+        "type": "figure",
+        "afterParagraph": 2,
+        "file": "france-adaptations.jpg",
+        "caption": "France: warmer and lifestyle-led, opening with financing.",
+        "src": "/case-studies/tide-market-entry-germany-france/france-adaptations.jpg",
+        "width": 1600,
+        "height": 503,
+        "widths": [
+          480,
+          960,
+          1600,
+          2400,
+          2554
+        ],
+        "alt": "Five French Tide ads in a warmer, lifestyle-led style: 'Obtenez un financement pro' with a chef in his kitchen, 'avec Tide' with a member holding her card, and members photographed with their Tide cards."
+      },
+      {
+        "type": "row",
+        "afterParagraph": 3,
+        "items": [
+          {
+            "file": "germany-video-15s.mp4",
+            "label": "Germany",
+            "caption": "Germany",
+            "autoplay": false,
+            "type": "video",
+            "src": "/case-studies/tide-market-entry-germany-france/germany-video-15s.mp4",
+            "width": 720,
+            "height": 1280,
+            "poster": "/case-studies/tide-market-entry-germany-france/germany-video-15s-poster.webp",
+            "alt": "Germany 15s performance video"
+          },
+          {
+            "file": "france-video-15s.mp4",
+            "label": "France",
+            "caption": "France",
+            "autoplay": false,
+            "type": "video",
+            "src": "/case-studies/tide-market-entry-germany-france/france-video-15s.mp4",
+            "width": 720,
+            "height": 1280,
+            "poster": "/case-studies/tide-market-entry-germany-france/france-video-15s-poster.webp",
+            "alt": "France 15s performance video"
+          }
+        ]
+      }
+    ]
+  },
+  "gallery": []
+}

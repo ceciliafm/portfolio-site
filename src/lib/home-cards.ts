@@ -1,10 +1,10 @@
 /**
  * Homepage "Selected Work" cards.
  * Each card in src/content/copy.ts names a Notion row by `slug`. When that row has a
- * Card title, the card uses the row's Card title, Card summary, Card tags (the first
+ * [Homepage] Card title, the card uses the row's [Homepage] Card title, [Homepage] Card summary, [Homepage] Card tags (the first
  * tag is the eyebrow, the rest are pills) and Years, from content/home-cards.json
  * (written by `npm run sync`, for every row whatever its status). Cards whose row has
- * no Card title yet keep the copy in copy.ts.
+ * no [Homepage] Card title yet keep the copy in copy.ts.
  * The card links to /work/<slug> only when that case study page is built.
  */
 import cards from '../../content/home-cards.json';

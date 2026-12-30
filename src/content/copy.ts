@@ -76,7 +76,7 @@ export const work = {
       body: "Embedded brand and creative partner for 3.5+ years. Three annual brand campaigns and launch creative for six products across TV, OOH, radio, DV360, CTV and social: 180+ projects, 37 to 55 a year. Owned Clearcast and Peach sign-off, with same-week interest-rate updates across every live asset. For context, over the same period the client's own published figures show its UK customer base roughly doubled and its share of UK small businesses went from 7% to 14%.",
     },
     {
-      // slug: the Notion row behind this card. Once the row has a Card title, the card's words
+      // slug: the Notion row behind this card. Once the row has a [Homepage] Card title, the card's words
       // come from Notion (see src/lib/home-cards.ts) and the fields below are ignored.
       // Cecilia, 15 Dec: card 1 from row "tide-performance-video-system"; cards 2 and 3 keep this copy until their rows are filled.
       slug: 'tide-performance-video-system',
@@ -85,6 +85,15 @@ export const work = {
       years: '2024–2025',
       tags: ['Market entry', 'Localisation'],
       body: "Led the creative and agency delivery for the client's launches in Germany and then France. Germany: a 22-version brand and performance ad set, a local photoshoot and a landing page. France, end to end: brand film, French voice-over and adapted performance video, on a creative framework built to be reused without a production rebuild.",
+    },
+    {
+      // Card words come from Notion ([Homepage] fields, content/home-cards.json); added 30 Dec.
+      slug: 'tide-market-entry-germany-france',
+      title: 'Market entry and localisation for a UK B2B fintech',
+      category: 'Market entry',
+      years: '2024–2025',
+      tags: ['Localisation', 'Brand marketing', 'Creative direction'],
+      body: 'How the brand entered Germany and France, staying recognisable while adapting its message, look and voice to each market: what had to stay the same, what had to change, and how to build trust where the name was new.',
     },
     {
       slug: 'sql-data-analytics-reporting',

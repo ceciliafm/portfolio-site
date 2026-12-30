@@ -21,7 +21,7 @@ import { parseTestimonial, testimonialHtml } from './testimonial';
 
 export type CaseStudy = CollectionEntry<'caseStudies'>;
 export type CaseImage = { src: string; width: number; height: number; alt: string; widths?: number[] };
-export type MediaItem = CaseImage & { type?: 'video' | 'figure'; poster?: string; label?: string; caption?: string };
+export type MediaItem = CaseImage & { type?: 'video' | 'figure'; poster?: string; label?: string; caption?: string; autoplay?: boolean };
 export type MediaBlock = (MediaItem & { type: 'figure' | 'video' }) | { type: 'row'; caption?: string; items: MediaItem[] };
 export type CaseMedia = { hero: MediaItem[]; sections: Record<string, MediaBlock[]>; gallery: MediaBlock[] };
 
@@ -93,7 +93,11 @@ export const isPortrait = (img: { width: number; height: number }) => img.height
 function frameHtml(item: MediaItem, sizes: string) {
   if (item.type === 'video' || /\.mp4$/i.test(item.src)) {
     const label = esc(item.label ?? item.caption ?? '');
-    return `<video class="cs-video" src="${esc(item.src)}"${item.poster ? ` poster="${esc(item.poster)}"` : ''} width="${item.width}" height="${item.height}" muted loop playsinline controls preload="none" aria-label="${label}" data-autoplay></video>`;
+    const poster = item.poster ? ` poster="${esc(item.poster)}"` : '';
+    // "autoplay": false in the manifest = click to play, with sound and controls (Cecilia, 30 Dec).
+    if (item.autoplay === false)
+      return `<video class="cs-video" src="${esc(item.src)}"${poster} width="${item.width}" height="${item.height}" playsinline controls preload="none" aria-label="${label}"></video>`;
+    return `<video class="cs-video" src="${esc(item.src)}"${poster} width="${item.width}" height="${item.height}" muted loop playsinline controls preload="none" aria-label="${label}" data-autoplay></video>`;
   }
   return pictureHtml(item, sizes);
 }
